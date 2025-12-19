@@ -80,6 +80,11 @@ function App() {
   const [wrappedData, setWrappedData] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [error, setError] = useState("");
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+
+  // Minimum swipe distance (in px)
+  const minSwipeDistance = 50;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -120,6 +125,29 @@ function App() {
     setEmail("");
     setCurrentIndex(0);
     setError("");
+  };
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      handleNext();
+    } else if (isRightSwipe) {
+      handlePrev();
+    }
   };
 
   if (!wrappedData) {
@@ -195,7 +223,13 @@ function App() {
             ◀
           </button>
 
-          <div key={currentSlide.id} className="slide-card slide-animate">
+          <div 
+            key={currentSlide.id} 
+            className="slide-card slide-animate"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             <SlideContent slide={currentSlide} />
           </div>
 
