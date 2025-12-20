@@ -203,6 +203,21 @@ function App() {
   return (
     <div className="app-root app-gradient">
       <div className="slideshow-shell">
+        {/* Progress bars */}
+        <div className="progress-bars">
+          {slides.map((slide, idx) => (
+            <div 
+              key={slide.id} 
+              className="progress-bar-container"
+              onClick={() => setCurrentIndex(idx)}
+            >
+              <div 
+                className={`progress-bar ${idx < currentIndex ? 'complete' : ''} ${idx === currentIndex ? 'active' : ''}`}
+              />
+            </div>
+          ))}
+        </div>
+
         {/* Top bar */}
         <header className="slideshow-header">
           <div>

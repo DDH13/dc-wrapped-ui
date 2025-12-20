@@ -170,6 +170,42 @@ body {
   gap: 1.25rem;
 }
 
+/* Progress bars (story-style) */
+
+.progress-bars {
+  display: flex;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.progress-bar.complete {
+  width: 100%;
+  background: #dc2626;
+}
+
+.progress-bar.active {
+  width: 100%;
+  background: #dc2626;
+}
+
 .slideshow-header {
   display: flex;
   justify-content: space-between;
@@ -188,30 +224,13 @@ body {
 }
 
 .slideshow-main {
+  position: relative;
   display: flex;
   align-items: stretch;
-  gap: 0.75rem;
-}
-
-/* On small screens, make arrows sit above/below slide */
-@media (max-width: 640px) {
-  .slideshow-main {
-    flex-direction: column;
-  }
-
-  .nav-arrow.left,
-  .nav-arrow.right {
-    align-self: center;
-    order: -1;
-  }
-
-  .slideshow-shell {
-    padding-inline: 1rem;
-  }
 }
 
 .slide-card {
-  flex: 1;
+  width: 100%;
   padding: 1.5rem 1.3rem;
   overflow: hidden;
   position: relative;
@@ -376,30 +395,55 @@ body {
 /* Nav arrows */
 
 .nav-arrow {
-  border-radius: 999px;
-  width: 40px;
-  min-height: 40px;
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  background: rgba(15, 23, 42, 0.9);
-  color: #e5e7eb;
-  font-size: 1rem;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  max-width: 300px;
+  border: none;
+  background: transparent;
+  color: transparent;
+  font-size: 3rem;
   cursor: pointer;
-  align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.12s ease, transform 0.1s ease,
-    opacity 0.15s ease;
+  z-index: 10;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-arrow.left {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 1.5rem;
+}
+
+.nav-arrow.right {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 1.5rem;
 }
 
 .nav-arrow:hover:not(:disabled) {
-  background: rgba(15, 23, 42, 1);
-  transform: translateY(-1px);
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-arrow:active:not(:disabled) {
+  background: rgba(0, 0, 0, 0.4);
 }
 
 .nav-arrow:disabled {
-  opacity: 0.3;
   cursor: default;
+  pointer-events: none;
+}
+
+/* Mobile: show arrow hint on touch */
+@media (hover: none) and (pointer: coarse) {
+  .nav-arrow:active:not(:disabled) {
+    background: rgba(0, 0, 0, 0.3);
+    color: rgba(255, 255, 255, 0.9);
+  }
 }
 
 /* Footer / dots */
