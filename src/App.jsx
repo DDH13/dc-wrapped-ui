@@ -3,10 +3,15 @@ import { fetchWrappedDataForEmail } from './api';
 import { mapDebaterToWrapped } from './mapper';
 import {
   IntroSlide,
+  IntroSlideBackground,
   StatSlide,
+  StatSlideBackground,
   ThemesSlide,
+  ThemesSlideBackground,
   PersonalitySlide,
+  PersonalitySlideBackground,
   ClosingSlide,
+  ClosingSlideBackground,
 } from "./slides";
 
 // ---- Dummy API + data ------------------------------------
@@ -207,8 +212,29 @@ function App() {
   const slides = wrappedData.slides;
   const currentSlide = slides[currentIndex];
 
+  // Background decorations based on slide type
+  const renderBackgroundDecorations = () => {
+    switch (currentSlide.type) {
+      case "intro":
+        return <IntroSlideBackground key={`bg-${currentSlide.id}`} />;
+      case "stat":
+        return <StatSlideBackground key={`bg-${currentSlide.id}`} />;
+      case "themes":
+        return <ThemesSlideBackground key={`bg-${currentSlide.id}`} />;
+      case "personality":
+        return <PersonalitySlideBackground key={`bg-${currentSlide.id}`} />;
+      case "closing":
+        return <ClosingSlideBackground key={`bg-${currentSlide.id}`} />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="app-root app-gradient">
+      {/* Background decorations */}
+      {renderBackgroundDecorations()}
+
       {/* Full-screen navigation overlays */}
       <button
         className="nav-arrow left"
