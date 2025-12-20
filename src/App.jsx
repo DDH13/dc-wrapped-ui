@@ -1,6 +1,18 @@
 import React, { useState } from "react";
 import { fetchWrappedDataForEmail } from './api';
 import { mapDebaterToWrapped } from './mapper';
+import {
+  IntroSlide,
+  IntroSlideBackground,
+  StatSlide,
+  StatSlideBackground,
+  ThemesSlide,
+  ThemesSlideBackground,
+  PersonalitySlide,
+  PersonalitySlideBackground,
+  ClosingSlide,
+  ClosingSlideBackground,
+} from "./slides";
 
 // ---- Components ------------------------------------------
 
@@ -144,9 +156,62 @@ function App() {
   const slides = wrappedData.slides;
   const currentSlide = slides[currentIndex];
 
+  // Background decorations based on slide type
+  const renderBackgroundDecorations = () => {
+    switch (currentSlide.type) {
+      case "intro":
+        return <IntroSlideBackground key={`bg-${currentSlide.id}`} />;
+      case "stat":
+        return <StatSlideBackground key={`bg-${currentSlide.id}`} />;
+      case "themes":
+        return <ThemesSlideBackground key={`bg-${currentSlide.id}`} />;
+      case "personality":
+        return <PersonalitySlideBackground key={`bg-${currentSlide.id}`} />;
+      case "closing":
+        return <ClosingSlideBackground key={`bg-${currentSlide.id}`} />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="app-root app-gradient">
+      {/* Background decorations */}
+      {renderBackgroundDecorations()}
+
+      {/* Full-screen navigation overlays */}
+      <button
+        className="nav-arrow left"
+        onClick={handlePrev}
+        disabled={currentIndex === 0}
+      >
+        ◀
+      </button>
+
+      <button
+        className="nav-arrow right"
+        onClick={handleNext}
+        disabled={currentIndex === slides.length - 1}
+      >
+        ▶
+      </button>
+
       <div className="slideshow-shell">
+        {/* Progress bars */}
+        <div className="progress-bars">
+          {slides.map((slide, idx) => (
+            <div 
+              key={slide.id} 
+              className="progress-bar-container"
+              onClick={() => setCurrentIndex(idx)}
+            >
+              <div 
+                className={`progress-bar ${idx < currentIndex ? 'complete' : ''} ${idx === currentIndex ? 'active' : ''}`}
+              />
+            </div>
+          ))}
+        </div>
+
         {/* Top bar */}
         <header className="slideshow-header">
           <div>
@@ -160,16 +225,8 @@ function App() {
           </button>
         </header>
 
-        {/* Slide + nav */}
+        {/* Slide */}
         <div className="slideshow-main">
-          <button
-            className="nav-arrow left"
-            onClick={handlePrev}
-            disabled={currentIndex === 0}
-          >
-            ◀
-          </button>
-
           <div 
             key={currentSlide.id} 
             className="slide-card slide-animate"
@@ -179,36 +236,6 @@ function App() {
           >
             <SlideContent slide={currentSlide} />
           </div>
-
-          <button
-            className="nav-arrow right"
-            onClick={handleNext}
-            disabled={currentIndex === slides.length - 1}
-          >
-            ▶
-          </button>
-        </div>
-
-        {/* Progress dots + mobile nav text */}
-        <div className="slideshow-footer">
-          <div className="dots">
-            {slides.map((slide, idx) => (
-              <button
-                key={slide.id}
-                className={
-                  "dot" + (idx === currentIndex ? " dot-active" : "")
-                }
-                onClick={() => setCurrentIndex(idx)}
-              />
-            ))}
-          </div>
-          <p className="hint-text">
-            Tap{" "}
-            <span className="key-pill">
-              {currentIndex === slides.length - 1 ? "◀" : "◀ / ▶"}
-            </span>{" "}
-            or swipe to move between screens.
-          </p>
         </div>
       </div>
     </div>
@@ -218,79 +245,15 @@ function App() {
 function SlideContent({ slide }) {
   switch (slide.type) {
     case "intro":
-      return (
-        <div className="slide-inner">
-          <p className="pill">Overview</p>
-          <h2 className="slide-title">{slide.title}</h2>
-          <p className="slide-subtitle">{slide.subtitle}</p>
-          <p className="slide-highlight">{slide.highlight}</p>
-          <p className="slide-footnote">{slide.footnote}</p>
-        </div>
-      );
+      return <IntroSlide slide={slide} />;
     case "stat":
-      return (
-        <div className="slide-inner">
-          <p className="pill">Volume</p>
-          <h2 className="slide-title">{slide.title}</h2>
-          <p className="slide-subtitle">{slide.subtitle}</p>
-          <div className="stat-grid">
-            {slide.stats.map((s) => (
-              <div key={s.label} className="stat-card">
-                <div className="stat-value">{s.value}</div>
-                <div className="stat-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <p className="slide-footnote">{slide.footnote}</p>
-        </div>
-      );
+      return <StatSlide slide={slide} />;
     case "themes":
-      return (
-        <div className="slide-inner">
-          <p className="pill">Themes</p>
-          <h2 className="slide-title">{slide.title}</h2>
-          <p className="slide-subtitle">{slide.subtitle}</p>
-          <div className="theme-list">
-            {slide.themes.map((t, idx) => (
-              <div key={t.name} className="theme-row">
-                <div className="theme-rank">#{idx + 1}</div>
-                <div className="theme-main">
-                  <div className="theme-name">{t.name}</div>
-                  <div className="theme-bar">
-                    <div
-                      className="theme-bar-fill"
-                      style={{ width: `${t.score}%` }}
-                    />
-                  </div>
-                </div>
-                <div className="theme-score">{t.score}</div>
-              </div>
-            ))}
-          </div>
-          <p className="slide-footnote">{slide.footnote}</p>
-        </div>
-      );
+      return <ThemesSlide slide={slide} />;
     case "personality":
-      return (
-        <div className="slide-inner">
-          <p className="pill">Personality</p>
-          <h2 className="slide-title">{slide.title}</h2>
-          <p className="slide-subtitle">{slide.subtitle}</p>
-          <p className="personality-line">{slide.personalityLine}</p>
-          <p className="personality-extra">{slide.extraLine}</p>
-        </div>
-      );
+      return <PersonalitySlide slide={slide} />;
     case "closing":
-      return (
-        <div className="slide-inner slide-center">
-          <p className="pill">That&apos;s a wrap</p>
-          <h2 className="slide-title">{slide.title}</h2>
-          <p className="slide-subtitle">{slide.subtitle}</p>
-          <button className="primary-button large">
-            {slide.ctaText}
-          </button>
-        </div>
-      );
+      return <ClosingSlide slide={slide} />;
     default:
       return (
         <div className="slide-inner">
