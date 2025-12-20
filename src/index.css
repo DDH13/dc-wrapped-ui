@@ -410,6 +410,7 @@ body {
   justify-content: center;
   z-index: 100;
   transition: background-color 0.25s ease, color 0.25s ease;
+  pointer-events: none;
 }
 
 .nav-arrow.left {
@@ -427,10 +428,12 @@ body {
 .nav-arrow:hover:not(:disabled) {
   background: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.9);
+  pointer-events: auto;
 }
 
 .nav-arrow:active:not(:disabled) {
   background: rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
 }
 
 .nav-arrow:disabled {
@@ -440,6 +443,10 @@ body {
 
 /* Mobile: show arrow hint on touch */
 @media (hover: none) and (pointer: coarse) {
+  .nav-arrow {
+    pointer-events: none;
+  }
+  
   .nav-arrow:active:not(:disabled) {
     background: rgba(0, 0, 0, 0.3);
     color: rgba(255, 255, 255, 0.9);
@@ -451,6 +458,7 @@ body {
   .nav-arrow {
     width: 50%;
     max-width: none;
+    pointer-events: none;
   }
 }
 
