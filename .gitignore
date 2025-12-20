@@ -23,5 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
+<<<<<<< HEAD
 #security
 .env
+=======
+
+.env
+*.env
+>>>>>>> b1c005b8d3d546bddbf05051e088a997e99cbfec
