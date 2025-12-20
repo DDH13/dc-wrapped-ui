@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { fetchWrappedDataForEmail } from './api';
+import { mapDebaterToWrapped } from './mapper';
 
 // ---- Dummy API + data ------------------------------------
 
@@ -58,20 +60,6 @@ const mockWrappedResponse = {
   ],
 };
 
-// Simulated async API call
-function fetchWrappedDataForEmail(email) {
-  console.log("Pretending to call API for:", email);
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      // In a real app, you'd use the email to fetch personalized data.
-      resolve({
-        ...mockWrappedResponse,
-        email,
-      });
-    }, 800);
-  });
-}
-
 // ---- Components ------------------------------------------
 
 function App() {
@@ -97,8 +85,23 @@ function App() {
 
     setIsLoading(true);
     try {
-      const data = await fetchWrappedDataForEmail(email.trim());
-      setWrappedData(data);
+      // 1. Fetch raw data from API
+      const json = await fetchWrappedDataForEmail(email.trim());
+      
+      // 2. Handle if backend returns an array
+      const rawUser = Array.isArray(json) ? json[0] : json;
+
+      if (!rawUser) {
+         setError("No data found for this email.");
+         setIsLoading(false);
+         return;
+      }
+
+      // 3. Map to your slide format
+      const mappedData = mapDebaterToWrapped(rawUser);
+      
+      // 4. Set state
+      setWrappedData(mappedData);
       setCurrentIndex(0);
     } catch (err) {
       console.error(err);
