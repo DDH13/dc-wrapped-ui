@@ -2,64 +2,6 @@ import React, { useState } from "react";
 import { fetchWrappedDataForEmail } from './api';
 import { mapDebaterToWrapped } from './mapper';
 
-// ---- Dummy API + data ------------------------------------
-
-const mockWrappedResponse = {
-  userName: "Alex",
-  email: "example@debate.org",
-  slides: [
-    {
-      id: "intro",
-      type: "intro",
-      title: "Your Debate Year in Review",
-      subtitle: "Alex, this was your year on the mic.",
-      highlight: "You were in the top 3% of debaters 🎤",
-      footnote: "Among 12,341 tracked debaters, you ranked 388.",
-    },
-    {
-      id: "volume",
-      type: "stat",
-      title: "You really like to talk...",
-      subtitle: "And we mean that in the nicest way.",
-      stats: [
-        { label: "Total speeches", value: 132 },
-        { label: "Average speech length", value: "7m 42s" },
-        { label: "Tournaments attended", value: 18 },
-      ],
-      footnote: "That’s more speaking time than 96% of users.",
-    },
-    {
-      id: "themes",
-      type: "themes",
-      title: "Your Top Themes",
-      subtitle: "The topics where you shine the brightest.",
-      themes: [
-        { name: "International Relations", score: 88 },
-        { name: "Tech & Innovation", score: 84 },
-        { name: "Human Rights", score: 82 },
-      ],
-      footnote: "You’re strongest when the stakes are global.",
-    },
-    {
-      id: "personality",
-      type: "personality",
-      title: "Your Debate Persona",
-      subtitle: "If your debating style had a tagline...",
-      personalityLine:
-        "You argue like a friendly lawyer: sharp logic, but you’d still say please and thank you.",
-      extraLine:
-        "When ‘Tech & Innovation’ pops up, your speaker score jumps by 12%. It’s basically your villain origin story.",
-    },
-    {
-      id: "closing",
-      type: "closing",
-      title: "Ready for Your Next Season?",
-      subtitle: "New motions, new judges, same chaotic energy.",
-      ctaText: "Start a new debate season",
-    },
-  ],
-};
-
 // ---- Components ------------------------------------------
 
 function App() {
@@ -89,7 +31,9 @@ function App() {
       const json = await fetchWrappedDataForEmail(email.trim());
       
       // 2. Handle if backend returns an array
-      const rawUser = Array.isArray(json) ? json[0] : json;
+      const rawUser = Array.isArray(json) 
+        ? json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()) 
+        : json;
 
       if (!rawUser) {
          setError("No data found for this email.");
