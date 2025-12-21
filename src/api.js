@@ -9,7 +9,7 @@ export async function fetchWrappedDataForEmail(email) {
   }
 
   // 3. Make the actual network request
-  const response = await fetch(`${domain}/api/v1/debaters?email=${encodeURIComponent(email)}`);
+  const response = await fetch(`${domain}/api/v1/debaters/by-email/${encodeURIComponent(email)}`);
 
   // 4. Handle HTTP errors (like 404 or 500)
   if (!response.ok) {
