@@ -457,17 +457,19 @@ body {
 /* Animation */
 
 .slide-animate {
-  animation: fadeSlideIn 260ms ease-out;
+  animation: scaleBlurFadeIn 450ms ease-out;
 }
 
-@keyframes fadeSlideIn {
+@keyframes scaleBlurFadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: scale(1.05);
+    filter: blur(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
+    filter: blur(0);
   }
 }
 
