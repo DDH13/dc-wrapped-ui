@@ -15,7 +15,10 @@ export function ThemesSlide({ slide }) {
               <div className="theme-bar">
                 <div
                   className="theme-bar-fill"
-                  style={{ width: `${t.score}%` }}
+                  style={{ 
+                    width: `${t.score}%`,
+                    animationDelay: `${0.5 + idx * 0.15}s`
+                  }}
                 />
               </div>
             </div>

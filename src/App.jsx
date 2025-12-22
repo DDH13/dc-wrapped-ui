@@ -61,7 +61,7 @@ function App() {
       setCurrentIndex(0);
     } catch (err) {
       console.error(err);
-      setError("Something went wrong loading your data.");
+      setError("No data found for this email. Please check the email used for registration.");
     } finally {
       setIsLoading(false);
     }
