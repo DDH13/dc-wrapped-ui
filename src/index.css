@@ -271,6 +271,15 @@ body {
   animation: floatSlow 8s ease-in-out infinite reverse;
 }
 
+@media (max-width: 768px) {
+  .decoration-medal {
+    top: 8%;
+  }
+  .decoration-podium {
+    bottom: 12%;
+  }
+}
+
 @keyframes floatSlow {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
@@ -346,6 +355,18 @@ body {
   width: clamp(110px, 11vw, 170px);
   height: clamp(110px, 11vw, 170px);
   animation: floatSlow 7s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .decoration-speech-1 {
+    top: 10%;
+  }
+  .decoration-speech-2 {
+    bottom: 20%;
+  }
+  .decoration-chart {
+    bottom: 12%;
+  }
 }
 
 /* PersonalitySlide decorations */
