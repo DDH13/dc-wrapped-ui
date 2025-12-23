@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { fetchWrappedDataForEmail } from './api';
 import { mapDebaterToWrapped } from './mapper';
 import {
@@ -24,6 +24,25 @@ function App() {
   const [error, setError] = useState("");
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const SLIDE_DURATION = 5000; // 5 seconds per slide
+
+  // 2. THE AUTO-ADVANCE ENGINE
+  useEffect(() => {
+    // If no data, or if we are on the last slide, do nothing.
+    if (!wrappedData || currentIndex === wrappedData.slides.length - 1 || isPaused) return;
+
+    // Start the timer
+    const timer = setTimeout(() => {
+      handleNext();
+    }, SLIDE_DURATION);
+
+    // CLEANUP: If the user taps "Next" manually before the 5s is up,
+    // this clears the old timer so we don't get double-skips.
+    return () => clearTimeout(timer);
+  }, [currentIndex, wrappedData, isPaused]);
+
 
   // Minimum swipe distance (in px)
   const minSwipeDistance = 50;
@@ -87,6 +106,7 @@ function App() {
   };
 
   const onTouchStart = (e) => {
+    setIsPaused(true);
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
@@ -96,6 +116,7 @@ function App() {
   };
 
   const onTouchEnd = () => {
+    setIsPaused(false);
     if (!touchStart || !touchEnd) return;
     
     const distance = touchStart - touchEnd;
@@ -207,6 +228,9 @@ function App() {
             >
               <div 
                 className={`progress-bar ${idx < currentIndex ? 'complete' : ''} ${idx === currentIndex ? 'active' : ''}`}
+                style={{ 
+                  animationPlayState: (idx === currentIndex && isPaused) ? 'paused' : 'running' 
+                }}
               />
             </div>
           ))}

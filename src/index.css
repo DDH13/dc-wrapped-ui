@@ -181,6 +181,8 @@ body {
 }
 
 .progress-bar-container {
+  display: block;
+  position: relative;
   flex: 1;
   height: 3px;
   background: rgba(148, 163, 184, 0.3);
@@ -191,6 +193,9 @@ body {
 }
 
 .progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
   height: 100%;
   width: 0%;
   background: rgba(148, 163, 184, 0.5);
@@ -201,11 +206,20 @@ body {
 .progress-bar.complete {
   width: 100%;
   background: #dc2626;
+  transition: width 0.1s linear;
 }
 
 .progress-bar.active {
+  transition: none;
   width: 100%;
+  animation: fillBar 5s linear forwards;
   background: #dc2626;
+  transform-origin: left;
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: 100%; }
 }
 
 .slideshow-header {
