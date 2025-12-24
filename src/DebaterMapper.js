@@ -2,7 +2,10 @@ export const mapDebaterToWrapped = (backendData) => {
     // Helper for formatting numbers
     const formatPercent = (val) => val ? val.toFixed(1) : "0";
     const formatScore = (val) => val ? val.toFixed(2) : "0";
+    const rawPercentile = (backendData.activity_percentile || 0).toFixed(2);
 
+// Simple Logic: If > 80%, they are 'high'. Otherwise 'low'.
+    const variant = rawPercentile > 80 ? 'high' : 'low';
     return {
         userName: `${backendData.first_name} ${backendData.last_name}`,
         email: backendData.email,
@@ -33,6 +36,16 @@ export const mapDebaterToWrapped = (backendData) => {
                 id: "percentile-teaser",
                 type: "activity-percentile-teaser", // Matches App.jsx
                 data: {}
+            },
+
+            {
+                id: "activity-reveal",
+                type: "activity-reveal",
+                data: {
+                    minutes: (backendData.prelims_debated || 0) * 8,
+                    percentile: rawPercentile,
+                    variant: variant // Just passes 'high' or 'low'
+                }
             },
 
             // Slide 1: Intro (The "Year in Review" slide)

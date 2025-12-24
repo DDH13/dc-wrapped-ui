@@ -1283,3 +1283,85 @@ body {
         text-align: center;
     }
 }
+
+/* --- ACTIVITY REVEAL STYLES --- */
+
+.activity-intro-text {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: #9ca3af;
+    margin: 0;
+    font-weight: 500;
+}
+
+.activity-big-percent {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(5rem, 18vw, 9rem); /* Massive size */
+    font-weight: 900;
+    line-height: 0.9;
+    color: #ffffff;
+    margin: 0.5rem 0 0 0;
+    letter-spacing: -2px;
+}
+
+.activity-circuit-text {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(1.8rem, 7vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1;
+}
+
+.activity-footnote-text {
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Animations */
+.rise-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: riseUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes riseUpFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.7s; }
+.delay-4 { animation-delay: 1.5s; }
+
+/* --- ACTIVITY REVEAL MOBILE FIX --- */
+@media (max-width: 480px) {
+
+    /* 1. Fix the Big Percent Number ("99.99%") */
+    .activity-big-percent {
+        /* Pull it wider than the container */
+        margin-left: -1rem;
+        margin-right: -1rem;
+        width: calc(100% + 2rem);
+        text-align: center;
+
+        /* Lower the sizing multiplier slightly so it fits */
+        /* 15vw ensures 6 characters (99.99%) fit perfectly */
+        font-size: clamp(4rem, 15vw, 6rem) !important;
+    }
+
+    /* 2. Fix the "OF THE CIRCUIT" Text */
+    .activity-circuit-text {
+        /* Pull it wider */
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        width: calc(100% + 3rem);
+        text-align: center;
+        white-space: nowrap; /* Keep it on one line */
+
+        /* Use the same safe math as the "Measure" slide */
+        font-size: clamp(1.5rem, 6vw, 2.5rem) !important;
+    }
+}
