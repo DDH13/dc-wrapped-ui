@@ -15,7 +15,11 @@ import {
   ClosingSlide,
   ClosingSlideBackground,
   WelcomeSlide,
-  WelcomeSlideBackground
+  WelcomeSlideBackground,
+  MinutesSlideIntro,
+  MinutesSlideIntroBackground,
+  MinutesSlide,
+  MinutesSlideBackground
 } from "./slides";
 
 // ---- Main Controller -------------------------------------
@@ -34,7 +38,7 @@ function App() {
   const [touchEnd, setTouchEnd] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
 
-  const SLIDE_DURATION = 5000;
+  const SLIDE_DURATION = 8000;
   const minSwipeDistance = 50;
 
   // --- Auto-Advance Engine ---
@@ -271,6 +275,8 @@ function BackgroundSwitcher({ slideType, slideId }) {
   switch (slideType) {
     case "intro": return <IntroSlideBackground key={`bg-${slideId}`} />;
     case "welcome": return <WelcomeSlideBackground key={`bg-${slideId}`} />;
+    case "minutes": return <MinutesSlideIntroBackground key={`bg-${slideId}`} />;
+    case "minutes-reveal": return <MinutesSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -282,6 +288,8 @@ function BackgroundSwitcher({ slideType, slideId }) {
 function SlideContent({ slide, onNext }) {
   switch (slide.type) {
     case "welcome": return <WelcomeSlide slide={slide} onNext={onNext} />
+    case "minutes": return <MinutesSlideIntro slide={slide} />;
+    case "minutes-reveal": return <MinutesSlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

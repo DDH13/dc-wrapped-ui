@@ -212,7 +212,7 @@ body {
 .progress-bar.active {
   transition: none;
   width: 100%;
-  animation: fillBar 5s linear forwards;
+  animation: fillBar 8s linear forwards;
   background: #dc2626;
   transform-origin: left;
 }
@@ -1008,7 +1008,7 @@ body {
     line-height: 0.9;
     text-transform: uppercase;
     color: #fff;
-    text-shadow: -2px 0 #dc2626, 2px 0 #2563eb; /* Red/Blue Glitch */
+    text-shadow: -2px 0 #dc2626, 2px 0 ; /* Red/Blue Glitch */
     position: relative;
     z-index: 2;
 }
@@ -1031,7 +1031,7 @@ body {
     font-weight: 900;
     text-transform: uppercase;
     color: #fff;
-    text-shadow: -2px 0 #dc2626, 2px 0 #2563eb;
+    text-shadow: -2px 0 #dc2626, 2px 0 ;
     line-height: 1;
     position: relative;
     z-index: 2;
@@ -1079,7 +1079,6 @@ body {
             #dc2626 15%,  /* Red Blip */
             #ffffff 20%,
             #ffffff 50%,
-            #2563eb 55%,  /* Blue Blip */
             #ffffff 60%,
             #dc2626 85%,  /* Red Blip */
             #ffffff 100%
@@ -1140,3 +1139,111 @@ body {
 .delay-3 { animation-delay: 2.0s; }
 .delay-4 { animation-delay: 2.2s; }
 .delay-5 { animation-delay: 2.3s; } /* The 2025 Hero Graphic */
+
+
+/* --- ZIPPER MERGE ANIMATION --- */
+
+.merge-text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0; /* Tight spacing */
+    overflow: hidden; /* No scrollbars during animation */
+    padding: 1rem 0;
+}
+
+.merge-line {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+    opacity: 0; /* Start hidden */
+    white-space: nowrap;
+}
+
+/* Animation Classes */
+.merge-line.left {
+    animation: slideInLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.merge-line.right {
+    animation: slideInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Delays */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.25s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.55s; }
+.delay-5 { animation-delay: 0.7s; }
+
+/* Keyframes */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-100vw); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(100vw); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Mobile Fix */
+@media (max-width: 480px) {
+    .merge-line { font-size: 1.8rem; }
+}
+
+
+/* --- SLOT MACHINE / COMBINATION LOCK CSS --- */
+
+.slot-machine-wrapper {
+    display: flex;
+    align-items: center; /* Aligns numbers with "MINUTES" text */
+    justify-content: center;
+    font-family: 'Arial Black', sans-serif;
+    color: #fff;
+    /* Adjust size as needed, using clamp for mobile */
+    font-size: clamp(3rem, 12vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    margin: 1.5rem 0;
+}
+
+/* The small window that shows only ONE number at a time */
+.slot-digit-window {
+    height: 1em; /* Exactly height of one number */
+    overflow: hidden; /* Hides the strip sliding up/down */
+    display: inline-block;
+    position: relative;
+    width: 0.7em; /* Width of a digit */
+}
+
+/* The long strip of numbers (0 1 2 ... 9) */
+.slot-reel {
+    display: flex;
+    flex-direction: column;
+    /* We will animate this using inline styles in React */
+    transition: transform 2.5s cubic-bezier(0.1, 1, 0.2, 1); /* "Snap" effect */
+    transform-style: preserve-3d;
+}
+
+/* Individual number in the strip */
+.slot-number {
+    height: 1em; /* Must match window height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The label "MINUTES" next to the numbers */
+.slot-label {
+    font-size: 0.3em; /* Relative to the huge number size */
+    margin-left: 0.5rem;
+    letter-spacing: 2px;
+    align-self: flex-end; /* Align to bottom baseline */
+    margin-bottom: 0.15em;
+}

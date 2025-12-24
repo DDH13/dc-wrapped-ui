@@ -17,6 +17,18 @@ export const mapDebaterToWrapped = (backendData) => {
                 }
             },
 
+            {
+                id: "minutes-intro",
+                type: "minutes",
+                data: {}
+            },
+
+            {
+                id: "minutes-reveal",
+                type: "minutes-reveal", // Matches App.jsx case
+                data: { totalMinutes: (backendData.prelims_debated || 0) * 8 }
+            },
+
             // Slide 1: Intro (The "Year in Review" slide)
             {
                 id: "intro",
