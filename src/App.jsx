@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
+// 👇 IMPORTING THE NEW COMPONENT
 import { fetchWrappedDataForEmail } from './api';
 import { mapDebaterToWrapped } from './mapper';
 import {
+  LandingHome,
   IntroSlide,
   IntroSlideBackground,
   StatSlide,
@@ -14,76 +16,52 @@ import {
   ClosingSlideBackground,
 } from "./slides";
 
-// ---- Components ------------------------------------------
+// ---- Main Controller -------------------------------------
 
 function App() {
+  // Navigation State
+  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow"
+  
+  // Data State
   const [email, setEmail] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const [wrappedData, setWrappedData] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [error, setError] = useState("");
+  
+  // Interaction State
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
 
-  const SLIDE_DURATION = 5000; // 5 seconds per slide
+  const SLIDE_DURATION = 5000;
+  const minSwipeDistance = 50;
 
-  // 2. THE AUTO-ADVANCE ENGINE
+  // --- Auto-Advance Engine ---
   useEffect(() => {
-    // If no data, or if we are on the last slide, do nothing.
-    if (!wrappedData || currentIndex === wrappedData.slides.length - 1 || isPaused) return;
+    // Only run timer if we are in slideshow mode, have data, aren't finished, and aren't paused
+    if (viewMode !== "slideshow" || !wrappedData || currentIndex === wrappedData.slides.length - 1 || isPaused) return;
 
-    // Start the timer
     const timer = setTimeout(() => {
       handleNext();
     }, SLIDE_DURATION);
 
-    // CLEANUP: If the user taps "Next" manually before the 5s is up,
-    // this clears the old timer so we don't get double-skips.
     return () => clearTimeout(timer);
-  }, [currentIndex, wrappedData, isPaused]);
+  }, [currentIndex, wrappedData, isPaused, viewMode]);
 
+  // --- Actions ---
 
-  // Minimum swipe distance (in px)
-  const minSwipeDistance = 50;
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-
-    if (!email.trim()) {
-      setError("Please enter an email.");
-      return;
+  const handleRoleSelect = (role) => {
+    if (role === 'debater') {
+      setViewMode("email");
+    } else {
+      console.log("Judge flow not implemented yet");
+      // Optional: Add logic for Judge flow here later
     }
+  };
 
-    setIsLoading(true);
-    try {
-      // 1. Fetch raw data from API
-      const json = await fetchWrappedDataForEmail(email.trim());
-      
-      // 2. Handle if backend returns an array
-      const rawUser = Array.isArray(json) 
-        ? json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()) 
-        : json;
-
-      if (!rawUser) {
-         setError("No data found for this email.");
-         setIsLoading(false);
-         return;
-      }
-
-      // 3. Map to your slide format
-      const mappedData = mapDebaterToWrapped(rawUser);
-      
-      // 4. Set state
-      setWrappedData(mappedData);
-      setCurrentIndex(0);
-    } catch (err) {
-      console.error(err);
-      setError("No data found for this email. Please check the email used for registration.");
-    } finally {
-      setIsLoading(false);
-    }
+  const handleDataLoaded = (data) => {
+    setWrappedData(data);
+    setCurrentIndex(0);
+    setViewMode("slideshow");
   };
 
   const handleNext = () => {
@@ -102,9 +80,10 @@ function App() {
     setWrappedData(null);
     setEmail("");
     setCurrentIndex(0);
-    setError("");
+    setViewMode("home"); // Go back to the very start (LandingHome)
   };
 
+  // --- Swipe Handlers ---
   const onTouchStart = (e) => {
     setIsPaused(true);
     setTouchEnd(null);
@@ -123,167 +102,188 @@ function App() {
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;
 
-    if (isLeftSwipe) {
-      handleNext();
-    } else if (isRightSwipe) {
-      handlePrev();
-    }
+    if (isLeftSwipe) handleNext();
+    else if (isRightSwipe) handlePrev();
   };
 
-  if (!wrappedData) {
-    // Landing / email capture screen
+  // --- RENDER SWITCHER ---
+
+  // 1. Show Home (Role Selection) - Uses the imported component
+  if (viewMode === "home") {
+    return <LandingHome onSelectRole={handleRoleSelect} />;
+  }
+
+  // 2. Show Email Input Form
+  if (viewMode === "email") {
+    return (
+      <EmailInputScreen 
+        email={email}
+        setEmail={setEmail}
+        onDataLoaded={handleDataLoaded}
+      />
+    );
+  }
+
+  // 3. Show Slideshow (If we have data)
+  if (viewMode === "slideshow" && wrappedData) {
+    const slides = wrappedData.slides;
+    const currentSlide = slides[currentIndex];
+
     return (
       <div className="app-root app-gradient">
-        <div className="landing-card">
-          <h1 className="app-title">Debate Wrapped</h1>
-          <p className="app-subtitle">
-            Drop your email to see your year in debates, wrapped up like a
-            highlight reel.
-          </p>
+        {/* Render Background */}
+        <BackgroundSwitcher slideType={currentSlide.type} slideId={currentSlide.id} />
 
-          <form className="email-form" onSubmit={onSubmit}>
-            <label className="email-label" htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              className="email-input"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={isLoading}
-            />
-            <button
-              className="primary-button"
-              type="submit"
-              disabled={isLoading}
+        {/* Navigation Controls */}
+        <button className="nav-arrow left" onClick={handlePrev} disabled={currentIndex === 0}>◀</button>
+        <button className="nav-arrow right" onClick={handleNext} disabled={currentIndex === slides.length - 1}>▶</button>
+
+        <div className="slideshow-shell">
+          {/* Progress Bars */}
+          <div className="progress-bars">
+            {slides.map((slide, idx) => (
+              <div 
+                key={slide.id} 
+                className="progress-bar-container"
+                onClick={() => setCurrentIndex(idx)}
+              >
+                <div 
+                  className={`progress-bar ${idx < currentIndex ? 'complete' : ''} ${idx === currentIndex ? 'active' : ''}`}
+                  style={{ 
+                    animationPlayState: (idx === currentIndex && isPaused) ? 'paused' : 'running' 
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Header */}
+          <header className="slideshow-header">
+            <div>
+              <h1 className="logo-text">Debate Wrapped</h1>
+              <p className="logo-subtext">{wrappedData.userName}'s year</p>
+            </div>
+            <button className="secondary-button" onClick={handleRestart}>Start over</button>
+          </header>
+
+          {/* Main Slide Card */}
+          <div className="slideshow-main">
+            <div 
+              key={currentSlide.id} 
+              className="slide-card slide-animate"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
             >
-              {isLoading ? "Loading your year..." : "Show my Wrapped"}
-            </button>
-          </form>
-
-          {error && <p className="error-text">{error}</p>}
-
-          <p className="tiny-text">
-            We’ll fetch your debate stats from the API. This is a demo, so
-            nothing is actually sent… yet. 😉
-          </p>
+              <SlideContent slide={currentSlide} />
+            </div>
+          </div>
         </div>
       </div>
     );
   }
 
-  const slides = wrappedData.slides;
-  const currentSlide = slides[currentIndex];
+  return null; // Should not happen
+}
 
-  // Background decorations based on slide type
-  const renderBackgroundDecorations = () => {
-    switch (currentSlide.type) {
-      case "intro":
-        return <IntroSlideBackground key={`bg-${currentSlide.id}`} />;
-      case "stat":
-        return <StatSlideBackground key={`bg-${currentSlide.id}`} />;
-      case "themes":
-        return <ThemesSlideBackground key={`bg-${currentSlide.id}`} />;
-      case "personality":
-        return <PersonalitySlideBackground key={`bg-${currentSlide.id}`} />;
-      case "closing":
-        return <ClosingSlideBackground key={`bg-${currentSlide.id}`} />;
-      default:
-        return null;
+// ---- Sub-Component: Email Input Screen (Internal Helper) -------
+// We keep this here so you don't have to make too many files at once,
+// but you can move this to "EmailInputScreen.jsx" later if you want.
+
+function EmailInputScreen({ email, setEmail, onDataLoaded }) {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!email.trim()) {
+      setError("Please enter an email.");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const json = await fetchWrappedDataForEmail(email.trim());
+      
+      const rawUser = Array.isArray(json) 
+        ? json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()) 
+        : json;
+
+      if (!rawUser) {
+         setError("No data found for this email.");
+         setIsLoading(false);
+         return;
+      }
+
+      const mappedData = mapDebaterToWrapped(rawUser);
+      onDataLoaded(mappedData); // Pass data back up to App
+
+    } catch (err) {
+      console.error(err);
+      setError("Something went wrong connecting to the server.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <div className="app-root app-gradient">
-      {/* Background decorations */}
-      {renderBackgroundDecorations()}
+      <div className="landing-card">
+        <h1 className="app-title">Debate Wrapped</h1>
+        <p className="app-subtitle">
+          Drop your email to see your year in debates, wrapped up like a highlight reel.
+        </p>
 
-      {/* Full-screen navigation overlays */}
-      <button
-        className="nav-arrow left"
-        onClick={handlePrev}
-        disabled={currentIndex === 0}
-      >
-        ◀
-      </button>
-
-      <button
-        className="nav-arrow right"
-        onClick={handleNext}
-        disabled={currentIndex === slides.length - 1}
-      >
-        ▶
-      </button>
-
-      <div className="slideshow-shell">
-        {/* Progress bars */}
-        <div className="progress-bars">
-          {slides.map((slide, idx) => (
-            <div 
-              key={slide.id} 
-              className="progress-bar-container"
-              onClick={() => setCurrentIndex(idx)}
-            >
-              <div 
-                className={`progress-bar ${idx < currentIndex ? 'complete' : ''} ${idx === currentIndex ? 'active' : ''}`}
-                style={{ 
-                  animationPlayState: (idx === currentIndex && isPaused) ? 'paused' : 'running' 
-                }}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Top bar */}
-        <header className="slideshow-header">
-          <div>
-            <h1 className="logo-text">Debate Wrapped</h1>
-            <p className="logo-subtext">
-              {wrappedData.userName}&apos;s year • {wrappedData.email}
-            </p>
-          </div>
-          <button className="secondary-button" onClick={handleRestart}>
-            Start over
-          </button>
-        </header>
-
-        {/* Slide */}
-        <div className="slideshow-main">
-          <div 
-            key={currentSlide.id} 
-            className="slide-card slide-animate"
-            onTouchStart={onTouchStart}
-            onTouchMove={onTouchMove}
-            onTouchEnd={onTouchEnd}
+        <form className="email-form" onSubmit={onSubmit}>
+          <label className="email-label" htmlFor="email">Email</label>
+          <input
+            id="email"
+            className="email-input"
+            type="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={isLoading}
+          />
+          <button
+            className="primary-button"
+            type="submit"
+            disabled={isLoading}
           >
-            <SlideContent slide={currentSlide} />
-          </div>
-        </div>
+            {isLoading ? "Loading..." : "Show my Wrapped"}
+          </button>
+        </form>
+
+        {error && <p className="error-text">{error}</p>}
+        <p className="tiny-text">This is a demo. No data is actually sent.</p>
       </div>
     </div>
   );
 }
 
+// ---- Helpers ---------------------------------------------
+
+function BackgroundSwitcher({ slideType, slideId }) {
+  switch (slideType) {
+    case "intro": return <IntroSlideBackground key={`bg-${slideId}`} />;
+    case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
+    case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
+    case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
+    case "closing": return <ClosingSlideBackground key={`bg-${slideId}`} />;
+    default: return null;
+  }
+}
+
 function SlideContent({ slide }) {
   switch (slide.type) {
-    case "intro":
-      return <IntroSlide slide={slide} />;
-    case "stat":
-      return <StatSlide slide={slide} />;
-    case "themes":
-      return <ThemesSlide slide={slide} />;
-    case "personality":
-      return <PersonalitySlide slide={slide} />;
-    case "closing":
-      return <ClosingSlide slide={slide} />;
-    default:
-      return (
-        <div className="slide-inner">
-          <h2 className="slide-title">Unknown slide type</h2>
-        </div>
-      );
+    case "intro": return <IntroSlide slide={slide} />;
+    case "stat": return <StatSlide slide={slide} />;
+    case "themes": return <ThemesSlide slide={slide} />;
+    case "personality": return <PersonalitySlide slide={slide} />;
+    case "closing": return <ClosingSlide slide={slide} />;
+    default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;
   }
 }
 
