@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 // 👇 IMPORTING THE NEW COMPONENT
 import { fetchWrappedDataForEmail } from './api';
-import { mapDebaterToWrapped } from './mapper';
+import { mapDebaterToWrapped } from './DebaterMapper.js';
 import {
   LandingHome,
   IntroSlide,
@@ -14,6 +14,8 @@ import {
   PersonalitySlideBackground,
   ClosingSlide,
   ClosingSlideBackground,
+  WelcomeSlide,
+  WelcomeSlideBackground
 } from "./slides";
 
 // ---- Main Controller -------------------------------------
@@ -175,7 +177,7 @@ function App() {
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
             >
-              <SlideContent slide={currentSlide} />
+              <SlideContent slide={currentSlide} onNext={handleNext} />
             </div>
           </div>
         </div>
@@ -268,6 +270,7 @@ function EmailInputScreen({ email, setEmail, onDataLoaded }) {
 function BackgroundSwitcher({ slideType, slideId }) {
   switch (slideType) {
     case "intro": return <IntroSlideBackground key={`bg-${slideId}`} />;
+    case "welcome": return <WelcomeSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -276,8 +279,9 @@ function BackgroundSwitcher({ slideType, slideId }) {
   }
 }
 
-function SlideContent({ slide }) {
+function SlideContent({ slide, onNext }) {
   switch (slide.type) {
+    case "welcome": return <WelcomeSlide slide={slide} onNext={onNext} />
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

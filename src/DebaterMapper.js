@@ -1,4 +1,4 @@
-// src/mapper.js
+// src/DebaterMapper.js
 
 export const mapDebaterToWrapped = (backendData) => {
   // Helper for formatting numbers
@@ -9,6 +9,11 @@ export const mapDebaterToWrapped = (backendData) => {
     userName: `${backendData.first_name} ${backendData.last_name}`,
     email: backendData.email,
     slides: [
+      {
+          id: "welcome-slide",
+          type: "welcome", // This matches the case "welcome" in your App.jsx
+          userName: backendData.first_name || "Debater" // Used for "Dear Dineth,"
+      },
       // Slide 1: Intro
       {
         id: "intro",
