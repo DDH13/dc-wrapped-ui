@@ -3,22 +3,20 @@ import React from "react";
 import dcLogo from "../assets/dclogo.png";
 
 export function WelcomeSlide({ slide, onNext }) {
-    // Fallback to "Debater" if the name is missing
-    const firstName = slide.userName || "Debater";
+    const firstName = slide.data?.firstName || "Debater";
 
     return (
         <div className="slide-inner welcome-layout" onClick={onNext}>
 
             <div className="welcome-content">
                 {/* 1. Typewriter Effect */}
-                {/* We use a wrapper to ensure the cursor stays tight to the text */}
                 <div>
                     <h1 className="welcome-title welcome-typewriter">
                         Dear {firstName},
                     </h1>
                 </div>
 
-                {/* 2. Body Text (Fades Up) */}
+                {/* 2. Body Text */}
                 <p className="welcome-text animate-up delay-1">
                     From all of us here at <strong>The Debater’s Council</strong>, our heartiest
                     congratulations to you for surviving 2025.
@@ -33,16 +31,17 @@ export function WelcomeSlide({ slide, onNext }) {
                 <p className="welcome-text highlight animate-up delay-3">
                     We’ve crunched the numbers and done the math.
                 </p>
+
+                {/* 👇 Added centering style back so it looks good */}
                 <p
                     className="welcome-text animate-up delay-4"
+                    style={{ textAlign: "center", marginTop: "1rem", width: "100%" }}
                 >
                     Here is
                 </p>
             </div>
 
-            {/* 3. Hero Section (Fades Up + Internal Glitch) */}
-            {/* Added 'animate-up delay-4' to the container,
-          so the whole block rises up together */}
+            {/* 3. Hero Section */}
             <div className="welcome-hero animate-up delay-5">
                 <div className="hero-word-your">YOUR</div>
                 <div className="hero-word-year glitch-text-mask">2025</div>
