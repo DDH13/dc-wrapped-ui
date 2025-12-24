@@ -19,7 +19,9 @@ import {
   MinutesSlideIntro,
   MinutesSlideIntroBackground,
   MinutesSlide,
-  MinutesSlideBackground
+  MinutesSlideBackground,
+  ActivityPercentileTeaserSlide,
+  ActivityPercentileTeaserSlideBackground
 } from "./slides";
 
 // ---- Main Controller -------------------------------------
@@ -277,6 +279,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "welcome": return <WelcomeSlideBackground key={`bg-${slideId}`} />;
     case "minutes": return <MinutesSlideIntroBackground key={`bg-${slideId}`} />;
     case "minutes-reveal": return <MinutesSlideBackground key={`bg-${slideId}`} />;
+    case "activity-percentile-teaser": return <ActivityPercentileTeaserSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -290,6 +293,7 @@ function SlideContent({ slide, onNext }) {
     case "welcome": return <WelcomeSlide slide={slide} onNext={onNext} />
     case "minutes": return <MinutesSlideIntro slide={slide} />;
     case "minutes-reveal": return <MinutesSlide slide={slide} />;
+    case "activity-percentile-teaser": return <ActivityPercentileTeaserSlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

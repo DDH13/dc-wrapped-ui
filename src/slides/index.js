@@ -8,6 +8,7 @@ export { ClosingSlide, ClosingSlideBackground } from "./ClosingSlide";
 export { WelcomeSlide, WelcomeSlideBackground } from "./WelcomeSlide";
 export { MinutesSlideIntro, MinutesSlideIntroBackground} from "./MinutesSlideIntro";
 export { MinutesSlide, MinutesSlideBackground } from "./MinutesSlide";
+export { ActivityPercentileTeaserSlide, ActivityPercentileTeaserSlideBackground } from "./ActivityPercentileTeaserSlide";
 
 // Slide type to component mapping
 export const slideComponents = {

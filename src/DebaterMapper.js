@@ -29,6 +29,12 @@ export const mapDebaterToWrapped = (backendData) => {
                 data: { totalMinutes: (backendData.prelims_debated || 0) * 8 }
             },
 
+            {
+                id: "percentile-teaser",
+                type: "activity-percentile-teaser", // Matches App.jsx
+                data: {}
+            },
+
             // Slide 1: Intro (The "Year in Review" slide)
             {
                 id: "intro",

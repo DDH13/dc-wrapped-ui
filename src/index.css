@@ -1151,11 +1151,12 @@ body {
     gap: 0; /* Tight spacing */
     overflow: hidden; /* No scrollbars during animation */
     padding: 1rem 0;
+    width: 100%;
 }
 
 .merge-line {
     font-family: 'Arial Black', sans-serif;
-    font-size: 2.8rem;
+    font-size: clamp(1.5rem, 7vw, 3.5rem);
     font-weight: 900;
     line-height: 1;
     text-transform: uppercase;
@@ -1163,6 +1164,7 @@ body {
     margin: 0;
     opacity: 0; /* Start hidden */
     white-space: nowrap;
+    width: 100%;
 }
 
 /* Animation Classes */
@@ -1246,4 +1248,38 @@ body {
     letter-spacing: 2px;
     align-self: flex-end; /* Align to bottom baseline */
     margin-bottom: 0.15em;
+}
+
+/* --- MOBILE LAYOUT FIX (FINAL) --- */
+@media (max-width: 480px) {
+
+    /* 1. Maximize the container width */
+    .merge-text-container {
+        /* Pull the container 1.5rem left/right to ignore the slide padding */
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+
+        /* Force it to be the full width of the card + the padding we ignored */
+        width: calc(100% + 3rem);
+
+        /* Ensure flexbox centers the text */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* 2. Font Sizing Logic */
+    .merge-line {
+        /* Force text to stay on one line */
+        white-space: nowrap !important;
+
+        /* 👇 THE CRITICAL FIX: */
+        /* 6vw ensures "MEASURE AGAINST" fits within the screen width. */
+        /* 2.2rem max ensures it doesn't look explosive. */
+        font-size: clamp(1.2rem, 6vw, 2.2rem) !important;
+
+        line-height: 1.2;
+        width: 100%;
+        text-align: center;
+    }
 }
