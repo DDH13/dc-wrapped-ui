@@ -181,6 +181,8 @@ body {
 }
 
 .progress-bar-container {
+  display: block;
+  position: relative;
   flex: 1;
   height: 3px;
   background: rgba(148, 163, 184, 0.3);
@@ -191,6 +193,9 @@ body {
 }
 
 .progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
   height: 100%;
   width: 0%;
   background: rgba(148, 163, 184, 0.5);
@@ -201,11 +206,20 @@ body {
 .progress-bar.complete {
   width: 100%;
   background: #dc2626;
+  transition: width 0.1s linear;
 }
 
 .progress-bar.active {
+  transition: none;
   width: 100%;
+  animation: fillBar 8s linear forwards;
   background: #dc2626;
+  transform-origin: left;
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: 100%; }
 }
 
 .slideshow-header {
@@ -821,3 +835,842 @@ body {
     font-size: 1.35rem;
   }
 }
+
+.logo-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem; /* Spacing before text */
+}
+
+.logo-image {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  color: #f9fafb;
+}
+
+/* Typewriter Effect */
+.typewriter-wrapper {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.typewriter-text {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  overflow: hidden; /* Ensures the content is not revealed until the animation */
+  border-right: .15em solid #dc2626; /* The cursor */
+  white-space: nowrap; /* Keeps the content on a single line */
+  margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+  letter-spacing: 0.02em;
+  animation: 
+    typing 2.5s steps(20, end),
+    blink-caret .75s step-end infinite;
+  max-width: fit-content;
+}
+
+/* The typing animation */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* The cursor blinking animation */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #dc2626; }
+}
+
+/* Subtitle */
+.landing-question {
+  font-size: 1rem;
+  color: #d1d5db;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+/* Button Layout */
+.landing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 300px; /* Limits button width on large screens */
+  margin: 0 auto;
+}
+
+.landing-btn {
+  width: 100%; /* Full width on mobile */
+  padding: 1rem;
+  font-size: 1.1rem;
+  background: rgba(30, 41, 59, 0.6); /* Slightly lighter than default for contrast */
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.landing-btn:hover {
+  background: rgba(30, 41, 59, 1);
+  border-color: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .typewriter-text {
+    font-size: 1.6rem; /* Smaller font for mobile to fit on one line */
+  }
+}
+
+/* --- Welcome Slide Styles --- */
+
+.welcome-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-align: left;
+    /* Add some padding to ensure it doesn't hit the progress bars */
+    padding-top: 1rem;
+}
+
+.welcome-header {
+    margin-bottom: 1rem;
+}
+
+.welcome-logo {
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Typography */
+.welcome-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 1rem 0;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.welcome-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #e5e7eb;
+    margin-bottom: 0.75rem;
+}
+
+.welcome-text strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+.welcome-text.highlight {
+    margin-top: 0.5rem;
+    color: #d1d5db;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+/* Hero Graphic */
+.welcome-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 2rem; /* Give it some breathing room from the text */
+    cursor: pointer;
+}
+
+.welcome-hero:active {
+    transform: scale(0.98);
+}
+
+/* Glitch Text Effect */
+.hero-word-your {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: -2px 0 #dc2626, 2px 0 ; /* Red/Blue Glitch */
+    position: relative;
+    z-index: 2;
+}
+
+.hero-word-year {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 5.5rem;
+    font-weight: 900;
+    line-height: 0.85;
+    color: #fff;
+    letter-spacing: -0.05em;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-word-wrapped {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: -2px 0 #dc2626, 2px 0 ;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-bg-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    height: 90vw;
+    background: radial-gradient(circle, rgba(153, 27, 27, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+@keyframes pulseButton {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .hero-word-year { font-size: 4.5rem; }
+    .welcome-title { font-size: 1.8rem; }
+}
+
+.glitch-text-mask {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    margin: 0;
+    z-index: 2;
+
+    /* 👇 THE MAGIC PART */
+    color: transparent; /* 1. Hide the actual white ink */
+
+    /* 2. Create a background that looks like glitchy noise */
+    background-image: linear-gradient(
+            90deg,
+            #ffffff 0%,
+            #dc2626 15%,  /* Red Blip */
+            #ffffff 20%,
+            #ffffff 50%,
+            #ffffff 60%,
+            #dc2626 85%,  /* Red Blip */
+            #ffffff 100%
+    );
+
+    background-size: 200% auto; /* Stretch it out so we can slide it */
+
+    /* 3. Crop the background to ONLY show inside the letters */
+    background-clip: text;
+    -webkit-background-clip: text; /* Essential for Safari/Chrome */
+
+    /* 4. Animate it */
+    animation: glitchSlide 3s linear infinite;
+}
+
+@keyframes glitchSlide {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+    .glitch-text-mask {
+        font-size: 4.5rem;
+    }
+}
+
+.welcome-typewriter {
+    display: inline-block;
+    overflow: hidden;      /* Hides text before it types */
+    white-space: nowrap;   /* Keeps it on one line */
+    border-right: 3px solid #dc2626; /* The Red Cursor */
+    width: 0;
+    max-width: fit-content; /* Ensures cursor stays next to text */
+    animation:
+            typing 1.5s steps(30, end) forwards,
+            blink-caret 0.75s step-end infinite;
+}
+
+/* 2. Fade Up Animation (For body text & Hero) */
+.animate-up {
+    opacity: 0;             /* Start invisible */
+    transform: translateY(20px); /* Start slightly down */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Staggered Delays (So they don't all appear at once) */
+.delay-1 { animation-delay: 1.6s; } /* Starts after typewriter finishes */
+.delay-2 { animation-delay: 1.8s; }
+.delay-3 { animation-delay: 2.0s; }
+.delay-4 { animation-delay: 2.2s; }
+.delay-5 { animation-delay: 2.3s; } /* The 2025 Hero Graphic */
+
+
+/* --- ZIPPER MERGE ANIMATION --- */
+
+.merge-text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0; /* Tight spacing */
+    overflow: hidden; /* No scrollbars during animation */
+    padding: 1rem 0;
+    width: 100%;
+}
+
+.merge-line {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+    opacity: 0; /* Start hidden */
+    white-space: nowrap;
+    width: 100%;
+}
+
+/* Animation Classes */
+.merge-line.left {
+    animation: slideInLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.merge-line.right {
+    animation: slideInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Delays */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.25s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.55s; }
+.delay-5 { animation-delay: 0.7s; }
+.delay-6 { animation-delay: 0.85s; }
+
+/* Keyframes */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-100vw); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(100vw); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Mobile Fix */
+@media (max-width: 480px) {
+    .merge-line { font-size: 1.8rem; }
+}
+
+
+/* --- SLOT MACHINE / COMBINATION LOCK CSS --- */
+
+.slot-machine-wrapper {
+    display: flex;
+    align-items: center; /* Aligns numbers with "MINUTES" text */
+    justify-content: center;
+    font-family: 'Arial Black', sans-serif;
+    color: #fff;
+    /* Adjust size as needed, using clamp for mobile */
+    font-size: clamp(3rem, 12vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    margin: 1.5rem 0;
+}
+
+/* The small window that shows only ONE number at a time */
+.slot-digit-window {
+    height: 1em; /* Exactly height of one number */
+    overflow: hidden; /* Hides the strip sliding up/down */
+    display: inline-block;
+    position: relative;
+    width: 0.7em; /* Width of a digit */
+}
+
+/* The long strip of numbers (0 1 2 ... 9) */
+.slot-reel {
+    display: flex;
+    flex-direction: column;
+    /* We will animate this using inline styles in React */
+    transition: transform 2.5s cubic-bezier(0.1, 1, 0.2, 1); /* "Snap" effect */
+    transform-style: preserve-3d;
+}
+
+/* Individual number in the strip */
+.slot-number {
+    height: 1em; /* Must match window height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The label "MINUTES" next to the numbers */
+.slot-label {
+    font-size: 0.3em; /* Relative to the huge number size */
+    margin-left: 0.5rem;
+    letter-spacing: 2px;
+    align-self: flex-end; /* Align to bottom baseline */
+    margin-bottom: 0.15em;
+}
+
+/* --- MOBILE LAYOUT FIX (FINAL) --- */
+@media (max-width: 480px) {
+
+    /* 1. Maximize the container width */
+    .merge-text-container {
+        /* Pull the container 1.5rem left/right to ignore the slide padding */
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+
+        /* Force it to be the full width of the card + the padding we ignored */
+        width: calc(100% + 3rem);
+
+        /* Ensure flexbox centers the text */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* 2. Font Sizing Logic */
+    .merge-line {
+        /* Force text to stay on one line */
+        white-space: nowrap !important;
+
+        /* 👇 THE CRITICAL FIX: */
+        /* 6vw ensures "MEASURE AGAINST" fits within the screen width. */
+        /* 2.2rem max ensures it doesn't look explosive. */
+        font-size: clamp(1.2rem, 6vw, 2.2rem) !important;
+
+        line-height: 1.2;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* --- ACTIVITY REVEAL STYLES --- */
+
+.activity-intro-text {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: #9ca3af;
+    margin: 0;
+    font-weight: 500;
+}
+
+.activity-big-percent {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(5rem, 18vw, 9rem); /* Massive size */
+    font-weight: 900;
+    line-height: 0.9;
+    color: #ffffff;
+    margin: 0.5rem 0 0 0;
+    letter-spacing: -2px;
+}
+
+.activity-circuit-text {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1;
+    /* Reduce spacing slightly to help it fit */
+    letter-spacing: -0.03em;
+}
+
+/* Mobile Override */
+@media (max-width: 480px) {
+    /* 1. Make the CONTAINER (Mask) wider than the slide padding allows */
+    .roll-mask.tourney-label-mask {
+        /* Pull the mask box left and right into the padding area */
+        margin-left: -1.5rem !important;
+        margin-right: -1.5rem !important;
+        width: calc(100% + 3rem);
+
+        /* Ensure centered content */
+        display: flex;
+        justify-content: center;
+    }
+
+
+.activity-footnote-text {
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Animations */
+.rise-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: riseUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes riseUpFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.7s; }
+.delay-4 { animation-delay: 1.5s; }
+
+/* --- ACTIVITY REVEAL MOBILE FIX --- */
+@media (max-width: 480px) {
+
+    /* 1. Fix the Big Percent Number ("99.99%") */
+    .activity-big-percent {
+        /* Pull it wider than the container */
+        margin-left: -1rem;
+        margin-right: -1rem;
+        width: calc(100% + 2rem);
+        text-align: center;
+
+        /* Lower the sizing multiplier slightly so it fits */
+        /* 15vw ensures 6 characters (99.99%) fit perfectly */
+        font-size: clamp(4rem, 15vw, 6rem) !important;
+    }
+
+    /* 2. Fix the "OF THE CIRCUIT" Text */
+    .activity-circuit-text {
+        /* Pull it wider */
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        width: calc(100% + 3rem);
+        text-align: center;
+        white-space: nowrap; /* Keep it on one line */
+
+        /* Use the same safe math as the "Measure" slide */
+        font-size: clamp(1.5rem, 6vw, 2.5rem) !important;
+    }
+}
+
+/* --- CLARIFY / BLUR REVEAL ANIMATION --- */
+
+.clarify-text {
+    opacity: 0;
+    /* Start blurred and slightly larger */
+    filter: blur(12px);
+    transform: scale(1.1);
+
+    /* The animation definition */
+    animation: clarifyReveal 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+
+@keyframes clarifyReveal {
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+/* --- STAGGERED DELAYS --- */
+/* We add 'animation-delay' so they appear one by one */
+
+.delay-1 { animation-delay: 0.2s; } /* Subtitle */
+
+.delay-2 { animation-delay: 0.6s; } /* Prelim Number */
+.delay-3 { animation-delay: 0.8s; } /* Prelim Label */
+
+.delay-4 { animation-delay: 1.8s; } /* Break Number (Big wait here) */
+.delay-5 { animation-delay: 2.0s; } /* Break Label */
+
+.delay-6 { animation-delay: 2.8s; } /* Footnote */
+
+/* --- FURTHEST ROUND SLIDE LAYOUT --- */
+
+/* 1. The Container for the vertical bars */
+.rounds-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 500px; /* Keeps bars from getting too wide on desktop */
+    margin: 0 auto;   /* Centers the block */
+}
+
+/* 2. The Card Override (Turns the grid card into a list bar) */
+/* We append .list-mode to .stat-card to override the default grid behavior */
+.stat-card.list-mode {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligns text to left */
+    text-align: left;
+    width: 100%;
+}
+
+/* 3. Text Sizing for the List */
+.stat-value.list-value {
+    font-size: 1.25rem;
+}
+
+/* --- BADGE ANIMATION (If you haven't added it yet) --- */
+.badge-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.achievement-badge {
+    width: clamp(140px, 35vw, 220px);
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    animation: floatBadge 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.3));
+}
+
+.badge-glow {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    z-index: 1;
+    animation: pulseGlow 4s infinite alternate;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pulseGlow {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* --- TEXT REVEAL ANIMATIONS (Required for the slide-up effect) --- */
+
+.roll-mask {
+    overflow: hidden; /* Hides the text while it's "below" */
+    display: block;
+    position: relative;
+}
+
+.roll-text {
+    /* Starts pushed down 110% and invisible */
+    transform: translateY(110%);
+    opacity: 0;
+    animation: rollUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rollUp {
+    from {
+        transform: translateY(110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- MOBILE TWEAKS FOR THE LIST VIEW --- */
+/* Add this to ensure the red bars look good on small screens */
+
+@media (max-width: 480px) {
+    .stat-card.list-mode {
+        padding: 0.8rem 1rem; /* Slightly tighter padding */
+    }
+
+    .stat-value.list-value {
+        font-size: 1.1rem; /* Slightly smaller font */
+    }
+}
+
+/* --- OVERALL SPEAKS RANKED SLIDE --- */
+
+/* 1. Container for the Halo and Number */
+.rank-halo-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+    z-index: 5;
+}
+
+/* 2. The Shining Halo Effect */
+.rank-halo {
+    position: absolute;
+    width: clamp(150px, 40vw, 250px);
+    height: clamp(150px, 40vw, 250px);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+    filter: blur(25px);
+    border-radius: 50%;
+    z-index: -1; /* Behind the number */
+    animation: haloPulse 3s ease-in-out infinite alternate;
+    opacity: 0.6;
+}
+
+/* 3. The Big Rank Number */
+.rank-big-number {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(6rem, 20vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    margin: 0;
+    /* Clean text shadow to make it pop off the halo */
+    text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+/* 4. Halo Animation */
+@keyframes haloPulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.4;
+    }
+    100% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+/* --- ICON BUTTON (Replay Arrow) --- */
+
+.icon-button {
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.4); /* Subtle border */
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0.6rem;
+    border-radius: 50%; /* Makes it a perfect circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: #fff;
+    /* Adds a cool counter-clockwise spin on hover */
+    transform: rotate(-90deg);
+}
+
+.icon-button svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* --- GRAPH SLIDE CSS --- */
+
+.graph-container {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 3/2;
+    margin: 0 auto;
+    position: relative;
+    padding: 10px;
+}
+
+.progress-graph-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Axis Animation */
+.graph-axis {
+    opacity: 0;
+    animation: axisFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes axisFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dot Animation */
+.graph-dot {
+    opacity: 0;
+    transform-origin: center;
+    transform: scale(0);
+    animation: dotPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes dotPop {
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Line Animation */
+/* --- GRAPH SLIDE CSS UPDATES --- */
+
+.graph-line-segment {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    /* Changed to 'linear' for smooth continuous growth */
+    animation-name: lineDraw;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    opacity: 0.8;
+}
+
+@keyframes lineDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Ensure dots stay visible after popping */
+.graph-dot {
+    opacity: 0;
+    transform-origin: center;
+    transform: scale(0);
+    animation: dotPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes dotPop {
+    to { opacity: 1; transform: scale(1); }
+}
+

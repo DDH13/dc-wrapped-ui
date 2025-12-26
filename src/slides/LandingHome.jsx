@@ -1,0 +1,49 @@
+import React, { useState} from 'react';
+import logo from '../assets/dclogo.png';
+
+export default function LandingHome({ onSelectRole }) {
+  // Optional: State to handle selection if needed later
+  const [role, setRole] = useState(null);
+
+  const handleSelection = (selectedRole) => {
+    setRole(selectedRole);
+    if (onSelectRole) onSelectRole(selectedRole);
+  };
+
+  return (
+    <div className="app-root app-gradient">
+      <div className="landing-card slide-center">
+        
+        {/* Logo Section */}
+        <div className="logo-lockup">
+          <img src={logo} alt="Debaters' Council Logo" className="logo-image" />
+        </div>
+
+        {/* Typewriter Text */}
+        <div className="typewriter-wrapper">
+          <h1 className="typewriter-text">Let's get started.</h1>
+        </div>
+
+        <p className="landing-question">Are you a</p>
+
+        {/* Buttons */}
+        <div className="landing-actions">
+          <button 
+            className="secondary-button landing-btn"
+            onClick={() => handleSelection('judge')}
+          >
+            Judge
+          </button>
+          
+          <button 
+            className="secondary-button landing-btn"
+            onClick={() => handleSelection('debater')}
+          >
+            Debater
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}
