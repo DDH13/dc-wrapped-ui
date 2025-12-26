@@ -40,6 +40,8 @@ import {
   OverallSpeaksRankedSlideBackground,
   SpeakerScoreProgressTeaserSlide,
   SpeakerScoreProgressTeaserSlideBackground,
+  SpeakerScoreProgressSlide,
+  SpeakerScoreProgressSlideBackground
 } from "./slides";
 
 // ---- Main Controller -------------------------------------
@@ -184,13 +186,38 @@ function App() {
           </div>
 
           {/* Header */}
-          <header className="slideshow-header">
-            <div>
-              <h1 className="logo-text">Debate Wrapped</h1>
-              <p className="logo-subtext">{wrappedData.userName}'s year</p>
-            </div>
-            <button className="secondary-button" onClick={handleRestart}>Start over</button>
-          </header>
+            {/* Header */}
+            <header className="slideshow-header">
+                <div>
+                    <h1 className="logo-text">Debate Wrapped</h1>
+                    <p className="logo-subtext">{wrappedData.userName}'s year</p>
+                </div>
+
+                {/* Only show Replay button on the last slide */}
+                {currentIndex === slides.length - 1 && (
+                    <button
+                        className="icon-button"
+                        onClick={handleRestart}
+                        title="Replay Wrapped"
+                    >
+                        {/* SVG for a Replay / Rotate Arrow */}
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 12" />
+                            <path d="M3 5v7h7" />
+                        </svg>
+                    </button>
+                )}
+            </header>
 
           {/* Main Slide Card */}
           <div className="slideshow-main">
@@ -307,6 +334,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "avg-score-teaser": return <AverageSpeakerScoreTeaserSlideBackground key={`bg-${slideId}`} />;
     case "overall-rank": return <OverallSpeaksRankedSlideBackground key={`bg-${slideId}`} />;
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
+    case "score-progress": return <SpeakerScoreProgressSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -330,6 +358,7 @@ function SlideContent({ slide, onNext }) {
     case "avg-score-teaser": return <AverageSpeakerScoreTeaserSlide slide={slide} />;
     case "overall-rank": return <OverallSpeaksRankedSlide slide={slide} />;
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
+    case "score-progress": return <SpeakerScoreProgressSlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

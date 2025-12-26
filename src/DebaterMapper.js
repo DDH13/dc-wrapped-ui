@@ -110,6 +110,16 @@ export const mapDebaterToWrapped = (backendData) => {
                 type: "score-progress-teaser",
                 data: {}
             },
+
+            {
+                id: "score-progress",
+                type: "score-progress",
+                data: {
+                    // Pass the full array of performances so the graph can sort/map them
+                    speaker_performances: backendData.speaker_performances || []
+                }
+            },
+
             // Slide 1: Intro (The "Year in Review" slide)
             {
                 id: "intro",
