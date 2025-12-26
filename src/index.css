@@ -1156,7 +1156,7 @@ body {
 
 .merge-line {
     font-family: 'Arial Black', sans-serif;
-    font-size: clamp(1.5rem, 7vw, 3.5rem);
+    font-size: clamp(2.5rem, 9vw, 5rem);
     font-weight: 900;
     line-height: 1;
     text-transform: uppercase;
@@ -1182,6 +1182,7 @@ body {
 .delay-3 { animation-delay: 0.4s; }
 .delay-4 { animation-delay: 0.55s; }
 .delay-5 { animation-delay: 0.7s; }
+.delay-6 { animation-delay: 0.85s; }
 
 /* Keyframes */
 @keyframes slideInLeft {
@@ -1363,5 +1364,198 @@ body {
 
         /* Use the same safe math as the "Measure" slide */
         font-size: clamp(1.5rem, 6vw, 2.5rem) !important;
+    }
+}
+
+/* --- CLARIFY / BLUR REVEAL ANIMATION --- */
+
+.clarify-text {
+    opacity: 0;
+    /* Start blurred and slightly larger */
+    filter: blur(12px);
+    transform: scale(1.1);
+
+    /* The animation definition */
+    animation: clarifyReveal 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+
+@keyframes clarifyReveal {
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+/* --- STAGGERED DELAYS --- */
+/* We add 'animation-delay' so they appear one by one */
+
+.delay-1 { animation-delay: 0.2s; } /* Subtitle */
+
+.delay-2 { animation-delay: 0.6s; } /* Prelim Number */
+.delay-3 { animation-delay: 0.8s; } /* Prelim Label */
+
+.delay-4 { animation-delay: 1.8s; } /* Break Number (Big wait here) */
+.delay-5 { animation-delay: 2.0s; } /* Break Label */
+
+.delay-6 { animation-delay: 2.8s; } /* Footnote */
+
+/* --- FURTHEST ROUND SLIDE LAYOUT --- */
+
+/* 1. The Container for the vertical bars */
+.rounds-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 500px; /* Keeps bars from getting too wide on desktop */
+    margin: 0 auto;   /* Centers the block */
+}
+
+/* 2. The Card Override (Turns the grid card into a list bar) */
+/* We append .list-mode to .stat-card to override the default grid behavior */
+.stat-card.list-mode {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligns text to left */
+    text-align: left;
+    width: 100%;
+}
+
+/* 3. Text Sizing for the List */
+.stat-value.list-value {
+    font-size: 1.25rem;
+}
+
+/* --- BADGE ANIMATION (If you haven't added it yet) --- */
+.badge-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.achievement-badge {
+    width: clamp(140px, 35vw, 220px);
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    animation: floatBadge 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.3));
+}
+
+.badge-glow {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    z-index: 1;
+    animation: pulseGlow 4s infinite alternate;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pulseGlow {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* --- TEXT REVEAL ANIMATIONS (Required for the slide-up effect) --- */
+
+.roll-mask {
+    overflow: hidden; /* Hides the text while it's "below" */
+    display: block;
+    position: relative;
+}
+
+.roll-text {
+    /* Starts pushed down 110% and invisible */
+    transform: translateY(110%);
+    opacity: 0;
+    animation: rollUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rollUp {
+    from {
+        transform: translateY(110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- MOBILE TWEAKS FOR THE LIST VIEW --- */
+/* Add this to ensure the red bars look good on small screens */
+
+@media (max-width: 480px) {
+    .stat-card.list-mode {
+        padding: 0.8rem 1rem; /* Slightly tighter padding */
+    }
+
+    .stat-value.list-value {
+        font-size: 1.1rem; /* Slightly smaller font */
+    }
+}
+
+/* --- OVERALL SPEAKS RANKED SLIDE --- */
+
+/* 1. Container for the Halo and Number */
+.rank-halo-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+    z-index: 5;
+}
+
+/* 2. The Shining Halo Effect */
+.rank-halo {
+    position: absolute;
+    width: clamp(150px, 40vw, 250px);
+    height: clamp(150px, 40vw, 250px);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+    filter: blur(25px);
+    border-radius: 50%;
+    z-index: -1; /* Behind the number */
+    animation: haloPulse 3s ease-in-out infinite alternate;
+    opacity: 0.6;
+}
+
+/* 3. The Big Rank Number */
+.rank-big-number {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(6rem, 20vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    margin: 0;
+    /* Clean text shadow to make it pop off the halo */
+    text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+/* 4. Halo Animation */
+@keyframes haloPulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.4;
+    }
+    100% {
+        transform: scale(1.1);
+        opacity: 0.7;
     }
 }

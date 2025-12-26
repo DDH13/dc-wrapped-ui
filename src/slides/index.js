@@ -10,6 +10,14 @@ export { MinutesSlideIntro, MinutesSlideIntroBackground} from "./MinutesSlideInt
 export { MinutesSlide, MinutesSlideBackground } from "./MinutesSlide";
 export { ActivityPercentileTeaserSlide, ActivityPercentileTeaserSlideBackground } from "./ActivityPercentileTeaserSlide";
 export { ActivityRevealSlide, ActivityRevealSlideBackground } from "./ActivityRevealSlide";
+export { TournamentSlide, TournamentSlideBackground } from "./TournamentSlide";
+export { RoundPercentageSlide, RoundPercentageSlideBackground } from "./RoundPercentageSlide";
+export { FurthestRoundSlide, FurthestRoundSlideBackground} from "./FurthestRoundSlide";
+export { SpeaksTeaserSlide, SpeaksTeaserSlideBackground } from "./SpeaksTeaserSlide";
+export { SpeakerScoreRankingReveal, SpeakerScoreRankingRevealBackground } from "./SpeakerScoreRankingReveal";
+export { AverageSpeakerScoreTeaserSlide, AverageSpeakerScoreTeaserSlideBackground } from "./AverageSpeakerScoreTeaserSlide";
+export { OverallSpeaksRankedSlide, OverallSpeaksRankedSlideBackground} from "./OverallSpeaksRankedSlide.jsx";
+export { SpeakerScoreProgressTeaserSlide, SpeakerScoreProgressTeaserSlideBackground } from "./SpeakerScoreProgressTeaserSlide";
 
 // Slide type to component mapping
 export const slideComponents = {

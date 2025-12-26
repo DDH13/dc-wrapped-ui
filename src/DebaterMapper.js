@@ -48,6 +48,68 @@ export const mapDebaterToWrapped = (backendData) => {
                 }
             },
 
+            {
+                id: 'tournaments-reveal',
+                type: 'tournaments',
+                data: {
+                    tournaments_debated: backendData.tournaments_debated || 0
+                }
+            },
+
+            {
+                id: "win-rates",
+                type: "round-percentage", // Use this type string in App.jsx
+                data: {
+                    // Ensure these match your database field names exactly
+                    win_percentage_prelims: backendData.win_percentage_prelims,
+                    win_percentage_breaks: backendData.win_percentage_breaks // or whatever the field is named
+                }
+            },
+
+            {
+                id: "furthest-round",
+                type: "furthest-round", // This 'type' string must match what we check in App.jsx
+                data: {
+                    // Pass the raw array of rounds
+                    furthest_rounds: backendData.furthest_rounds || []
+                }
+            },
+
+            {
+                id: "speaks-teaser",
+                type: "speaks-teaser", // Matches App.jsx
+                data: {} // No data needed, just text
+            },
+
+            {
+                id: "speaker-scores-reveal",
+                type: "speaker-scores-reveal",
+                data: {
+                    // Pass the raw array here
+                    speaker_performances: backendData.speaker_performances || []
+                }
+            },
+
+            {
+                id: "avg-score-teaser",
+                type: "avg-score-teaser",
+                data: {}
+            },
+
+            {
+                id: "overall-rank",
+                type: "overall-rank",
+                data: {
+                    average_speaker_score: backendData.average_speaker_score || 0,
+                    speaker_rank: backendData.speaker_rank || 0
+                }
+            },
+
+            {
+                id: "score-progress-teaser",
+                type: "score-progress-teaser",
+                data: {}
+            },
             // Slide 1: Intro (The "Year in Review" slide)
             {
                 id: "intro",

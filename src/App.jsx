@@ -24,6 +24,22 @@ import {
   ActivityPercentileTeaserSlideBackground,
   ActivityRevealSlide,
   ActivityRevealSlideBackground,
+  TournamentSlide,
+  TournamentSlideBackground,
+  RoundPercentageSlide,
+  RoundPercentageSlideBackground,
+  FurthestRoundSlide,
+  FurthestRoundSlideBackground,
+  SpeaksTeaserSlide,
+  SpeaksTeaserSlideBackground,
+  SpeakerScoreRankingReveal,
+  SpeakerScoreRankingRevealBackground,
+  AverageSpeakerScoreTeaserSlide,
+  AverageSpeakerScoreTeaserSlideBackground,
+  OverallSpeaksRankedSlide,
+  OverallSpeaksRankedSlideBackground,
+  SpeakerScoreProgressTeaserSlide,
+  SpeakerScoreProgressTeaserSlideBackground,
 } from "./slides";
 
 // ---- Main Controller -------------------------------------
@@ -283,6 +299,14 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "minutes-reveal": return <MinutesSlideBackground key={`bg-${slideId}`} />;
     case "activity-percentile-teaser": return <ActivityPercentileTeaserSlideBackground key={`bg-${slideId}`} />;
     case "activity-reveal": return <ActivityRevealSlideBackground key={`bg-${slideId}`} />;
+    case "tournaments": return <TournamentSlideBackground key={`bg-${slideId}`} />;
+    case "round-percentage": return <RoundPercentageSlideBackground key={`bg-${slideId}`} />;
+    case "furthest-round": return <FurthestRoundSlideBackground key={`bg-${slideId}`} />
+    case "speaks-teaser": return <SpeaksTeaserSlideBackground key={`bg-${slideId}`} />
+    case "speaker-scores-reveal" : return <SpeakerScoreRankingRevealBackground key={`bg-${slideId}`} />;
+    case "avg-score-teaser": return <AverageSpeakerScoreTeaserSlideBackground key={`bg-${slideId}`} />;
+    case "overall-rank": return <OverallSpeaksRankedSlideBackground key={`bg-${slideId}`} />;
+    case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -298,6 +322,14 @@ function SlideContent({ slide, onNext }) {
     case "minutes-reveal": return <MinutesSlide slide={slide} />;
     case "activity-percentile-teaser": return <ActivityPercentileTeaserSlide slide={slide} />;
     case "activity-reveal": return <ActivityRevealSlide slide={slide} />;
+    case "tournaments": return <TournamentSlide slide={slide} />;
+    case "round-percentage": return <RoundPercentageSlide slide={slide} />;
+    case "furthest-round": return <FurthestRoundSlide slide={slide} />;
+    case "speaks-teaser": return <SpeaksTeaserSlide slide={slide} />;
+    case "speaker-scores-reveal": return <SpeakerScoreRankingReveal slide={slide} />;
+    case "avg-score-teaser": return <AverageSpeakerScoreTeaserSlide slide={slide} />;
+    case "overall-rank": return <OverallSpeaksRankedSlide slide={slide} />;
+    case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;
