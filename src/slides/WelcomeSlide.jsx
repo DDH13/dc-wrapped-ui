@@ -1,6 +1,7 @@
 import React from "react";
 // Import the logo
-import dcLogo from "../assets/dclogo.png";
+// import dcLogo from "../assets/dclogo.png";
+import dcLogo from "../assets/dc-logo.svg";
 
 export function WelcomeSlide({ slide, onNext }) {
     const firstName = slide.data?.firstName || "Debater";

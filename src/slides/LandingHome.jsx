@@ -1,5 +1,6 @@
 import React, { useState} from 'react';
-import logo from '../assets/dclogo.png';
+// import logo from '../assets/dclogo.png';
+import logo from '../assets/dc-logo.svg';
 
 export default function LandingHome({ onSelectRole }) {
   // Optional: State to handle selection if needed later
