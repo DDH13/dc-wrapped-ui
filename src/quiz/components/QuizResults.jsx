@@ -42,17 +42,6 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           ))}
         </div>
 
-        <div className="results-strengths">
-          <h3 className="results-section-title">Your Strengths</h3>
-          <ul className="strengths-list">
-            {personalityType.strengths.map((strength, index) => (
-              <li key={index} className="strength-item">
-                <span className="strength-icon">✓</span>
-                {strength}
-              </li>
-            ))}
-          </ul>
-        </div>
 
         <div className="results-advice">
           <h3 className="results-section-title">Growth Opportunity</h3>
