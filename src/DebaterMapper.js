@@ -29,7 +29,7 @@ export const mapDebaterToWrapped = (backendData) => {
             {
                 id: "minutes-reveal",
                 type: "minutes-reveal", // Matches App.jsx case
-                data: { totalMinutes: (backendData.prelims_debated || 0) * 8 }
+                data: { totalMinutes: ((backendData.prelims_debated || 0) + (backendData.breaks_debated || 0)) * 8 }
             },
 
             {
@@ -42,8 +42,8 @@ export const mapDebaterToWrapped = (backendData) => {
                 id: "activity-reveal",
                 type: "activity-reveal",
                 data: {
-                    minutes: (backendData.prelims_debated || 0) * 8,
-                    percentile: rawPercentile,
+                    totalMinutes: ((backendData.prelims_debated || 0) + (backendData.breaks_debated || 0)) * 8,
+                    percentile: backendData.activity_percentile || 0,
                     variant: variant // Just passes 'high' or 'low'
                 }
             },
@@ -53,6 +53,16 @@ export const mapDebaterToWrapped = (backendData) => {
                 type: 'tournaments',
                 data: {
                     tournaments_debated: backendData.tournaments_debated || 0
+                }
+            },
+
+            {
+                id: "rounds-count",
+                type: "rounds-count",
+                data: {
+                    // Map your backend JSON fields to the slide props
+                    num_prelims: backendData.prelims_debated || 0,
+                    num_breaks: backendData.breaks_debated || 0
                 }
             },
 
@@ -126,42 +136,6 @@ export const mapDebaterToWrapped = (backendData) => {
                 }
             },
 
-            // Slide 1: Intro (The "Year in Review" slide)
-            {
-                id: "intro",
-                type: "intro",
-                data: {
-                    firstName: backendData.first_name,
-                    percentile: formatPercent(backendData.speaker_score_percentile),
-                    globalRank: backendData.global_rank || "N/A"
-                }
-            },
-
-            // Slide 2: Stats (The "Volume" slide)
-            {
-                id: "volume",
-                type: "stat",
-                data: {
-                    tournaments: backendData.tournaments_debated,
-                    prelims: backendData.prelims_debated,
-                    avgScore: formatScore(backendData.average_speaker_score),
-                    winRate: formatPercent(backendData.win_percentage_prelims)
-                }
-            },
-
-            // Slide 3: Themes (Top Stats)
-            {
-                id: "themes",
-                type: "themes",
-                data: {
-                    // We just pass the list of stats. The JSX decides how to title them.
-                    themes: [
-                        { name: "Activity", score: formatPercent(backendData.activity_percentile) },
-                        { name: "Win Rate", score: formatPercent(backendData.win_percentage_prelims_percentile) },
-                        { name: "Speaking", score: formatPercent(backendData.speaker_score_percentile) }
-                    ]
-                }
-            },
 
             // Slide 4: Closing
             {

@@ -15,7 +15,6 @@ const ROUND_PRIORITY = {
 // --- HELPER: GET BADGE IMAGE ---
 const getBadgeImage = (roundName) => {
     const name = roundName || "";
-    // Note: Ensure these file paths match exactly what is in your public/badges folder
     if (name.includes("Final") && !name.includes("Novice") && !name.includes("Octo") && !name.includes("Quarter")) return "/badges/finalist.png";
     if (name.includes("Semi") && !name.includes("Novice")) return "/badges/semifinalist.png";
     if (name.includes("Quarter")) return "/badges/quarterfinalist.png";
@@ -26,10 +25,41 @@ const getBadgeImage = (roundName) => {
     return "/badges/default-badge.png";
 };
 
+// --- HELPER: GET RANK COLORS ---
+const getRankStyles = (index) => {
+    // 0 = Gold, 1 = Silver, 2 = Bronze/Red
+    switch (index) {
+        case 0: // GOLD
+            return {
+                borderColor: 'rgba(255, 215, 0, 0.6)', // Gold border
+                background: 'linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#FFD700'
+            };
+        case 1: // SILVER
+            return {
+                borderColor: 'rgba(192, 192, 192, 0.6)', // Silver border
+                background: 'linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#C0C0C0'
+            };
+        case 2: // BRONZE / RED
+            return {
+                borderColor: 'rgba(220, 38, 38, 0.6)', // Red/Bronze border
+                background: 'linear-gradient(90deg, rgba(220, 38, 38, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#FCA5A5'
+            };
+        default:
+            return {
+                borderColor: 'rgba(255, 255, 255, 0.2)',
+                background: 'transparent',
+                textColor: '#fff'
+            };
+    }
+};
+
 export function FurthestRoundSlide({ slide }) {
     const rounds = slide.data?.furthest_rounds || [];
 
-    // --- CASE 1: NO BREAKS (THE PROPHECY) ---
+    // --- CASE 1: NO BREAKS ---
     if (rounds.length === 0) {
         return (
             <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
@@ -52,8 +82,7 @@ export function FurthestRoundSlide({ slide }) {
         );
     }
 
-    // --- CASE 2: HAS BREAK ROUNDS (LIST VIEW) ---
-
+    // --- CASE 2: HAS BREAK ROUNDS ---
     const sortedRounds = [...rounds].sort((a, b) => {
         const pA = ROUND_PRIORITY[a.roundName] || 100;
         const pB = ROUND_PRIORITY[b.roundName] || 100;
@@ -88,24 +117,55 @@ export function FurthestRoundSlide({ slide }) {
                 </p>
             </div>
 
-            {/* --- LIST SECTION (Uses CSS classes instead of inline styles) --- */}
-            <div className="rounds-list-container">
-                {topRounds.map((round, index) => (
-                    <div
-                        key={index}
-                        className="stat-card list-mode roll-mask"
-                    >
-                        {/* BIG TEXT: Rank + Round Name */}
-                        <div className={`stat-value list-value roll-text delay-${index + 3}`}>
-                            #{index + 1} {round.roundName.toUpperCase()}
-                        </div>
+            {/* --- LIST SECTION --- */}
+            <div className="rounds-list-container" style={{ width: '100%', maxWidth: '500px' }}>
+                {topRounds.map((round, index) => {
+                    const styles = getRankStyles(index);
 
-                        {/* SMALL LABEL: Tournament Name */}
-                        <div className={`stat-label roll-text delay-${index + 3}`}>
-                            @ {round.tournamentName.toUpperCase()}
+                    return (
+                        <div
+                            key={index}
+                            className="stat-card list-mode roll-mask"
+                            style={{
+                                // Override default card styles with our custom Rank colors
+                                border: `1px solid ${styles.borderColor}`,
+                                background: styles.background,
+                                marginBottom: '1rem',
+                                padding: '1rem',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center', // Center content horizontally
+                                justifyContent: 'center',
+                                textAlign: 'center'
+                            }}
+                        >
+                            <div className={`roll-text delay-${index + 3}`} style={{ width: '100%' }}>
+                                {/* BIG TEXT: Round Name (Colored) */}
+                                <div style={{
+                                    fontSize: '1.4rem',
+                                    fontWeight: 800,
+                                    color: styles.textColor,
+                                    lineHeight: 1.2,
+                                    marginBottom: '0.25rem',
+                                    textTransform: 'uppercase'
+                                }}>
+                                    {round.roundName}
+                                </div>
+
+                                {/* SMALL LABEL: Tournament Name */}
+                                <div style={{
+                                    fontSize: '0.9rem',
+                                    opacity: 0.8,
+                                    color: '#ccc',
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '1px'
+                                }}>
+                                     {round.tournamentName}
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
 
         </div>

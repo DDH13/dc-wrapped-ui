@@ -46,7 +46,9 @@ import {
   SpeakerScoreProgressSlideBackground,
   NotEligibleSlide,
   FurthestOutroundTeaser,
-  FurthestOutroundTeaserBackground
+  FurthestOutroundTeaserBackground,
+  RoundsCountSlide,
+  RoundsCountSlideBackground
 } from "./slides";
 
 import { 
@@ -312,6 +314,8 @@ function App() {
 // We keep this here so you don't have to make too many files at once,
 // but you can move this to "EmailInputScreen.jsx" later if you want.
 
+// ---- Sub-Component: Email Input Screen (Internal Helper) -------
+
 function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible }) {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
@@ -332,13 +336,19 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                 ? await fetchWrappedDataForJudge(email.trim())
                 : await fetchWrappedDataForEmail(email.trim());
 
+            // 1. Safety Check: If API returns null/undefined immediately
+            if (!json) {
+                onNotEligible("not-found");
+                setIsLoading(false);
+                return;
+            }
+
             const rawUser = Array.isArray(json)
                 ? (isJudge ? json[0] : json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()))
                 : json;
 
-            // --- CHECK 1: NOT FOUND ---
+            // --- CHECK 1: NOT FOUND (Normal Case) ---
             if (!rawUser) {
-                // Instead of a small text error, we redirect to the slide
                 onNotEligible("not-found");
                 setIsLoading(false);
                 return;
@@ -354,7 +364,6 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                 }
 
                 // --- CHECK 3: LESS THAN 5 ROUNDS ---
-                // Assuming 'prelims_debated' tracks rounds. Adjust key if your DB is different.
                 if ((rawUser.prelims_debated || 0) < 5) {
                     onNotEligible("not-enough-rounds");
                     setIsLoading(false);
@@ -370,7 +379,11 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
 
         } catch (err) {
             console.error(err);
-            setError("Something went wrong connecting to the server.");
+
+            // 👇 THIS IS THE FIX 👇
+            // Instead of showing a text error, we assume the API failed because
+            // the user wasn't found (e.g. 404), so we redirect to the slide.
+            onNotEligible("not-found");
         } finally {
             setIsLoading(false);
         }
@@ -435,6 +448,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "overall-rank": return <OverallSpeaksRankedSlideBackground key={`bg-${slideId}`} />;
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
     case "score-progress": return <SpeakerScoreProgressSlideBackground key={`bg-${slideId}`} />;
+    case "rounds-count": return <RoundsCountSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -471,6 +485,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "overall-rank": return <OverallSpeaksRankedSlide slide={slide} />;
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
     case "score-progress": return <SpeakerScoreProgressSlide slide={slide} />;
+    case "rounds-count": return <RoundsCountSlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

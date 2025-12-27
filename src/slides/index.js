@@ -21,6 +21,7 @@ export { SpeakerScoreProgressTeaserSlide, SpeakerScoreProgressTeaserSlideBackgro
 export { SpeakerScoreProgressSlide, SpeakerScoreProgressSlideBackground } from "./SpeakerScoreProgressSlide";
 export { NotEligibleSlide} from "./NotEligibleSlide";
 export { FurthestOutroundTeaser, FurthestOutroundTeaserBackground} from "./FurthestOutroundTeaser";
+export { RoundsCountSlide, RoundsCountSlideBackground } from "./RoundsCountSlide";
 // Slide type to component mapping
 export const slideComponents = {
   intro: "IntroSlide",

@@ -1,5 +1,37 @@
 import React from "react";
 
+// --- HELPER: GET RANK COLORS (Reused from FurthestRoundSlide) ---
+const getRankStyles = (index) => {
+    // 0 = Gold, 1 = Silver, 2 = Bronze/Red
+    switch (index) {
+        case 0: // GOLD
+            return {
+                borderColor: 'rgba(255, 215, 0, 0.6)',
+                background: 'linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#FFD700'
+            };
+        case 1: // SILVER
+            return {
+                borderColor: 'rgba(192, 192, 192, 0.6)',
+                background: 'linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#C0C0C0'
+            };
+        case 2: // BRONZE / RED
+            return {
+                borderColor: 'rgba(220, 38, 38, 0.6)',
+                background: 'linear-gradient(90deg, rgba(220, 38, 38, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#FCA5A5'
+            };
+        default:
+            // Fallback for potentially more than 3 items if logic changes later
+            return {
+                borderColor: 'rgba(220, 38, 38, 0.6)',
+                background: 'linear-gradient(90deg, rgba(220, 38, 38, 0.1) 0%, rgba(0,0,0,0) 100%)',
+                textColor: '#FCA5A5'
+            };
+    }
+};
+
 export function SpeakerScoreRankingReveal({ slide }) {
     // 1. Get Data safely
     const performances = slide.data?.speaker_performances || [];
@@ -30,23 +62,19 @@ export function SpeakerScoreRankingReveal({ slide }) {
     }
 
     // ==========================================
-    // CASE 2: HAS SCORES (LIST VIEW)
+    // CASE 2: HAS SCORES (RANKED LIST VIEW)
     // ==========================================
 
-    // 1. Sort by Average Score (Descending)
+    // 1. Sort by Average Score (Descending), break ties with rank
     const sortedPerformances = [...performances].sort((a, b) => {
-        // Higher average is better
         const diff = (b.average || 0) - (a.average || 0);
-
-        // If averages are identical, break tie by Rank (Lower rank is better)
         if (diff === 0) {
             return (a.rank || 100) - (b.rank || 100);
         }
-
         return diff;
     });
 
-    // 2. Take Top 3 (Handles 1 or 2 items automatically)
+    // 2. Take Top 3
     const topScores = sortedPerformances.slice(0, 3);
 
     return (
@@ -59,38 +87,71 @@ export function SpeakerScoreRankingReveal({ slide }) {
                 </p>
             </div>
 
-            {/* 2. THE LIST (Uses the CSS classes from FurthestRoundSlide) */}
-            <div className="rounds-list-container">
-                {topScores.map((perf, index) => (
-                    <div
-                        key={index}
-                        // "stat-card" gives the red gradient/border
-                        // "list-mode" forces it into a horizontal bar layout
-                        className="stat-card list-mode roll-mask"
-                    >
-                        {/* BIG TEXT: Rank + Score */}
-                        {/* .toFixed(2) ensures "77" becomes "77.00" for consistency */}
-                        <div className={`stat-value list-value roll-text delay-${index + 2}`}>
-                            #{index + 1} {perf.average ? perf.average.toFixed(2) : "0.00"}
-                        </div>
+            {/* 2. THE LIST (Uses dynamic colors and centering) */}
+            <div className="rounds-list-container" style={{ width: '100%', maxWidth: '500px' }}>
+                {topScores.map((perf, index) => {
+                    // Get specific color styles based on index (0=Gold, 1=Silver, etc.)
+                    const styles = getRankStyles(index);
 
-                        {/* SMALL LABEL: Tournament Name */}
-                        <div className={`stat-label roll-text delay-${index + 2}`}>
-                            @ {perf.tournamentName.toUpperCase()}
+                    return (
+                        <div
+                            key={index}
+                            // Keep base classes for structural styles
+                            className="stat-card list-mode roll-mask"
+                            style={{
+                                // Override default colors with Rank colors
+                                border: `1px solid ${styles.borderColor}`,
+                                background: styles.background,
+                                // Force centering layout
+                                marginBottom: '1rem',
+                                padding: '1rem',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                textAlign: 'center'
+                            }}
+                        >
+                            <div className={`roll-text delay-${index + 2}`} style={{ width: '100%' }}>
+
+                                {/* BIG SCORE TEXT (Colored & Centered) */}
+                                <div style={{
+                                    fontSize: '2.5rem', // Make score big
+                                    fontWeight: 800,
+                                    color: styles.textColor,
+                                    lineHeight: 1,
+                                    marginBottom: '0.25rem'
+                                }}>
+                                    {perf.average ? perf.average.toFixed(2) : "0.00"}
+                                </div>
+
+                                {/* SMALL LABEL: Tournament Name */}
+                                <div style={{
+                                    fontSize: '0.9rem',
+                                    opacity: 0.8,
+                                    color: '#ccc',
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '1px'
+                                }}>
+                                    {perf.tournamentName.toUpperCase()}
+                                </div>
+
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
 
         </div>
     );
 }
 
-// Background Component (Reusing the subtle glow)
+// Background Component
 export function SpeakerScoreRankingRevealBackground() {
     return (
         <div className="slide-bg-decorations">
-            <div className="welcome-bg-glow" style={{ opacity: 0.15, background: 'radial-gradient(circle, rgba(220, 38, 38, 0.2) 0%, transparent 60%)' }} />
+            {/* Using a slightly more neutral gold/red mix for the background glow */}
+            <div className="welcome-bg-glow" style={{ opacity: 0.15, background: 'radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 60%)' }} />
         </div>
     );
 }

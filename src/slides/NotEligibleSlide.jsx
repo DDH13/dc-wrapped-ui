@@ -32,24 +32,33 @@ export function NotEligibleSlide({ reason }) {
 
     return (
         <div className="app-root app-gradient" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div className="slide-inner slide-center" style={{ justifyContent: 'center', padding: '2rem' }}>
+            <div className="slide-inner slide-center" style={{ justifyContent: 'center', padding: '2rem', width: '100%' }}>
 
-                {/* 1. BIG WHITE TEXT (Rising) */}
-                <div className="rise-up delay-1">
+                {/* 1. BIG WHITE TEXT (Responsive Fix) */}
+                <div className="rise-up delay-1" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
                     <h1 className="activity-circuit-text" style={{
-                        fontSize: 'clamp(3rem, 12vw, 6rem)',
+                        /* SUCCESSFUL FORMULA FROM PREVIOUS SLIDES */
+                        fontSize: 'clamp(3rem, 15vw, 6rem)',
                         lineHeight: 1,
                         marginBottom: '1.5rem',
+                        textAlign: 'center',
+
+                        /* Force container constraints */
+                        width: '100%',
+                        maxWidth: '100%',
+
+                        /* The "Break" Logic */
                         whiteSpace: 'normal',
+                        overflowWrap: 'break-word',
                         wordWrap: 'break-word',
-                        textAlign: 'center'
+                        hyphens: 'auto'
                     }}>
                         {content.title}
                     </h1>
                 </div>
 
                 {/* 2. SMALLER TEXT UNDER (Rising) */}
-                <div className="rise-up delay-2">
+                <div className="rise-up delay-2" style={{ width: '100%' }}>
                     <p className="slide-subtitle" style={{
                         fontSize: 'clamp(1rem, 4vw, 1.3rem)',
                         opacity: 0.8,
@@ -63,7 +72,7 @@ export function NotEligibleSlide({ reason }) {
                 </div>
 
                 {/* 3. TRY AGAIN BUTTON */}
-                <div className="rise-up delay-3" style={{ marginTop: '3rem', textAlign: 'center' }}>
+                <div className="rise-up delay-3" style={{ marginTop: '3rem', textAlign: 'center', width: '100%' }}>
                     <button
                         className="secondary-button"
                         onClick={() => window.location.reload()}

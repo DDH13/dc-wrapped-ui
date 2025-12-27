@@ -1,38 +1,47 @@
 import React from "react";
 
 export function ActivityRevealSlide({ slide }) {
+    // 👇 CHANGE 1: Destructure totalMinutes instead of minutes
     const {
-        minutes = 0,
-        percentile = 0,
-        variant = 'low' // Default to 'low' if missing
+        totalMinutes = 0,
+        percentile = 0
     } = slide.data;
 
-    // 👇 EDIT YOUR TEXT HERE
-    const textContent = {
-        high: {
-            intro: "That’s better than",
-            main: "OF THE CIRCUIT",
-            footnote: (
-                <>
-                    Okay,<br />
-                    Guess people must like listening to you after all.
-                </>
-            )
-        },
-        low: {
-            intro: "That puts you in the top",
-            main: "OF SPEAKERS",
-            footnote: (
-                <>
-                    Quality over quantity.<br />
-                    You chose your words carefully.
-                </>
-            )
-        }
-    };
+    // 1. Calculate Top X% logic
+    let rawTopX = 100 - Math.round(percentile);
 
-    // Select the text based on the variant
-    const content = variant === 'high' ? textContent.high : textContent.low;
+    // 2. HARDCODE CLAMP (0 & 100 Fix)
+    const topX = Math.max(1, Math.min(99, rawTopX));
+
+    // 3. Define Logic Tiers
+    const isElite = topX <= 20;
+    const isMid = topX <= 60;
+
+    // 4. Dynamic Content Selection
+    let footnote = "";
+
+    if (isElite) {
+        footnote = (
+            <>
+                Okay,<br />
+                Guess people must like listening to you after all.
+            </>
+        );
+    } else if (isMid) {
+        footnote = (
+            <>
+                Solid work.<br />
+                You're putting in the hours.
+            </>
+        );
+    } else {
+        footnote = (
+            <>
+                Quality over quantity.<br />
+                You chose your words carefully.
+            </>
+        );
+    }
 
     return (
         <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
@@ -40,28 +49,29 @@ export function ActivityRevealSlide({ slide }) {
             {/* 1. Intro Line */}
             <div className="rise-up delay-1">
                 <p className="activity-intro-text">
-                    <span style={{ color: '#fff', fontWeight: 'bold' }}>{minutes} minutes.</span> {content.intro}
+                    {/* 👇 CHANGE 2: Use totalMinutes here */}
+                    <span style={{ color: '#fff', fontWeight: 'bold' }}>{totalMinutes} minutes.</span> That puts you in the
                 </p>
             </div>
 
-            {/* 2. The Big Percentage */}
+            {/* 2. The Big Title */}
             <div className="rise-up delay-2">
-                <h1 className="activity-big-percent">
-                    {percentile}%
+                <h1 className="activity-big-percent" style={{ fontSize: 'clamp(4rem, 15vw, 7rem)' }}>
+                    TOP {topX}%
                 </h1>
             </div>
 
-            {/* 3. Main Headline */}
+            {/* 3. Subtitle */}
             <div className="rise-up delay-3">
                 <h2 className="activity-circuit-text">
-                    {content.main}
+                    OF THE CIRCUIT
                 </h2>
             </div>
 
-            {/* 4. The Footnote */}
+            {/* 4. Footnote */}
             <div className="rise-up delay-4" style={{ marginTop: '2rem' }}>
                 <p className="activity-footnote-text">
-                    {content.footnote}
+                    {footnote}
                 </p>
             </div>
 
