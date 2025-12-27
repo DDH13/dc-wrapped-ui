@@ -38,7 +38,6 @@ export async function fetchWrappedDataForJudge(judgeCode) {
 
 /**
  * Save quiz results for a user
- * TODO: Update endpoint when backend is ready
  * @param {string} identifier - Email or judge code
  * @param {string} userType - 'debater' or 'judge'
  * @param {object} quizData - Quiz results data
@@ -51,10 +50,9 @@ export async function saveQuizResults(identifier, userType, quizData) {
     throw new Error("Configuration error: API domain missing");
   }
 
-  // TODO: Update these endpoints when backend is ready
   const endpoint = userType === 'judge'
-    ? `/api/v1/judges/${encodeURIComponent(identifier)}/quiz`
-    : `/api/v1/debaters/${encodeURIComponent(identifier)}/quiz`;
+    ? `/api/v1/judges/personality/${encodeURIComponent(identifier)}`
+    : `/api/v1/debaters/personality/${encodeURIComponent(identifier)}`;
 
   const response = await fetch(`${domain}${endpoint}`, {
     method: 'POST',
@@ -62,11 +60,12 @@ export async function saveQuizResults(identifier, userType, quizData) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      identifier,
-      userType,
-      completedAt: quizData.completedAt,
-      personalityType: quizData.personalityType,
-      dimensionScores: quizData.dimensionScores
+      email: identifier,
+      attitude: quizData.dimensionScores.attitude,
+      manner: quizData.dimensionScores.manner,
+      matter: quizData.dimensionScores.matter,
+      method: quizData.dimensionScores.method,
+      personality: quizData.personalityType?.code
     })
   });
 
