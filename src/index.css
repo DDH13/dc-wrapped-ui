@@ -928,6 +928,25 @@ body {
   transform: translateY(-2px);
 }
 
+/* Quiz section on landing */
+.landing-quiz-section {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.landing-quiz-divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.3);
+  margin-bottom: 1.5rem;
+}
+
+.quiz-icon {
+  font-size: 1.2rem;
+}
+
 /* Responsive adjustments */
 @media (max-width: 480px) {
   .typewriter-text {
