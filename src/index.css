@@ -840,12 +840,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem;
   margin-bottom: 2rem; /* Spacing before text */
 }
 
 .logo-image {
-    width: 100px;
+    width: 150px;
     height: auto;
     object-fit: contain;
 }
@@ -1329,7 +1329,7 @@ body {
         display: flex;
         justify-content: center;
     }
-
+  }
 
 .activity-footnote-text {
     font-size: clamp(0.8rem, 3.5vw, 1rem);

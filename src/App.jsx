@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 // 👇 IMPORTING THE NEW COMPONENT
-import { fetchWrappedDataForEmail } from './api';
+import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
 import { mapDebaterToWrapped } from './DebaterMapper.js';
+import { mapJudgeToWrapped } from './JudgeMapper.js';
 import {
   LandingHome,
   IntroSlide,
@@ -43,12 +44,35 @@ import {
   SpeakerScoreProgressSlide,
   SpeakerScoreProgressSlideBackground
 } from "./slides";
+import { 
+  PlaceholderSlide, 
+  PlaceholderSlideBackground,
+  JudgeIntroSlide,
+  JudgeIntroSlideBackground,
+  RoundsIntroSlide,
+  RoundsIntroSlideBackground,
+  RoundsRevealSlide,
+  RoundsRevealSlideBackground,
+  ActivityPercentileSlide,
+  ActivityPercentileSlideBackground,
+  ScoringPatternIntroSlide,
+  ScoringPatternIntroSlideBackground,
+  ScoringBreakdownSlide,
+  ScoringBreakdownSlideBackground,
+  AverageSpeechScoreSlide,
+  AverageSpeechScoreSlideBackground,
+  InterestingStatsIntroSlide,
+  InterestingStatsIntroSlideBackground,
+  HarshnessLeniencyExplainerSlide,
+  HarshnessLeniencyExplainerSlideBackground
+} from "./judgeSlides";
 
 // ---- Main Controller -------------------------------------
 
 function App() {
   // Navigation State
   const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow"
+  const [userType, setUserType] = useState(null); // "debater" | "judge"
   
   // Data State
   const [email, setEmail] = useState("");
@@ -78,12 +102,8 @@ function App() {
   // --- Actions ---
 
   const handleRoleSelect = (role) => {
-    if (role === 'debater') {
-      setViewMode("email");
-    } else {
-      console.log("Judge flow not implemented yet");
-      // Optional: Add logic for Judge flow here later
-    }
+    setUserType(role);
+    setViewMode("email");
   };
 
   const handleDataLoaded = (data) => {
@@ -108,6 +128,7 @@ function App() {
     setWrappedData(null);
     setEmail("");
     setCurrentIndex(0);
+    setUserType(null);
     setViewMode("home"); // Go back to the very start (LandingHome)
   };
 
@@ -148,6 +169,7 @@ function App() {
         email={email}
         setEmail={setEmail}
         onDataLoaded={handleDataLoaded}
+        userType={userType}
       />
     );
   }
@@ -243,34 +265,39 @@ function App() {
 // We keep this here so you don't have to make too many files at once,
 // but you can move this to "EmailInputScreen.jsx" later if you want.
 
-function EmailInputScreen({ email, setEmail, onDataLoaded }) {
+function EmailInputScreen({ email, setEmail, onDataLoaded, userType }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const isJudge = userType === 'judge';
 
   const onSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
     if (!email.trim()) {
-      setError("Please enter an email.");
+      setError(isJudge ? "Please enter your judge code." : "Please enter an email.");
       return;
     }
 
     setIsLoading(true);
     try {
-      const json = await fetchWrappedDataForEmail(email.trim());
+      const json = isJudge 
+        ? await fetchWrappedDataForJudge(email.trim())
+        : await fetchWrappedDataForEmail(email.trim());
       
       const rawUser = Array.isArray(json) 
-        ? json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()) 
+        ? (isJudge ? json[0] : json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()))
         : json;
 
       if (!rawUser) {
-         setError("No data found for this email.");
+         setError(isJudge ? "No data found for this judge code." : "No data found for this email.");
          setIsLoading(false);
          return;
       }
 
-      const mappedData = mapDebaterToWrapped(rawUser);
+      const mappedData = isJudge
+        ? mapJudgeToWrapped(rawUser)
+        : mapDebaterToWrapped(rawUser);
       onDataLoaded(mappedData); // Pass data back up to App
 
     } catch (err) {
@@ -286,16 +313,20 @@ function EmailInputScreen({ email, setEmail, onDataLoaded }) {
       <div className="landing-card">
         <h1 className="app-title">Debate Wrapped</h1>
         <p className="app-subtitle">
-          Drop your email to see your year in debates, wrapped up like a highlight reel.
+          {isJudge 
+            ? "Enter your judge code to see your year in judging."
+            : "Drop your email to see your year in debates, wrapped up like a highlight reel."}
         </p>
 
         <form className="email-form" onSubmit={onSubmit}>
-          <label className="email-label" htmlFor="email">Email</label>
+          <label className="email-label" htmlFor="email">
+            {isJudge ? "Judge Code" : "Email"}
+          </label>
           <input
             id="email"
             className="email-input"
-            type="email"
-            placeholder="you@example.com"
+            type={isJudge ? "text" : "email"}
+            placeholder={isJudge ? "0755071f-e1cb-43dd-ba13-614b47ce73d0" : "you@example.com"}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}
@@ -339,6 +370,17 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
     case "closing": return <ClosingSlideBackground key={`bg-${slideId}`} />;
+    // Judge slides
+    case "judge-intro": return <JudgeIntroSlideBackground key={`bg-${slideId}`} />;
+    case "judge-rounds-intro": return <RoundsIntroSlideBackground key={`bg-${slideId}`} />;
+    case "judge-rounds-reveal": return <RoundsRevealSlideBackground key={`bg-${slideId}`} />;
+    case "judge-activity-percentile": return <ActivityPercentileSlideBackground key={`bg-${slideId}`} />;
+    case "judge-scoring-intro": return <ScoringPatternIntroSlideBackground key={`bg-${slideId}`} />;
+    case "judge-scoring-breakdown": return <ScoringBreakdownSlideBackground key={`bg-${slideId}`} />;
+    case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
+    case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
+    case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
+    case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
     default: return null;
   }
 }
@@ -364,6 +406,17 @@ function SlideContent({ slide, onNext }) {
     case "themes": return <ThemesSlide slide={slide} />;
     case "personality": return <PersonalitySlide slide={slide} />;
     case "closing": return <ClosingSlide slide={slide} />;
+    // Judge slides
+    case "judge-intro": return <JudgeIntroSlide slide={slide} onNext={onNext} />;
+    case "judge-rounds-intro": return <RoundsIntroSlide slide={slide} />;
+    case "judge-rounds-reveal": return <RoundsRevealSlide slide={slide} />;
+    case "judge-activity-percentile": return <ActivityPercentileSlide slide={slide} />;
+    case "judge-scoring-intro": return <ScoringPatternIntroSlide slide={slide} />;
+    case "judge-scoring-breakdown": return <ScoringBreakdownSlide slide={slide} />;
+    case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
+    case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
+    case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
+    case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
     default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;
   }
 }

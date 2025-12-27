@@ -18,3 +18,20 @@ export async function fetchWrappedDataForEmail(email) {
 
   return response.json();
 }
+
+export async function fetchWrappedDataForJudge(judgeCode) {
+  const domain = import.meta.env.VITE_API_DOMAIN;
+
+  if (!domain) {
+    console.error("Missing VITE_API_DOMAIN in .env file");
+    throw new Error("Configuration error: API domain missing");
+  }
+
+  const response = await fetch(`${domain}/api/v1/judges/code/${encodeURIComponent(judgeCode)}`);
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.statusText}`);
+  }
+
+  return response.json();
+}
