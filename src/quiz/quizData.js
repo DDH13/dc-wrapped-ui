@@ -798,7 +798,7 @@ function determinePersonalityType(scores) {
 // Get dimension names for display
 export function getDimensionLabel(dimension) {
   const labels = {
-    [DIMENSIONS.ATTITUDE]: 'Strategy',
+    [DIMENSIONS.ATTITUDE]: 'Attitude',
     [DIMENSIONS.MATTER]: 'Content Generation',
     [DIMENSIONS.METHOD]: 'Structure',
     [DIMENSIONS.MANNER]: 'Speaking Style'
@@ -806,7 +806,7 @@ export function getDimensionLabel(dimension) {
   return labels[dimension] || dimension;
 }
 
-// Strategy - Offense vs Defense
+// Attitude - Offense vs Defense
 // Method - adaptive vs rigid
 // Matter - creative vs methodical
 // Manner  - Flashy vs technical

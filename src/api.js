@@ -54,22 +54,27 @@ export async function saveQuizResults(identifier, userType, quizData) {
     ? `/api/v1/judges/personality/${encodeURIComponent(identifier)}`
     : `/api/v1/debaters/personality/${encodeURIComponent(identifier)}`;
 
+  const requestBody = {
+    attitude: quizData.dimensionScores.attitude,
+    manner: quizData.dimensionScores.manner,
+    matter: quizData.dimensionScores.matter,
+    method: quizData.dimensionScores.method,
+    personality: quizData.personalityType?.code
+  };
+
+  console.log('Making request to:', `${domain}${endpoint}`);
+  console.log('Request body:', requestBody);
+
   const response = await fetch(`${domain}${endpoint}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({
-      email: identifier,
-      attitude: quizData.dimensionScores.attitude,
-      manner: quizData.dimensionScores.manner,
-      matter: quizData.dimensionScores.matter,
-      method: quizData.dimensionScores.method,
-      personality: quizData.personalityType?.code
-    })
+    body: JSON.stringify(requestBody)
   });
 
   if (!response.ok) {
+    console.error('Response error:', response.status, response.statusText);
     throw new Error(`Failed to save quiz results: ${response.statusText}`);
   }
 

@@ -53,18 +53,26 @@ export function QuizContainer({
 
     try {
       // Get quiz result from context
-      const quizResult = window.__quizResult; // Temporary solution
+      const quizResult = window.__quizResult;
+      
+      console.log('Saving quiz results with:', {
+        identifier,
+        type,
+        personalityCode: quizResult.personalityType?.code,
+        dimensionScores: quizResult.dimensionScores
+      });
       
       await saveQuizResults(identifier, type, {
         personalityType: quizResult.personalityType,
         dimensionScores: quizResult.dimensionScores,
+        rawScores: quizResult.rawScores,
         completedAt: new Date().toISOString()
       });
 
       setShowSavePrompt(false);
       alert('Quiz results saved successfully!');
     } catch (err) {
-      console.error(err);
+      console.error('Error saving quiz results:', err);
       setSaveError('Failed to save results. Please try again.');
     } finally {
       setIsSaving(false);
