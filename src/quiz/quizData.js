@@ -6,7 +6,7 @@ export const QUESTION_TYPES = {
 
 // Personality Dimensions
 export const DIMENSIONS = {
-  STRATEGY: 'strategy',
+  ATTITUDE: 'attitude',
   MATTER: 'matter',
   METHOD: 'method',
   MANNER: 'manner'
@@ -414,141 +414,141 @@ export const questions = [
       { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
     ]
   },
-  // --- STRATEGY DIMENSION (Offense vs Defense) ---
+  // --- ATTITUDE DIMENSION (Offense vs Defense) ---
   {
     id: 'q27',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: "I find it more satisfying to point out a logical fallacy in an opponent's case than to add a new layer to my own.",
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: -50 } }, // Defense 
-      { value: 2, label: 'Disagree', scores: { strategy: -25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: 50 } }    // Offense
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: -50 } }, // Defense 
+      { value: 2, label: 'Disagree', scores: { attitude: -25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: 50 } }    // Offense
     ]
   },
   {
     id: 'q28',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'I spend more time in prep thinking about how to outframe my opponents than pre-emptive responses.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } },  // Offense
-      { value: 2, label: 'Disagree', scores: { strategy: 25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: -50 } }    // Defense 
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: 50 } },  // Offense
+      { value: 2, label: 'Disagree', scores: { attitude: 25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: -50 } }    // Defense 
     ]
   },
   {
     id: 'q29',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: "I like to win debates on the merits of my case rather than by showing why the other team's arguments don't stand.",
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } }, // Offense
-      { value: 2, label: 'Disagree', scores: { strategy: 25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: -50 } }     // Defense 
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: 50 } }, // Offense
+      { value: 2, label: 'Disagree', scores: { attitude: 25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: -50 } }     // Defense 
     ]
   },
   {
     id: 'q30',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: "I feel vulnerable if our team hasn't spent significant time on devil's advocate",
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } }, // Offense
-      { value: 2, label: 'Disagree', scores: { strategy: 25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: -50 } }    // Defense 
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: 50 } }, // Offense
+      { value: 2, label: 'Disagree', scores: { attitude: 25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: -50 } }    // Defense 
     ]
   },
   {
     id: 'q31',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'I prefer speaker positions that allow me to spend the majority of my time on rebuttal and clash.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: -50 } }, // Defense
-      { value: 2, label: 'Disagree', scores: { strategy: -25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: 50 } }     // Offense 
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: -50 } }, // Defense
+      { value: 2, label: 'Disagree', scores: { attitude: -25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: 50 } }     // Offense 
     ]
   },
   {
     id: 'q32',
     type: QUESTION_TYPES.MCQ,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'You are going 3rd in a very messy round. What is your approach?',
     options: [
-      { value: 'fortify', label: 'Aggressively respond to all of the material brought out by the other side', scores: { strategy: 50 } }, // Offense
-      { value: 'simplify', label: 'Try to simplify the debate and establish metrics as to why you should win', scores: { strategy: -50 } }, // Defense
+      { value: 'fortify', label: 'Aggressively respond to all of the material brought out by the other side', scores: { attitude: 50 } }, // Offense
+      { value: 'simplify', label: 'Try to simplify the debate and establish metrics as to why you should win', scores: { attitude: -50 } }, // Defense
     ]
   },
   {
     id: 'q33',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'I prioritize burden-pushing (telling the other team what they must prove) over expanding my own constructive points.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: -50 } }, // Defense
-      { value: 2, label: 'Disagree', scores: { strategy: -25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: 50 } }     // Offense
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: -50 } }, // Defense
+      { value: 2, label: 'Disagree', scores: { attitude: -25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: 50 } }     // Offense
     ]
   },
   {
     id: 'q34',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'In my speech I would rather have three minutes of solid, unshakeable constructive material than three minutes of devastating rebuttal.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } }, // Offense
-      { value: 2, label: 'Disagree', scores: { strategy: 25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: -50 } }    // Defense
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: 50 } }, // Offense
+      { value: 2, label: 'Disagree', scores: { attitude: 25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: -50 } }    // Defense
     ]
   },
   {
     id: 'q35',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'I often use POIs to trap opponents in contradictions rather than to clarify my own position.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: -50 } }, // Defense
-      { value: 2, label: 'Disagree', scores: { strategy: -25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: 50 } }     // Offense
+      { value: 1, label: 'Strongly Disagree', scores: { attitude: -50 } }, // Defense
+      { value: 2, label: 'Disagree', scores: { attitude: -25 } },
+      { value: 3, label: 'Neutral', scores: { attitude: 0 } },
+      { value: 4, label: 'Agree', scores: { attitude: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { attitude: 50 } }     // Offense
     ]
   },
   {
     id: 'q36',
     type: QUESTION_TYPES.MCQ,
-    dimension: DIMENSIONS.STRATEGY,
+    dimension: DIMENSIONS.ATTITUDE,
     text: 'The opposition has just delivered a surprising new argument. What is your immediate reaction?',
     options: [
       { 
         value: 'counter-attack', 
         label: 'Find the logical gaps and exploit them',
-        scores: { strategy: 50 } // Offense
+        scores: { attitude: 50 } // Offense
       },
       { 
         value: 'fortify', 
         label: 'Explain why your existing case already accounts for or outweighs this point', 
-        scores: { strategy: -50 } // Defense
+        scores: { attitude: -50 } // Defense
       },
       { 
         value: 'clash', 
         label: 'Frame the debate so their argument becomes irrelevant to the main criteria', 
-        scores: { strategy: -25 } // Defense
+        scores: { attitude: -25 } // Defense
       }
     ]
   }
@@ -741,7 +741,7 @@ export const personalityTypes = {
 
 // Scoring Algorithm
 export function calculatePersonality(answers) {
-  const dimensionScores = { strategy: 0, matter: 0, method: 0, manner: 0 };
+  const dimensionScores = { attitude: 0, matter: 0, method: 0, manner: 0 };
   
   questions.forEach(question => {
     const answer = answers[question.id];
@@ -779,7 +779,7 @@ function determinePersonalityType(scores) {
   const isFlashy = scores.manner >= 0;    // Flashy (positive) vs Technical (negative) 
   const isCreative = scores.matter >= 0;  // Creative (positive) vs Methodical (negative) 
   const isAdaptive = scores.method >= 0;  // Adaptive (positive) vs Rigid (negative) 
-  const isOffense = scores.strategy >= 0; // Offense (positive) vs Defense (negative) 
+  const isOffense = scores.attitude >= 0; // Offense (positive) vs Defense (negative) 
 
   // Construct the 4-letter code (e.g., "FCAO")
   const code = [
@@ -798,7 +798,7 @@ function determinePersonalityType(scores) {
 // Get dimension names for display
 export function getDimensionLabel(dimension) {
   const labels = {
-    [DIMENSIONS.STRATEGY]: 'Strategy',
+    [DIMENSIONS.ATTITUDE]: 'Strategy',
     [DIMENSIONS.MATTER]: 'Content Generation',
     [DIMENSIONS.METHOD]: 'Structure',
     [DIMENSIONS.MANNER]: 'Speaking Style'
@@ -814,7 +814,7 @@ export function getDimensionLabel(dimension) {
 // Get dimension descriptions
 export function getDimensionDescription(dimension, score) {
   const descriptions = {
-    strategy: { low: 'Defensive', mid: 'Balanced', high: 'Offensive' },
+    attitude: { low: 'Defensive', mid: 'Balanced', high: 'Offensive' },
     matter: { low: 'Methodical', mid: 'Balanced', high: 'Creative' },
     method: { low: 'Rigid', mid: 'Balanced', high: 'Adaptive' },
     manner: { low: 'Technical', mid: 'Balanced', high: 'Flashy' }
