@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
 import { mapDebaterToWrapped } from './DebaterMapper.js';
 import { mapJudgeToWrapped } from './JudgeMapper.js';
+import { QuizContainer } from './quiz';
 import {
   LandingHome,
   IntroSlide,
@@ -71,7 +72,7 @@ import {
 
 function App() {
   // Navigation State
-  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow"
+  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow" | "quiz"
   const [userType, setUserType] = useState(null); // "debater" | "judge"
   
   // Data State
@@ -132,6 +133,19 @@ function App() {
     setViewMode("home"); // Go back to the very start (LandingHome)
   };
 
+  const handleQuizStart = () => {
+    setViewMode("quiz");
+  };
+
+  const handleQuizReturn = () => {
+    if (wrappedData) {
+      setViewMode("slideshow");
+      setCurrentIndex(wrappedData.slides.length - 1); // Return to last slide
+    } else {
+      setViewMode("home");
+    }
+  };
+
   // --- Swipe Handlers ---
   const onTouchStart = (e) => {
     setIsPaused(true);
@@ -159,7 +173,7 @@ function App() {
 
   // 1. Show Home (Role Selection) - Uses the imported component
   if (viewMode === "home") {
-    return <LandingHome onSelectRole={handleRoleSelect} />;
+    return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} />;
   }
 
   // 2. Show Email Input Form
@@ -174,7 +188,20 @@ function App() {
     );
   }
 
-  // 3. Show Slideshow (If we have data)
+  // 3. Show Quiz
+  if (viewMode === "quiz") {
+    return (
+      <QuizContainer 
+        email={email}
+        userType={userType}
+        existingQuizData={wrappedData?.quizResults || null}
+        onReturnToWrapped={wrappedData ? handleQuizReturn : null}
+        onReturnToHome={handleRestart}
+      />
+    );
+  }
+
+  // 4. Show Slideshow (If we have data)
   if (viewMode === "slideshow" && wrappedData) {
     const slides = wrappedData.slides;
     const currentSlide = slides[currentIndex];
@@ -250,7 +277,7 @@ function App() {
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
             >
-              <SlideContent slide={currentSlide} onNext={handleNext} />
+              <SlideContent slide={currentSlide} onNext={handleNext} onStartQuiz={handleQuizStart} />
             </div>
           </div>
         </div>
@@ -385,7 +412,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
   }
 }
 
-function SlideContent({ slide, onNext }) {
+function SlideContent({ slide, onNext, onStartQuiz }) {
   switch (slide.type) {
     case "welcome": return <WelcomeSlide slide={slide} onNext={onNext} />
     case "minutes": return <MinutesSlideIntro slide={slide} />;
@@ -405,7 +432,7 @@ function SlideContent({ slide, onNext }) {
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;
     case "personality": return <PersonalitySlide slide={slide} />;
-    case "closing": return <ClosingSlide slide={slide} />;
+    case "closing": return <ClosingSlide slide={slide} onStartQuiz={onStartQuiz} />;
     // Judge slides
     case "judge-intro": return <JudgeIntroSlide slide={slide} onNext={onNext} />;
     case "judge-rounds-intro": return <RoundsIntroSlide slide={slide} />;

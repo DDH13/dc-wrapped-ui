@@ -2,7 +2,7 @@ import React, { useState} from 'react';
 // import logo from '../assets/dclogo.png';
 import logo from '../assets/dc-logo.svg';
 
-export default function LandingHome({ onSelectRole }) {
+export default function LandingHome({ onSelectRole, onStartQuiz }) {
   // Optional: State to handle selection if needed later
   const [role, setRole] = useState(null);
 
@@ -43,6 +43,19 @@ export default function LandingHome({ onSelectRole }) {
             Debater
           </button>
         </div>
+
+        {/* Quiz Button */}
+        {onStartQuiz && (
+          <div className="landing-quiz-section">
+            <div className="landing-quiz-divider"></div>
+            <button 
+              className="secondary-button landing-btn"
+              onClick={onStartQuiz}
+            >
+              Take the Personality Quiz
+            </button>
+          </div>
+        )}
 
       </div>
     </div>
