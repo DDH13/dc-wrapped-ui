@@ -67,6 +67,12 @@ export const mapDebaterToWrapped = (backendData) => {
             },
 
             {
+                id: "furthest-teaser",
+                type: "furthest-teaser", // Matches the case in App.jsx
+                data: {}
+            },
+
+            {
                 id: "furthest-round",
                 type: "furthest-round", // This 'type' string must match what we check in App.jsx
                 data: {

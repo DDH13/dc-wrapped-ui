@@ -29,23 +29,23 @@ const getBadgeImage = (roundName) => {
 export function FurthestRoundSlide({ slide }) {
     const rounds = slide.data?.furthest_rounds || [];
 
-    // --- CASE 1: NO BREAK ROUNDS (GHOST VIEW) ---
+    // --- CASE 1: NO BREAKS (THE PROPHECY) ---
     if (rounds.length === 0) {
         return (
             <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
                 <div className="roll-mask" style={{ marginBottom: '1rem' }}>
                     <h2 className="activity-circuit-text roll-text delay-1" style={{ fontSize: '2.5rem', color: '#9ca3af' }}>
-                        NO BREAKS.
+                        ROBBED.
                     </h2>
                 </div>
                 <div className="roll-mask" style={{ marginBottom: '2rem' }}>
                     <div className="roll-text delay-2" style={{ fontSize: '6rem', lineHeight: 1 }}>
-                        👻
+                        🔮
                     </div>
                 </div>
                 <div className="roll-mask" style={{ marginBottom: '2rem' }}>
                     <p className="slide-subtitle roll-text delay-3" style={{ opacity: 0.8, fontSize: '1.1rem', maxWidth: '400px', margin: '0 auto' }}>
-                        We checked the archives. We checked the bin. We found absolutely nothing.
+                        Judges were blind. The debating gods are waiting. Your era begins next year.
                     </p>
                 </div>
             </div>
