@@ -1329,7 +1329,7 @@ body {
         display: flex;
         justify-content: center;
     }
-
+  }
 
 .activity-footnote-text {
     font-size: clamp(0.8rem, 3.5vw, 1rem);
