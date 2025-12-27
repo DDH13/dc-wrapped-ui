@@ -5,6 +5,7 @@ import { QuestionScreen } from './components/QuestionScreen';
 import { QuizResults } from './components/QuizResults';
 import { SaveResultsPrompt } from './components/SaveResultsPrompt';
 import { saveQuizResults } from '../api';
+import './QuizContainer.css';
 
 export function QuizContainer({ 
   email, 
@@ -16,6 +17,7 @@ export function QuizContainer({
   const [quizState, setQuizState] = useState('check'); // 'check' | 'landing' | 'quiz' | 'results' | 'existing-results'
   const [showSavePrompt, setShowSavePrompt] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [saveSuccess, setSaveSuccess] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [forceRetake, setForceRetake] = useState(false);
 
@@ -70,7 +72,9 @@ export function QuizContainer({
       });
 
       setShowSavePrompt(false);
-      alert('Quiz results saved successfully!');
+      setSaveSuccess(true);
+      // Clear success message after 3 seconds
+      setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
       console.error('Error saving quiz results:', err);
       setSaveError('Failed to save results. Please try again.');
@@ -115,6 +119,7 @@ export function QuizContainer({
         handleSkipSave={handleSkipSave}
         isSaving={isSaving}
         saveError={saveError}
+        saveSuccess={saveSuccess}
       />
     </QuizProvider>
   );
@@ -134,7 +139,8 @@ function QuizContent({
   handleSaveResults,
   handleSkipSave,
   isSaving,
-  saveError
+  saveError,
+  saveSuccess
 }) {
   const { isComplete, result } = useQuiz();
 
@@ -168,6 +174,14 @@ function QuizContent({
   if (quizState === 'results') {
     return (
       <>
+        {saveSuccess && (
+          <div className="save-success-notification">
+            <div className="notification-content">
+              <span className="notification-icon">✓</span>
+              <span className="notification-text">Quiz results saved successfully!</span>
+            </div>
+          </div>
+        )}
         <QuizResults 
           onRetake={onRetake}
           onReturn={onReturn}
