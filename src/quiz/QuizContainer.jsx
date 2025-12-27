@@ -5,6 +5,7 @@ import { QuestionScreen } from './components/QuestionScreen';
 import { QuizResults } from './components/QuizResults';
 import { SaveResultsPrompt } from './components/SaveResultsPrompt';
 import { saveQuizResults } from '../api';
+import './QuizContainer.css';
 
 export function QuizContainer({ 
   email, 
@@ -16,6 +17,7 @@ export function QuizContainer({
   const [quizState, setQuizState] = useState('check'); // 'check' | 'landing' | 'quiz' | 'results' | 'existing-results'
   const [showSavePrompt, setShowSavePrompt] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [saveSuccess, setSaveSuccess] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [forceRetake, setForceRetake] = useState(false);
 
@@ -53,19 +55,30 @@ export function QuizContainer({
 
     try {
       // Get quiz result from context
-      const quizResult = window.__quizResult; // Temporary solution
+      const quizResult = window.__quizResult;
       
       await saveQuizResults(identifier, type, {
         personalityType: quizResult.personalityType,
         dimensionScores: quizResult.dimensionScores,
+        rawScores: quizResult.rawScores,
         completedAt: new Date().toISOString()
       });
 
       setShowSavePrompt(false);
-      alert('Quiz results saved successfully!');
+      setSaveSuccess(true);
+      // Clear success message after 3 seconds
+      setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
-      console.error(err);
-      setSaveError('Failed to save results. Please try again.');
+      console.error('Error saving quiz results:', err);
+      
+      // Handle 404 errors with user-friendly messages
+      if (err.status === 404) {
+        const userLabel = type === 'judge' ? 'Judge' : 'Debater';
+        const userIdentifier = type === 'judge' ? 'judge code' : 'email';
+        setSaveError(`We could not find a ${userLabel} with this ${userIdentifier}. Please check with the admin whether your ${userIdentifier} is registered.`);
+      } else {
+        setSaveError('Failed to save results. Please try again.');
+      }
     } finally {
       setIsSaving(false);
     }
@@ -107,6 +120,7 @@ export function QuizContainer({
         handleSkipSave={handleSkipSave}
         isSaving={isSaving}
         saveError={saveError}
+        saveSuccess={saveSuccess}
       />
     </QuizProvider>
   );
@@ -126,7 +140,8 @@ function QuizContent({
   handleSaveResults,
   handleSkipSave,
   isSaving,
-  saveError
+  saveError,
+  saveSuccess
 }) {
   const { isComplete, result } = useQuiz();
 
@@ -160,6 +175,14 @@ function QuizContent({
   if (quizState === 'results') {
     return (
       <>
+        {saveSuccess && (
+          <div className="save-success-notification">
+            <div className="notification-content">
+              <span className="notification-icon">✓</span>
+              <span className="notification-text">Quiz results saved successfully!</span>
+            </div>
+          </div>
+        )}
         <QuizResults 
           onRetake={onRetake}
           onReturn={onReturn}

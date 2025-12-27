@@ -38,7 +38,6 @@ export async function fetchWrappedDataForJudge(judgeCode) {
 
 /**
  * Save quiz results for a user
- * TODO: Update endpoint when backend is ready
  * @param {string} identifier - Email or judge code
  * @param {string} userType - 'debater' or 'judge'
  * @param {object} quizData - Quiz results data
@@ -51,27 +50,43 @@ export async function saveQuizResults(identifier, userType, quizData) {
     throw new Error("Configuration error: API domain missing");
   }
 
-  // TODO: Update these endpoints when backend is ready
   const endpoint = userType === 'judge'
-    ? `/api/v1/judges/${encodeURIComponent(identifier)}/quiz`
-    : `/api/v1/debaters/${encodeURIComponent(identifier)}/quiz`;
+    ? `/api/v1/judges/personality/${encodeURIComponent(identifier)}`
+    : `/api/v1/debaters/personality/${encodeURIComponent(identifier)}`;
+
+  const requestBody = {
+    attitude: quizData.dimensionScores.attitude,
+    manner: quizData.dimensionScores.manner,
+    matter: quizData.dimensionScores.matter,
+    method: quizData.dimensionScores.method,
+    personality: quizData.personalityType?.code
+  };
 
   const response = await fetch(`${domain}${endpoint}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({
-      identifier,
-      userType,
-      completedAt: quizData.completedAt,
-      personalityType: quizData.personalityType,
-      dimensionScores: quizData.dimensionScores
-    })
+    body: JSON.stringify(requestBody)
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to save quiz results: ${response.statusText}`);
+    console.error('Response error:', response.status, response.statusText);
+    
+    // Parse error response to get detailed error message
+    let errorMessage = `Failed to save quiz results: ${response.statusText}`;
+    try {
+      const errorData = await response.json();
+      errorMessage = errorData.message || errorMessage;
+    } catch (e) {
+      // If response isn't JSON, use statusText
+      console.error('Error parsing error response JSON:', e);
+    }
+    
+    // Create error object with status code for client-side handling
+    const error = new Error(errorMessage);
+    error.status = response.status;
+    throw error;
   }
 
   return response.json();
