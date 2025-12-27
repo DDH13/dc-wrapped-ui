@@ -62,9 +62,6 @@ export async function saveQuizResults(identifier, userType, quizData) {
     personality: quizData.personalityType?.code
   };
 
-  console.log('Making request to:', `${domain}${endpoint}`);
-  console.log('Request body:', requestBody);
-
   const response = await fetch(`${domain}${endpoint}`, {
     method: 'POST',
     headers: {
@@ -75,7 +72,21 @@ export async function saveQuizResults(identifier, userType, quizData) {
 
   if (!response.ok) {
     console.error('Response error:', response.status, response.statusText);
-    throw new Error(`Failed to save quiz results: ${response.statusText}`);
+    
+    // Parse error response to get detailed error message
+    let errorMessage = `Failed to save quiz results: ${response.statusText}`;
+    try {
+      const errorData = await response.json();
+      errorMessage = errorData.message || errorMessage;
+    } catch (e) {
+      // If response isn't JSON, use statusText
+      console.error('Error parsing error response JSON:', e);
+    }
+    
+    // Create error object with status code for client-side handling
+    const error = new Error(errorMessage);
+    error.status = response.status;
+    throw error;
   }
 
   return response.json();

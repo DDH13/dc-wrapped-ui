@@ -43,11 +43,6 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
         </div>
 
 
-        <div className="results-advice">
-          <h3 className="results-section-title">Growth Opportunity</h3>
-          <p className="advice-text">{personalityType.advice}</p>
-        </div>
-
         <div className="results-actions">
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz

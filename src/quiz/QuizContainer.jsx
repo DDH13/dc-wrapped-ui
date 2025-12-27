@@ -57,13 +57,6 @@ export function QuizContainer({
       // Get quiz result from context
       const quizResult = window.__quizResult;
       
-      console.log('Saving quiz results with:', {
-        identifier,
-        type,
-        personalityCode: quizResult.personalityType?.code,
-        dimensionScores: quizResult.dimensionScores
-      });
-      
       await saveQuizResults(identifier, type, {
         personalityType: quizResult.personalityType,
         dimensionScores: quizResult.dimensionScores,
@@ -77,7 +70,15 @@ export function QuizContainer({
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
       console.error('Error saving quiz results:', err);
-      setSaveError('Failed to save results. Please try again.');
+      
+      // Handle 404 errors with user-friendly messages
+      if (err.status === 404) {
+        const userLabel = type === 'judge' ? 'Judge' : 'Debater';
+        const userIdentifier = type === 'judge' ? 'judge code' : 'email';
+        setSaveError(`We could not find a ${userLabel} with this ${userIdentifier}. Please check with the admin whether your ${userIdentifier} is registered.`);
+      } else {
+        setSaveError('Failed to save results. Please try again.');
+      }
     } finally {
       setIsSaving(false);
     }
