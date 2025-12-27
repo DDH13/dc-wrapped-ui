@@ -36,9 +36,9 @@ export const PERSONALITY_TYPE_TITLES = {
 export const questions = [
   // --- MANNER DIMENSION (Flashy vs Technical) ---
   {
-    id: 'man1',
+    id: 'q1',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE, // Mapped to Manner
+    dimension: DIMENSIONS.MANNER,
     text: 'Sometimes simplifying analysis is worth it to make a speech feel memorable and emotionally engaging.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } }, // Very Technical
@@ -49,22 +49,9 @@ export const questions = [
     ]
   },
   {
-    id: 'man2',
+    id: 'q2',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
-    text: 'Clear structure matters more than delivery style.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } }, // Very Flashy
-      { value: 2, label: 'Disagree', scores: { manner: 25 } },      // Flashy
-      { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: -25 } },        // Technical
-      { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }   // Very Technical
-    ]
-  },
-  {
-    id: 'man3',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
+    dimension: DIMENSIONS.MANNER,
     text: 'I make a conscious effort to include humour and analogies in my speeches.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
@@ -75,10 +62,10 @@ export const questions = [
     ]
   },
   {
-    id: 'man4',
+    id: 'q3',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
-    text: 'I sometimes prioritise strong rhetoric over making sure my argument is logically sound',
+    dimension: DIMENSIONS.MANNER,
+    text: 'You would rather use strong rhetoric to establish favourable framing than covering logical gaps in a speech.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
@@ -88,49 +75,10 @@ export const questions = [
     ]
   },
   {
-    id: 'man5',
+    id: 'q4',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
-    text: 'How the core of the argument is conveyed to the judge is more important than clearly defined levels of analysis.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
-      { value: 2, label: 'Disagree', scores: { manner: -25 } },
-      { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
-    ]
-  },
-  {
-    id: 'man6',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
-    text: 'If I could win debates by aura farming instead of out-reasoning my opponents, I would do it.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
-      { value: 2, label: 'Disagree', scores: { manner: -25 } },
-      { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
-    ]
-  },
-  {
-    id: 'man7',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
-    text: 'Using strong rhetoric to establish favourable framing is more important than covering all logical gaps in a speech.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
-      { value: 2, label: 'Disagree', scores: { manner: -25 } },
-      { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
-    ]
-  },
-  {
-    id: 'man8',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
-    text: 'Technical explanations and careful weighing are more persuasive than painting a picture of real world scenarios or hypotheticals',
+    dimension: DIMENSIONS.MANNER,
+    text: 'You find technical explanations and careful weighing to be more persuasive than painting a picture of real world scenarios or hypotheticals',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
       { value: 2, label: 'Disagree', scores: { manner: 25 } },
@@ -140,9 +88,9 @@ export const questions = [
     ]
   },
   {
-    id: 'man9',
+    id: 'q5',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
+    dimension: DIMENSIONS.MANNER,
     text: 'I am conscious of my tone, pacing, and emphasis while speaking',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
@@ -153,9 +101,9 @@ export const questions = [
     ]
   },
   {
-    id: 'man10',
+    id: 'q6',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
+    dimension: DIMENSIONS.MANNER,
     text: 'You often crack a few risky jokes if you know the judge will be cool with it',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
@@ -166,9 +114,9 @@ export const questions = [
     ]
   },
   {
-    id: 'man11',
+    id: 'q7',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STYLE,
+    dimension: DIMENSIONS.MANNER,
     text: 'I feel nervous when I don’t have my entire speech mapped out after 90 seconds',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
@@ -179,9 +127,9 @@ export const questions = [
     ]
   },
   {
-    id: 'man12',
+    id: 'q8',
     type: QUESTION_TYPES.MCQ,
-    dimension: DIMENSIONS.STYLE,
+    dimension: DIMENSIONS.MANNER,
     text: 'You are going first and opposing a motion about cutting welfare spending. How would you contextualise the debate?',
     options: [
       { 
@@ -208,9 +156,9 @@ export const questions = [
   },
   // --- MATTER DIMENSION (Creative vs Methodical) ---
   {
-    id: 'mat1',
+    id: 'q9',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION, // Mapped to Matter
+    dimension: DIMENSIONS.MATTER,
     text: 'My best arguments usually come from sudden insights or intuitive leaps rather than step-by-step planning.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: -50 } }, // Very Methodical
@@ -221,9 +169,9 @@ export const questions = [
     ]
   },
   {
-    id: 'mat2',
+    id: 'q10',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
+    dimension: DIMENSIONS.MATTER,
     text: 'I prefer breaking arguments down into clear premises and conclusions before presenting them.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: 50 } }, // Very Creative
@@ -234,9 +182,9 @@ export const questions = [
     ]
   },
   {
-    id: 'mat3',
+    id: 'q11',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
+    dimension: DIMENSIONS.MATTER,
     text: 'I often come up with unconventional angles that others in the room don’t immediately see.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: -50 } },
@@ -247,10 +195,10 @@ export const questions = [
     ]
   },
   {
-    id: 'mat4',
+    id: 'q12',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
-    text: 'I feel more confident responding when I can follow a structured checklist or framework.',
+    dimension: DIMENSIONS.MATTER,
+    text: 'I have a structured checklist or framework for responding to arguments.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: 50 } },
       { value: 2, label: 'Disagree', scores: { matter: 25 } },
@@ -260,9 +208,9 @@ export const questions = [
     ]
   },
   {
-    id: 'mat5',
+    id: 'q13',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
+    dimension: DIMENSIONS.MATTER,
     text: 'I enjoy setting up the debate in unexpected ways to gain strategic advantage.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: -50 } },
@@ -273,10 +221,10 @@ export const questions = [
     ]
   },
   {
-    id: 'mat6',
+    id: 'q14',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
-    text: 'I rely on my matter file and established principles when constructing my arguments.',
+    dimension: DIMENSIONS.MATTER,
+    text: 'I heavily rely on established principles when constructing my arguments.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: 50 } },
       { value: 2, label: 'Disagree', scores: { matter: 25 } },
@@ -286,10 +234,11 @@ export const questions = [
     ]
   },
   {
+    // TODO fix id
     id: 'mat7',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
-    text: 'When we’re running out of prep time, I trust my instincts more than structured reasoning.',
+    dimension: DIMENSIONS.MATTER,
+    text: 'I like to trust my instincts more than structured reasoning.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: -50 } },
       { value: 2, label: 'Disagree', scores: { matter: -25 } },
@@ -299,22 +248,9 @@ export const questions = [
     ]
   },
   {
-    id: 'mat8',
+    id: 'q15',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
-    text: 'I would rather deliver fewer arguments that are carefully organized than many arguments that cover multiple themes.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { matter: 50 } },
-      { value: 2, label: 'Disagree', scores: { matter: 25 } },
-      { value: 3, label: 'Neutral', scores: { matter: 0 } },
-      { value: 4, label: 'Agree', scores: { matter: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { matter: -50 } }
-    ]
-  },
-  {
-    id: 'mat9',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.PREPARATION,
+    dimension: DIMENSIONS.MATTER,
     text: 'I like experimenting with novel arguments or approaches to doing speeches during practices to test what sticks.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: -50 } },
@@ -325,20 +261,15 @@ export const questions = [
     ]
   },
   {
-    id: 'mat10',
+    id: 'q16',
     type: QUESTION_TYPES.MCQ,
-    dimension: DIMENSIONS.PREPARATION,
+    dimension: DIMENSIONS.MATTER,
     text: 'The motion is “This house prefers the use of jury trials over bench trials.” What is the first thing you think about when coming up with arguments?',
     options: [
       { 
         value: 'pillars', 
         label: 'Pillars of justice', 
         scores: { matter: -50 } // Very Methodical
-      },
-      { 
-        value: 'cases', 
-        label: 'Identifying what kind of cases would be affected by the motion', 
-        scores: { matter: -25 } // Methodical
       },
       { 
         value: 'stakeholder', 
@@ -349,10 +280,10 @@ export const questions = [
   },
   // --- METHOD DIMENSION (Adaptive vs Rigid) ---
   {
-    id: 'meth1',
+    id: 'q17',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION, // Mapped to Method
-    text: 'The way I structure my speech rarely depends on the flow of the debate.',
+    dimension: DIMENSIONS.METHOD,
+    text: 'The way I structure my speech rarely varies from debate to debate.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { method: 50 } }, // Very Adaptive
       { value: 2, label: 'Disagree', scores: { method: 25 } },      // Adaptive
@@ -362,10 +293,10 @@ export const questions = [
     ]
   },
   {
-    id: 'meth2',
+    id: 'q18',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
-    text: 'I often finalise my speech structure during the previous speaker’s speech depending on what they say.',
+    dimension: DIMENSIONS.METHOD,
+    text: 'Judges often tell me that my signposting and transitions could be clearer.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { method: -50 } },
       { value: 2, label: 'Disagree', scores: { method: -25 } },
@@ -375,35 +306,30 @@ export const questions = [
     ]
   },
   {
-    id: 'meth3',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
-    text: 'I often spend extra time on signposting and transitions between different sections of my speech.',
+    id: 'q19',
+    type: QUESTION_TYPES.MCQ,
+    dimension: DIMENSIONS.METHOD,
+    text: 'Someone offered you a difficult POI, how do you respond?',  
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
-      { value: 2, label: 'Disagree', scores: { method: 25 } },
-      { value: 3, label: 'Neutral', scores: { method: 0 } },
-      { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
+      { value: 'wing', label: 'Create a novel response on the fly', scores: { method: 25 } }, // Adaptive
+      { value: 'stick', label: 'Default back to your main talking points', scores: { method: -50 } }, // Rigid
     ]
   },
   {
-    id: 'meth4',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
-    text: 'I sometimes create content on the fly for POI responses instead of defaulting back to our main talking points.',
+    id: 'q19',
+    type: QUESTION_TYPES.MCQ,
+    dimension: DIMENSIONS.METHOD,
+    text: 'You are on opp 2 and prop 2 has given a very different interpretation of the motion to prop 1. How do you structure your speech?',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { method: -50 } },
-      { value: 2, label: 'Disagree', scores: { method: -25 } },
-      { value: 3, label: 'Neutral', scores: { method: 0 } },
-      { value: 4, label: 'Agree', scores: { method: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: 50 } }
+      { value: 'align', label: 'Improvise, Adapt, Overcome!', scores: { method: 25 } }, 
+      { value: 'adapt', label: 'Try to address both paradigms where possible', scores: { method: -25 } }, // Rigid
+      { value: 'balance', label: 'Try to convince the judge to disregard prop 2 and stick to my original strategy', scores: { method: -50 } }, // Rigid
     ]
   },
   {
-    id: 'meth5',
+    id: 'q20',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
+    dimension: DIMENSIONS.METHOD,
     text: 'I rarely deviate from my notes mid-speech.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
@@ -414,74 +340,48 @@ export const questions = [
     ]
   },
   {
-    id: 'meth6',
+    id: 'q21',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
+    dimension: DIMENSIONS.METHOD,
     text: 'I’m uncomfortable outside my usual speaker position.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
       { value: 2, label: 'Disagree', scores: { method: 25 } },
       { value: 3, label: 'Neutral', scores: { method: 0 } },
       { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
+      { value: 5, label: 'Strongly Agree', scores: { method: -50 } } // Rigid
     ]
   },
   {
-    id: 'meth7',
+    id: 'q22',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
-    text: 'I feel most confident when I can map out a consistent internal structure for each speech before entering the round.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
-      { value: 2, label: 'Disagree', scores: { method: 25 } },
-      { value: 3, label: 'Neutral', scores: { method: 0 } },
-      { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
-    ]
-  },
-  {
-    id: 'meth8',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
+    dimension: DIMENSIONS.METHOD,
     text: 'I avoid independently adjusting our strategy beyond what was discussed in prep.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
       { value: 2, label: 'Disagree', scores: { method: 25 } },
       { value: 3, label: 'Neutral', scores: { method: 0 } },
       { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
+      { value: 5, label: 'Strongly Agree', scores: { method: -50 } } // Rigid
     ]
   },
   {
-    id: 'meth9',
+    id: 'q23',
     type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
-    text: 'I think keeping a fixed, predictable speech structure helps judges follow and appreciate my case.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
-      { value: 2, label: 'Disagree', scores: { method: 25 } },
-      { value: 3, label: 'Neutral', scores: { method: 0 } },
-      { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
-    ]
-  },
-  {
-    id: 'meth10',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.COMMUNICATION,
+    dimension: DIMENSIONS.METHOD,
     text: 'Clash point analysis and thematic rebuttal are overrated.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
-      { value: 2, label: 'Disagree', scores: { method: 25 } },
+      { value: 1, label: 'Strongly Disagree', scores: { method: -50 } }, // Rigid
+      { value: 2, label: 'Disagree', scores: { method: -25 } },
       { value: 3, label: 'Neutral', scores: { method: 0 } },
-      { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
+      { value: 4, label: 'Agree', scores: { method: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { method: 50 } }
     ]
   },
   {
-    id: 'meth11',
+    id: 'q24',
     type: QUESTION_TYPES.MCQ,
-    dimension: DIMENSIONS.COMMUNICATION,
+    dimension: DIMENSIONS.METHOD,
     text: 'You have a case with arguments covering economy, social justice and the environment as themes. How would you prioritise the arguments?',
     options: [
       { value: 'vulnerable', label: 'Most vulnerable stakeholder', scores: { method: -25 } }, // Rigid
@@ -491,9 +391,9 @@ export const questions = [
     ]
   },
   {
-    id: 'meth12',
+    id: 'q25',
     type: QUESTION_TYPES.MCQ,
-    dimension: DIMENSIONS.COMMUNICATION,
+    dimension: DIMENSIONS.METHOD,
     text: 'You are going prop 3, and opp 2 has given 4 distinct themes of analysis. How do you structure your speech?',
     options: [
       { value: 'flip', label: 'Try and flip some of the exact themes and then cover the rest in your clashes', scores: { method: 50 } }, // Flexible
@@ -501,9 +401,22 @@ export const questions = [
       { value: 'general', label: 'Do some general response for the new content in opp 2 and address the rest in your clashes', scores: { method: -25 } } // Rigid
     ]
   },
+  {
+    id: 'q26',
+    type: QUESTION_TYPES.LIKERT,
+    dimension: DIMENSIONS.METHOD,
+    text: 'How the core of the argument is conveyed to the judge is more important than clearly defined levels of analysis.',
+    options: [
+      { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
+      { value: 2, label: 'Disagree', scores: { method: 25 } },
+      { value: 3, label: 'Neutral', scores: { method: 0 } },
+      { value: 4, label: 'Agree', scores: { method: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
+    ]
+  },
   // --- STRATEGY DIMENSION (Offense vs Defense) ---
   {
-    id: 's1',
+    id: 'q27',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
     text: "I find it more satisfying to point out a logical fallacy in an opponent's case than to add a new layer to my own.",
@@ -516,10 +429,10 @@ export const questions = [
     ]
   },
   {
-    id: 's2',
+    id: 'q28',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
-    text: 'I spend more time in prep thinking about how to resist potential pre-emptives than how to rebut others.',
+    text: 'I spend more time in prep thinking about how to outframe my opponents than pre-emptive responses.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } },  // Offense
       { value: 2, label: 'Disagree', scores: { strategy: 25 } },
@@ -529,23 +442,23 @@ export const questions = [
     ]
   },
   {
-    id: 's3',
+    id: 'q29',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
-    text: "Even if my own case is simple, I can win by showing why the other teams' arguments cannot possibly stand.",
+    text: "I like to win debates on the merits of my case rather than by showing why the other team's arguments don't stand.",
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: -50 } }, // Defense
-      { value: 2, label: 'Disagree', scores: { strategy: -25 } },
+      { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } }, // Offense
+      { value: 2, label: 'Disagree', scores: { strategy: 25 } },
       { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: 50 } }     // Offense 
+      { value: 4, label: 'Agree', scores: { strategy: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { strategy: -50 } }     // Defense 
     ]
   },
   {
-    id: 's4',
+    id: 'q30',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
-    text: "I feel vulnerable if I haven't spent significant time pre-empting my own arguments.",
+    text: "I feel vulnerable if our team hasn't spent significant time on devil's advocate",
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } }, // Offense
       { value: 2, label: 'Disagree', scores: { strategy: 25 } },
@@ -555,7 +468,7 @@ export const questions = [
     ]
   },
   {
-    id: 's5',
+    id: 'q31',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
     text: 'I prefer speaker positions that allow me to spend the majority of my time on rebuttal and clash.',
@@ -568,33 +481,17 @@ export const questions = [
     ]
   },
   {
-    id: 's6',
-    type: QUESTION_TYPES.LIKERT,
+    id: 'q32',
+    type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.STRATEGY,
-    text: 'A "winning" speech is one where your team\'s constructive material remains completely standing by the end of the round.',
+    text: 'You are going 3rd in a very messy round. What is your approach?',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: 50 } }, // Offense
-      { value: 2, label: 'Disagree', scores: { strategy: 25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: -50 } }    // Defense
+      { value: 'fortify', label: 'Aggressively respond to all of the material brought out by the other side', scores: { strategy: 50 } }, // Offense
+      { value: 'simplify', label: 'Try to simplify the debate and establish metrics as to why you should win', scores: { strategy: -50 } }, // Defense
     ]
   },
   {
-    id: 's7',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.STRATEGY,
-    text: 'I am comfortable winning a "messy" round by simply being the most aggressive team in the room.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { strategy: -50 } }, // Defense
-      { value: 2, label: 'Disagree', scores: { strategy: -25 } },
-      { value: 3, label: 'Neutral', scores: { strategy: 0 } },
-      { value: 4, label: 'Agree', scores: { strategy: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { strategy: 50 } }     // Offense
-    ]
-  },
-  {
-    id: 's8',
+    id: 'q33',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
     text: 'I prioritize burden-pushing (telling the other team what they must prove) over expanding my own constructive points.',
@@ -607,7 +504,7 @@ export const questions = [
     ]
   },
   {
-    id: 's9',
+    id: 'q34',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
     text: 'In my speech I would rather have three minutes of solid, unshakeable constructive material than three minutes of devastating rebuttal.',
@@ -620,7 +517,7 @@ export const questions = [
     ]
   },
   {
-    id: 's10',
+    id: 'q35',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.STRATEGY,
     text: 'I often use POIs to trap opponents in contradictions rather than to clarify my own position.',
@@ -633,14 +530,14 @@ export const questions = [
     ]
   },
   {
-    id: 's11',
+    id: 'q36',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.STRATEGY,
     text: 'The opposition has just delivered a surprising new argument. What is your immediate reaction?',
     options: [
       { 
         value: 'counter-attack', 
-        label: 'Find the logical hole and tear it down immediately', 
+        label: 'Find the logical gaps and exploit them',
         scores: { strategy: 50 } // Offense
       },
       { 
@@ -651,7 +548,7 @@ export const questions = [
       { 
         value: 'clash', 
         label: 'Frame the debate so their argument becomes irrelevant to the main criteria', 
-        scores: { strategy: 25 } // Offense/Adaptive
+        scores: { strategy: -25 } // Defense
       }
     ]
   }
