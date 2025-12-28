@@ -6,6 +6,7 @@ export function ScoringPatternIntroSlide({ slide }) {
   return (
     <div className="slide-inner slide-center">
       <p className="slide-subtitle" style={{ fontStyle: 'italic', marginBottom: '2.5rem', fontSize: '1.1rem' }}>
+        {/* TODO dynamic */}
         "Prime Ministers &gt; Whips"<br/>
         <span style={{ fontStyle: 'normal', fontSize: '0.9rem' }}>— {firstName}</span>
       </p>
