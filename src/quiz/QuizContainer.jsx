@@ -20,6 +20,7 @@ export function QuizContainer({
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [forceRetake, setForceRetake] = useState(false);
+  const [resultsSaved, setResultsSaved] = useState(false);
 
   const hasAuth = !!(email && userType);
 
@@ -66,6 +67,7 @@ export function QuizContainer({
 
       setShowSavePrompt(false);
       setSaveSuccess(true);
+      setResultsSaved(true);
       // Clear success message after 3 seconds
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
@@ -122,6 +124,8 @@ export function QuizContainer({
         isSaving={isSaving}
         saveError={saveError}
         saveSuccess={saveSuccess}
+        resultsSaved={resultsSaved}
+        setResultsSaved={setResultsSaved}
       />
     </QuizProvider>
   );
@@ -143,7 +147,9 @@ function QuizContent({
   handleSkipSave,
   isSaving,
   saveError,
-  saveSuccess
+  saveSuccess,
+  resultsSaved,
+  setResultsSaved
 }) {
   const { isComplete, result, resetQuiz } = useQuiz();
 
@@ -162,6 +168,7 @@ function QuizContent({
       } else {
         // Auto-save if user has auth
         handleSaveResults(email, userType);
+        setResultsSaved(true);
       }
     }
   }, [isComplete, result, hasAuth, email, userType]);
@@ -193,6 +200,7 @@ function QuizContent({
           onReturn={onReturn}
           onSavePrompt={() => setShowSavePrompt(true)}
           hasAuth={hasAuth}
+          resultsSaved={resultsSaved || hasAuth}
         />
         {showSavePrompt && (
           <SaveResultsPrompt 

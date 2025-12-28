@@ -4,7 +4,7 @@ import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizD
 import { PersonalityMatches } from './PersonalityMatches';
 import './QuizResults.css';
 
-export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
+export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved }) {
   const { result } = useQuiz();
   const [showMatches, setShowMatches] = useState(false);
 
@@ -63,9 +63,20 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz
           </button>
-          <button className="results-button primary" onClick={() => setShowMatches(true)}>
-            Find Matches
-          </button>
+          <div className="button-wrapper">
+            <button 
+              className="results-button primary" 
+              onClick={() => setShowMatches(true)}
+              disabled={!resultsSaved}
+            >
+              Find Matches
+            </button>
+            {!resultsSaved && (
+              <div className="button-tooltip">
+                Save your results first to find matches
+              </div>
+            )}
+          </div>
           {!hasAuth && (
             <button className="results-button primary" onClick={onSavePrompt}>
               Save My Results
