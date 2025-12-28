@@ -1,7 +1,5 @@
 // Central export file for all slide components
 export { default as LandingHome } from './LandingHome';
-export { StatSlide, StatSlideBackground } from "./StatSlide";
-export { ThemesSlide, ThemesSlideBackground } from "./ThemesSlide";
 export { PersonalitySlide, PersonalitySlideBackground } from "./PersonalitySlide";
 export { ClosingSlide, ClosingSlideBackground } from "./ClosingSlide";
 export { WelcomeSlide, WelcomeSlideBackground } from "./WelcomeSlide";

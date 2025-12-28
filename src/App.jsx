@@ -383,7 +383,8 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
             <div className="landing-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
 
                 {/* 1. ANIMATED TITLE */}
-                <h1 className="app-title">Debate Wrapped</h1>
+                <h1 className="app-title">Debate Wrapped 2025</h1>
+
 
                 <p className="app-subtitle">
                     {isJudge
