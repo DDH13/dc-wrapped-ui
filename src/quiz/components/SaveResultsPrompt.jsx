@@ -18,7 +18,7 @@ export function SaveResultsPrompt({ onSave, onSkip, isLoading, error }) {
         <div className="save-prompt-header">
           <h2 className="save-prompt-title">Save Your Results?</h2>
           <p className="save-prompt-description">
-            Enter your email or judge code to save your personality results and access them anytime.
+            Enter your email or judge code to save your personality results.
           </p>
         </div>
 

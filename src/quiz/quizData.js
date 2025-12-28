@@ -39,7 +39,7 @@ export const questions = [
     id: 'q1',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'Sometimes simplifying analysis is worth it to make a speech feel memorable and emotionally engaging.',
+    text: 'Sometimes simplifying analysis is worth it to make a speech feel memorable',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } }, // Very Technical
       { value: 2, label: 'Disagree', scores: { manner: -25 } },      // Technical
@@ -65,7 +65,7 @@ export const questions = [
     id: 'q3',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'You would rather use strong rhetoric to establish favourable framing than covering logical gaps in a speech.',
+    text: 'Under time constraints you would rather use strong rhetoric to establish favourable framing than cover logical gaps in a speech.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
@@ -78,7 +78,7 @@ export const questions = [
     id: 'q4',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'You find technical explanations and careful weighing to be more persuasive than painting a picture of real world scenarios or hypotheticals',
+    text: 'You think Debating is vastly superior to Gavel or any form of public speaking.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
       { value: 2, label: 'Disagree', scores: { manner: 25 } },
@@ -90,14 +90,14 @@ export const questions = [
   {
     id: 'q5',
     type: QUESTION_TYPES.LIKERT,
+    text: 'I\'m more likely to be spotted talking about \'epistemic access\' rather than how Saman doesn\'t have money to go to school.',
     dimension: DIMENSIONS.MANNER,
-    text: 'I am conscious of my tone, pacing, and emphasis while speaking',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
-      { value: 2, label: 'Disagree', scores: { manner: -25 } },
+      { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
+      { value: 2, label: 'Disagree', scores: { manner: 25 } },
       { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
+      { value: 4, label: 'Agree', scores: { manner: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }
     ]
   },
   {
@@ -117,13 +117,13 @@ export const questions = [
     id: 'q7',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'I feel nervous when I don’t have my entire speech mapped out after 90 seconds',
+    text: 'I would rather be remembered for my great speeches than the number of tournaments I won.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
-      { value: 2, label: 'Disagree', scores: { manner: 25 } },
+      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
+      { value: 2, label: 'Disagree', scores: { manner: -25 } },
       { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }
+      { value: 4, label: 'Agree', scores: { manner: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
     ]
   },
   {
@@ -234,7 +234,6 @@ export const questions = [
     ]
   },
   {
-    // TODO fix id
     id: 'mat7',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MATTER,
@@ -562,7 +561,7 @@ export const personalityTypes = {
   'improviser': {
     id: 'improviser',
     name: 'The Improviser',
-    description: 'Flashy · Creative · Adaptive · Offense. You think fast, reframe on the fly, and win rounds by energy and insight.',
+    description: 'Flashy · Creative · Adaptive · Offensive. You think fast, reframe on the fly, and win rounds energetically.',
     traits: ['Energetic', 'Creative', 'Adaptive', 'High-Pressure'],
     strengths: ['Quick reframing', 'High-energy delivery', 'Adaptability', 'Pressure'],
     advice: 'Your spontaneity is your strength. Ensure your creative reframes are grounded in solid logic.',
@@ -573,7 +572,7 @@ export const personalityTypes = {
   'visionary': {
     id: 'visionary',
     name: 'The Visionary',
-    description: 'Flashy · Creative · Rigid · Defense. You paint a vivid, compelling picture and refuse to let the opposition distract from that vision.',
+    description: 'Flashy · Creative · Rigid · Defensive. You paint a vivid, compelling picture and refuse to let the opposition distract the judge from that vision.',
     traits: ['Vivid', 'Compelling', 'Focused', 'Creative'],
     strengths: ['Vivid case painting', 'Compelling narrative', 'Focus control', 'Vision maintenance'],
     advice: 'Your vision is captivating. Be ready to defend the core of your narrative against technical nitpicking.',
@@ -584,7 +583,7 @@ export const personalityTypes = {
   'maverick': {
     id: 'maverick',
     name: 'The Maverick',
-    description: 'Flashy · Creative · Adaptive · Defense. A "chaos agent" who protects an unconventional case through wit and unexpected framing.',
+    description: 'Flashy · Creative · Adaptive · Defensive. A "chaos agent" who protects an unconventional case through wit and clever framing.',
     traits: ['Chaotic', 'Witty', 'High-Energy', 'Defensive Framing'],
     strengths: ['Narrative protection', 'Witty reframing', 'Chaos management', 'Unique perspective'],
     advice: 'Your chaos is a shield. Channel it strategically so judges understand the intent behind the subversion.',
@@ -595,7 +594,7 @@ export const personalityTypes = {
   'showrunner': {
     id: 'showrunner',
     name: 'The Showrunner',
-    description: 'Flashy · Creative · Rigid · Offense. You build bold, memorable cases and aggressively push your narrative over your opponents.',
+    description: 'Flashy · Creative · Rigid · Offensive. You build bold, memorable cases and aggressively push your narrative over your opponents.',
     traits: ['Polished', 'Bold', 'Memorable', 'Aggressive Narrative'],
     strengths: ['Compelling construction', 'Memorable delivery', 'Strong case design', 'Offensive flair'],
     advice: 'Your polished cases are impressive. Use your flair to not just build your world, but actively dismantle theirs.',
@@ -606,7 +605,7 @@ export const personalityTypes = {
   'strategist': {
     id: 'strategist',
     name: 'The Strategist',
-    description: 'Flashy · Methodical · Adaptive · Offense. You balance structure with performance, attacking aggressively while keeping the audience engaged.',
+    description: 'Flashy · Methodical · Adaptive · Offensive. You balance structure with creativity, attacking aggressively while keeping the audience engaged.',
     traits: ['Strategic', 'Engaging', 'Methodical', 'Adaptive'],
     strengths: ['Balanced structure', 'Smooth adaptations', 'Aggressive offense', 'Audience engagement'],
     advice: 'You have the best of both worlds. Use your strategic foundation to make bold moves with confidence.',
@@ -617,7 +616,7 @@ export const personalityTypes = {
   'duelist': {
     id: 'duelist',
     name: 'The Duelist',
-    description: 'Flashy · Methodical · Adaptive · Defense. You combine sharp rebuttals with a commanding presence to shield the most difficult arguments.',
+    description: 'Flashy · Methodical · Adaptive · Defensive. You use sharp rebuttals with a commanding presence to shield the crux of your case.',
     traits: ['Sharp', 'Commanding', 'Technical', 'Protective'],
     strengths: ['Sharp rebuttals', 'Commanding presence', 'Logical shielding', 'High-stakes handling'],
     advice: 'Your dueling skills are formidable. Use your presence to shield your case from the opponents\' best attacks.',
@@ -628,10 +627,10 @@ export const personalityTypes = {
   'mercenary': {
     id: 'mercenary',
     name: 'The Mercenary',
-    description: 'Flashy · Methodical · Rigid · Offense. A high-rhetoric "hitman" who treats the round like a checklist of targets to delete.',
+    description: 'Flashy · Methodical · Rigid · Offensive. You are an entertaining debater who strategically targets and dismantles opponent arguments with precision.',
     traits: ['Clinical', 'Rhetorical', 'Precise', 'Aggressive'],
-    strengths: ['Target elimination', 'Systematic offense', 'Persuasive logic', 'Argument deletion'],
-    advice: 'Your precision is devastating. Balance your "hit-list" with a narrative so the judge feels the impact of your kills.',
+    strengths: ['Strategic argument dismantling', 'Systematic offense', 'Persuasive logic', 'Clean execution'],
+    advice: 'Your precision is strong. Pair your systematic attacks with a clear narrative so judges understand the strategic intent.',
     icon: '🏹',
     color: '#B91C1C',
     code: 'FMRO'
@@ -639,7 +638,7 @@ export const personalityTypes = {
   'sentinel': {
     id: 'sentinel',
     name: 'The Sentinel',
-    description: 'Flashy · Methodical · Rigid · Defense. You deliver a "gold-standard" case and use strong rhetoric to make your positions feel morally superior.',
+    description: 'Flashy · Methodical · Rigid · Defensive. You deliver a "gold-standard" case and use strong rhetoric to make your positions feel superior.',
     traits: ['Polished', 'Rhetorical', 'Moral', 'Rigid'],
     strengths: ['Gold-standard case', 'Strong rhetoric', 'Moral positioning', 'Polished delivery'],
     advice: 'Your rhetorical power is undeniable. Ensure your logical substance is as heavy as your moral weight.',
@@ -652,7 +651,7 @@ export const personalityTypes = {
   'disruptor': {
     id: 'disruptor',
     name: 'The Disruptor',
-    description: 'Technical · Creative · Adaptive · Offense. You find the "weird" angle that undermines the opponent\'s entire premise.',
+    description: 'Technical · Creative · Adaptive · Offensive. You find the "weird" angle that undermines the opponent\'s entire premise.',
     traits: ['Unconventional', 'Undermining', 'Technical', 'Adaptive'],
     strengths: ['Premise undermining', 'Unconventional angles', 'Redirection', 'Technical disruption'],
     advice: 'Your weird angles are powerful. Explain them clearly so judges see the brilliance, not just the complexity.',
@@ -663,7 +662,7 @@ export const personalityTypes = {
   'innovator': {
     id: 'innovator',
     name: 'The Innovator',
-    description: 'Technical · Creative · Adaptive · Defense. You find unconventional angles and integrate them seamlessly to keep your case safe.',
+    description: 'Technical · Creative · Adaptive · Defensive. You find unconventional angles and integrate them seamlessly to keep your case safe.',
     traits: ['Technical', 'Creative', 'Seamless', 'Protective'],
     strengths: ['Clever argument angles', 'Seamless integration', 'Adaptive defense', 'Nuanced logic'],
     advice: 'Your technical creativity is a great shield. Don\'t let the novelty of your defense distract from the main clash.',
@@ -674,7 +673,7 @@ export const personalityTypes = {
   'hunter': {
     id: 'hunter',
     name: 'The Hunter',
-    description: 'Technical · Creative · Rigid · Offense. You attack with novel logic while sticking to a set path of destruction.',
+    description: 'Technical · Creative · Rigid · Offensive. You attack with novel rebuttals while sticking to a set path of destruction.',
     traits: ['Novel', 'Technical', 'Rigid Offense', 'Incisive'],
     strengths: ['Unique attacks', 'Logical persistence', 'Deep analysis', 'Predatory logic'],
     advice: 'You are great at finding the gap. Just remember to check if the opponent has moved before you strike.',
@@ -685,7 +684,7 @@ export const personalityTypes = {
   'architect': {
     id: 'architect',
     name: 'The Architect',
-    description: 'Technical · Creative · Rigid · Defense. You design elegant arguments and complex analysis that is immune to offhand rebuttal.',
+    description: 'Technical · Creative · Rigid · Defensive. You design elegant arguments and complex analysis that is immune to offhand rebuttal.',
     traits: ['Elegant', 'Novel', 'Technical', 'Structural'],
     strengths: ['Elegant design', 'Novel approaches', 'Complex analysis', 'Airtight construction'],
     advice: 'Your designs are masterful. Ensure they aren\'t so complex that the judge loses the "why" behind the "how".',
@@ -696,7 +695,7 @@ export const personalityTypes = {
   'analyst': {
     id: 'analyst',
     name: 'The Analyst',
-    description: 'Technical · Methodical · Adaptive · Offense. You track clashes carefully and restructure logic with lethal precision.',
+    description: 'Technical · Methodical · Adaptive · Offensive. You track clashes carefully and restructure the debate with lethal precision.',
     traits: ['Analytical', 'Methodical', 'Precise', 'Adaptive'],
     strengths: ['Clash tracking', 'Efficient restructuring', 'Logical adaptation', 'Lethal precision'],
     advice: 'Your analytical mind is a weapon. Use it to dominate clash rounds and surgically remove the opponent\'s case.',
@@ -707,7 +706,7 @@ export const personalityTypes = {
   'guardian': {
     id: 'guardian',
     name: 'The Guardian',
-    description: 'Technical · Methodical · Adaptive · Defense. You adapt logic mid-round to keep the home case safe from evolving attacks.',
+    description: 'Technical · Methodical · Adaptive · Defensive. You adapt mid-round to keep the case safe from evolving attacks.',
     traits: ['Protective', 'Logical', 'Methodical', 'Adaptive'],
     strengths: ['Logical shielding', 'Real-time defense', 'Burden shifting', 'Case maintenance'],
     advice: 'Your defensive shields are impressive. Balance them with offensive pressure so you aren\'t just reacting.',
@@ -718,7 +717,7 @@ export const personalityTypes = {
   'assassin': {
     id: 'assassin',
     name: 'The Assassin',
-    description: 'Technical · Methodical · Rigid · Offense. A systems-based debater who hunts for logical gaps with cold, mechanical efficiency.',
+    description: 'Technical · Methodical · Rigid · Offensive. A systematic debater who hunts for logical gaps with cold, mechanical efficiency.',
     traits: ['Clinical', 'Systematic', 'Precise', 'Cold'],
     strengths: ['Gap detection', 'Systematic approach', 'Cold logic', 'Efficiency'],
     advice: 'Your precision is devastating. Remember to make your logic "human" enough for the judge to want to vote for it.',
@@ -729,7 +728,7 @@ export const personalityTypes = {
   'fortress': {
     id: 'fortress',
     name: 'The Fortress',
-    description: 'Technical · Methodical · Rigid · Defense. You win by building an impenetrable "wall" of logic that is impossible to break.',
+    description: 'Technical · Methodical · Rigid · Defensive. You win by building an impenetrable "wall" of logic. May god have mercy on the speaker after you.',
     traits: ['Impenetrable', 'Logical', 'Systematic', 'Bulletproof'],
     strengths: ['Airtight logic', 'No gaps', 'Repeatable systems', 'Consistency'],
     advice: 'Your fortress is strong. Consider adding some "counter-attacks" so you don\'t win by default.',
@@ -761,6 +760,8 @@ export function calculatePersonality(answers) {
   // Since total raw scores per dimension can now be high (e.g., +/- 500), 
   // map the range to 0-10 where 5 is neutral.
   const normalizedScores = {};
+  // eslint-disable-next-line no-unused-vars
+  const maxRawScore = 500; // Maximum absolute raw score per dimension
   Object.entries(dimensionScores).forEach(([dimension, score]) => {
     normalizedScores[dimension] = Math.max(0, Math.min(10, (score / 100) + 5));
   });

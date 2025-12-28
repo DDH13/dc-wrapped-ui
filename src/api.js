@@ -91,3 +91,24 @@ export async function saveQuizResults(identifier, userType, quizData) {
 
   return response.json();
 }
+
+/**
+ * Fetch debaters with the same personality type
+ * @param {string} personalityCode - The personality code to search for
+ */
+export async function fetchDebatersByPersonality(personalityCode) {
+  const domain = import.meta.env.VITE_API_DOMAIN;
+
+  if (!domain) {
+    console.error("Missing VITE_API_DOMAIN in .env file");
+    throw new Error("Configuration error: API domain missing");
+  }
+
+  const response = await fetch(`${domain}/api/v1/debaters/personality/find/${encodeURIComponent(personalityCode)}`);
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.statusText}`);
+  }
+
+  return response.json();
+}

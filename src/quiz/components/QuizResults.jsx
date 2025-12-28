@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuiz } from '../QuizContext';
 import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizData';
+import { PersonalityMatches } from './PersonalityMatches';
 import './QuizResults.css';
 
 export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
   const { result } = useQuiz();
+  const [showMatches, setShowMatches] = useState(false);
 
   if (!result) {
     return <div>Loading results...</div>;
@@ -16,22 +18,34 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
     <div className="quiz-results">
       <div className="results-card">
         <div className="results-header">
-          <div className="results-icon">{personalityType.icon}</div>
+          <div className="results-icon"></div>
+          {personalityType.id && (
+            <img 
+              src={new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.png`, import.meta.url).href}
+              alt={personalityType.name}
+              className="results-image"
+              onError={(e) => {
+                // Fallback if image doesn't exist
+                e.target.style.display = 'none';
+              }}
+            />
+          )}
           <h1 className="results-title">{personalityType.name}</h1>
+          <h1 className="results-subtitle">{personalityType.code} {personalityType.icon}</h1>
           <p className="results-description">{personalityType.description}</p>
         </div>
 
-        <div className="results-traits">
+        {/* <div className="results-traits">
           <h3 className="results-section-title">Your Key Traits</h3>
           <div className="trait-tags">
             {personalityType.traits.map((trait, index) => (
               <span key={index} className="trait-tag">{trait}</span>
             ))}
           </div>
-        </div>
+        </div> */}
 
         <div className="results-dimensions">
-          <h3 className="results-section-title">Your Debate Profile</h3>
+          <h3 className="results-section-title">Your Traits</h3>
           {Object.entries(dimensionScores).map(([dimension, score]) => (
             <DimensionBar 
               key={dimension}
@@ -42,10 +56,12 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           ))}
         </div>
 
-
         <div className="results-actions">
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz
+          </button>
+          <button className="results-button secondary" onClick={() => setShowMatches(true)}>
+            Find Matches
           </button>
           {!hasAuth && (
             <button className="results-button primary" onClick={onSavePrompt}>
@@ -53,12 +69,20 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
             </button>
           )}
           {onReturn && (
-            <button className="results-button primary" onClick={onReturn}>
+            <button className="results-button secondary" onClick={onReturn}>
               {hasAuth ? 'Return to Wrapped' : 'Return to Home'}
             </button>
           )}
         </div>
       </div>
+
+      {showMatches && (
+        <PersonalityMatches 
+          personalityCode={personalityType.code}
+          personalityName={personalityType.name}
+          onClose={() => setShowMatches(false)}
+        />
+      )}
     </div>
   );
 }
@@ -80,7 +104,7 @@ function DimensionBar({ label, description, score }) {
             background: getBarColor(score)
           }}
         >
-          <span className="dimension-score">{score.toFixed(1)}</span>
+          <span className="dimension-score">{(score * 10).toFixed(0) + '%'}</span>
         </div>
       </div>
     </div>
