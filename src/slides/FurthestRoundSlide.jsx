@@ -59,20 +59,50 @@ const getRankStyles = (index) => {
 export function FurthestRoundSlide({ slide }) {
     const rounds = slide.data?.furthest_rounds || [];
 
-    // --- CASE 1: NO BREAKS ---
+    // --- CASE 1: NO BREAKS (HEARTBREAK VERSION) ---
     if (rounds.length === 0) {
         return (
             <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
+
+                {/* 1. Title */}
                 <div className="roll-mask" style={{ marginBottom: '1rem' }}>
                     <h2 className="activity-circuit-text roll-text delay-1" style={{ fontSize: '2.5rem', color: '#9ca3af' }}>
                         ROBBED.
                     </h2>
                 </div>
-                <div className="roll-mask" style={{ marginBottom: '2rem' }}>
-                    <div className="roll-text delay-2" style={{ fontSize: '6rem', lineHeight: 1 }}>
-                        🔮
+
+                {/* 2. The Broken Heart Graphic (SVG) */}
+                <div className="roll-mask" style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'center' }}>
+                    <div className="roll-text delay-2 floating-graphic">
+                        <svg
+                            width="140"
+                            height="140"
+                            viewBox="0 0 100 100"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            style={{ filter: 'drop-shadow(0 0 15px rgba(220, 38, 38, 0.5))' }}
+                        >
+                            {/* The Heart Shape (Red Fill) */}
+                            <path
+                                d="M50 90 C50 90 10 65 10 35 C10 18 25 10 40 18 C48 22 50 28 50 28 C50 28 52 22 60 18 C75 10 90 18 90 35 C90 65 50 90 50 90 Z"
+                                fill="#dc2626"
+                                stroke="#b91c1c"
+                                strokeWidth="2"
+                            />
+
+                            {/* The Crack (Jagged Line) */}
+                            <path
+                                d="M50 25 L42 40 L58 55 L42 70 L50 88"
+                                stroke="#111827" /* Dark gray/black crack */
+                                strokeWidth="4"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
                     </div>
                 </div>
+
+                {/* 3. The Text */}
                 <div className="roll-mask" style={{ marginBottom: '2rem' }}>
                     <p className="slide-subtitle roll-text delay-3" style={{ opacity: 0.8, fontSize: '1.1rem', maxWidth: '400px', margin: '0 auto' }}>
                         Judges were blind. The debating gods are waiting. Your era begins next year.

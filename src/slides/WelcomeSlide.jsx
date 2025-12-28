@@ -24,9 +24,8 @@ export function WelcomeSlide({ slide, onNext }) {
                 </p>
 
                 <p className="welcome-text animate-up delay-2">
-                    It was a questionable year, with some questionable competition,
-                    but hey! You’re alive (for the most part) and ready to see how
-                    good/bad you did :D
+                    You faced questionable motions, confusing calls, and some truly
+                    interesting opponents. But hey, you’re still standing
                 </p>
 
                 <p className="welcome-text highlight animate-up delay-3">
