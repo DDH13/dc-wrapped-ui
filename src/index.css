@@ -1262,7 +1262,7 @@ body {
     -webkit-background-clip: text; /* Essential for Safari/Chrome */
 
     /* 4. Animate it */
-    animation: glitchSlide 3s linear infinite;
+    animation: glitchSlide 8s linear infinite;
 }
 
 @keyframes glitchSlide {
