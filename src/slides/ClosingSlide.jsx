@@ -16,7 +16,7 @@ export function ClosingSlide({ slide }) {
                 className="primary-button large"
                 onClick={() => window.location.reload()} // Optional: Refreshes app to start over
             >
-                Start a new debate season
+                Return to Home
             </button>
         </div>
     );

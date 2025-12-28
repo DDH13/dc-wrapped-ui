@@ -4,6 +4,7 @@ import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
 import { mapDebaterToWrapped } from './DebaterMapper.js';
 import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
+import dcLogo from './assets/dc-logo.svg';
 import {
   LandingHome,
   PersonalitySlide,
@@ -65,7 +66,9 @@ import {
   InterestingStatsIntroSlide,
   InterestingStatsIntroSlideBackground,
   HarshnessLeniencyExplainerSlide,
-  HarshnessLeniencyExplainerSlideBackground
+  HarshnessLeniencyExplainerSlideBackground,
+  JudgeClosingSlide,
+  JudgeClosingSlideBackground
 } from "./judgeSlides";
 
 // ---- Main Controller -------------------------------------
@@ -91,6 +94,45 @@ function App() {
   //Track why they aren't eligible
   const [ineligibilityReason, setIneligibilityReason] = useState(null);
 
+  // --- Hash-based Navigation (for back button support) ---
+  useEffect(() => {
+    // Update hash when viewMode changes
+    if (viewMode === "home") {
+      window.history.replaceState(null, '', window.location.pathname);
+    } else if (viewMode === "email") {
+      window.location.hash = "email";
+    } else if (viewMode === "slideshow") {
+      window.location.hash = "slideshow";
+    } else if (viewMode === "quiz") {
+      window.location.hash = "quiz";
+    } else if (viewMode === "not-eligible") {
+      window.location.hash = "not-eligible";
+    }
+  }, [viewMode]);
+
+  useEffect(() => {
+    // Listen for back button (hashchange event)
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1); // Remove the '#'
+      
+      if (!hash || hash === "") {
+        // Back to home
+        handleRestart();
+      }
+      // If hash exists but doesn't match current viewMode, user manually changed it
+      // We don't need to handle other cases as viewMode drives the hash
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    
+    // Check initial hash on mount
+    const initialHash = window.location.hash.slice(1);
+    if (!initialHash) {
+      setViewMode("home");
+    }
+
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   // --- Auto-Advance Engine ---
   useEffect(() => {
@@ -200,6 +242,7 @@ function App() {
         onDataLoaded={handleDataLoaded}
         userType={userType}
         onNotEligible={handleNotEligible}
+        onReturnHome={handleRestart}
       />
     );
   }
@@ -253,35 +296,18 @@ function App() {
           {/* Header */}
             {/* Header */}
             <header className="slideshow-header">
-                <div>
-                    <h1 className="logo-text">Debate Wrapped</h1>
+                <img 
+                  src={dcLogo} 
+                  alt="Debate Council Logo" 
+                  className="header-logo" 
+                  onClick={handleRestart}
+                  title="Return to Home"
+                />
+                <div className="header-title-section">
+                    <h1 className="logo-text">DC Wrapped</h1>
                     <p className="logo-subtext">{wrappedData.userName}'s year</p>
                 </div>
 
-                {/* Only show Replay button on the last slide */}
-                {currentIndex === slides.length - 1 && (
-                    <button
-                        className="icon-button"
-                        onClick={handleRestart}
-                        title="Replay Wrapped"
-                    >
-                        {/* SVG for a Replay / Rotate Arrow */}
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 12" />
-                            <path d="M3 5v7h7" />
-                        </svg>
-                    </button>
-                )}
             </header>
 
           {/* Main Slide Card */}
@@ -310,9 +336,7 @@ function App() {
 
 // ---- Sub-Component: Email Input Screen (Internal Helper) -------
 
-// ---- Sub-Component: Email Input Screen (Internal Helper) -------
-
-function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible }) {
+function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible, onReturnHome }) {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
     const isJudge = userType === 'judge';
@@ -376,12 +400,23 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
 
     return (
         <div className="app-root app-gradient">
-            <div className="landing-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            {/* Header with logo and year */}
+            <header className="email-screen-header">
+                <img 
+                    src={dcLogo} 
+                    alt="Debate Council Logo" 
+                    className="email-screen-logo" 
+                    onClick={onReturnHome}
+                    title="Return to Home"
+                />
+                <div className="email-screen-year">
+                    <div className="year-label">DC WRAPPED</div>
+                    <div className="year-number">2025</div>
+                </div>
+            </header>
 
-                {/* 1. ANIMATED TITLE */}
-                <h1 className="app-title">Debate Wrapped 2025</h1>
-
-
+            <div className="landing-card">
+                <h1 className="app-title">Debate Wrapped</h1>
                 <p className="app-subtitle">
                     {isJudge
                         ? "Enter your judge code to see your year in judging."
@@ -458,6 +493,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
+    case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
     case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
     default: return null;
   }
@@ -496,6 +532,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
+    case "judge-closing": return <JudgeClosingSlide slide={slide} />;
     case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
     default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;
   }

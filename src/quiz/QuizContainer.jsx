@@ -114,6 +114,7 @@ export function QuizContainer({
         onStartQuiz={handleStartQuiz}
         onRetake={handleRetake}
         onReturn={onReturnToWrapped || onReturnToHome}
+        onReturnToHome={onReturnToHome}
         showSavePrompt={showSavePrompt}
         setShowSavePrompt={setShowSavePrompt}
         handleSaveResults={handleSaveResults}
@@ -135,6 +136,7 @@ function QuizContent({
   onStartQuiz, 
   onRetake, 
   onReturn,
+  onReturnToHome,
   showSavePrompt,
   setShowSavePrompt,
   handleSaveResults,
@@ -169,7 +171,7 @@ function QuizContent({
   }
 
   if (quizState === 'quiz') {
-    return <QuestionScreen />;
+    return <QuestionScreen onReturnToHome={onReturnToHome} />;
   }
 
   if (quizState === 'results') {

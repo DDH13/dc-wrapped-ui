@@ -9,3 +9,4 @@ export { ScoringBreakdownSlide, ScoringBreakdownSlideBackground } from './Scorin
 export { AverageSpeechScoreSlide, AverageSpeechScoreSlideBackground } from './AverageSpeechScoreSlide';
 export { InterestingStatsIntroSlide, InterestingStatsIntroSlideBackground } from './InterestingStatsIntroSlide';
 export { HarshnessLeniencyExplainerSlide, HarshnessLeniencyExplainerSlideBackground } from './HarshnessLeniencyExplainerSlide';
+export { JudgeClosingSlide, JudgeClosingSlideBackground } from './JudgeClosingSlide';
