@@ -7,7 +7,7 @@ export function PersonalitySlide({ slide }) {
 
     return (
         <div className="slide-inner">
-            <p className="pill">Personality</p>
+            {/* <p className="pill">Personality</p> */}
 
             {/* Hardcoded Title & Subtitle */}
             <h2 className="slide-title">Your Debate Persona</h2>

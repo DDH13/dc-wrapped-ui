@@ -3,7 +3,7 @@ import React from "react";
 export function ClosingSlide({ slide }) {
     return (
         <div className="slide-inner slide-center">
-            <p className="pill">That&apos;s a wrap</p>
+            {/* <p className="pill">That&apos;s a wrap</p> */}
 
             {/* Text is now hardcoded here instead of coming from the mapper */}
             <h2 className="slide-title">Ready for Next Season?</h2>

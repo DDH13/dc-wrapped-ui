@@ -6,7 +6,7 @@ export function IntroSlide({ slide }) {
 
     return (
         <div className="slide-inner">
-            <p className="pill">Overview</p>
+            {/* <p className="pill">Overview</p> */}
 
             {/* Hardcoded Title */}
             <h2 className="slide-title">Your Debate Year in Review</h2>
