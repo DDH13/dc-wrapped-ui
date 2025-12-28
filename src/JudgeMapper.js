@@ -87,6 +87,13 @@ export const mapJudgeToWrapped = (backendData) => {
                 data: {}
             },
             
+            // Slide 10: Closing
+            {
+                id: "judge-closing",
+                type: "judge-closing",
+                data: {}
+            }
+            
             // TODO: Add more slides as they're defined
         ],
     };

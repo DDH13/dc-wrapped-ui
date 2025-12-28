@@ -4,6 +4,7 @@ import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
 import { mapDebaterToWrapped } from './DebaterMapper.js';
 import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
+import dcLogo from './assets/dc-logo.svg';
 import {
   LandingHome,
   PersonalitySlide,
@@ -65,7 +66,9 @@ import {
   InterestingStatsIntroSlide,
   InterestingStatsIntroSlideBackground,
   HarshnessLeniencyExplainerSlide,
-  HarshnessLeniencyExplainerSlideBackground
+  HarshnessLeniencyExplainerSlideBackground,
+  JudgeClosingSlide,
+  JudgeClosingSlideBackground
 } from "./judgeSlides";
 
 // ---- Main Controller -------------------------------------
@@ -253,35 +256,18 @@ function App() {
           {/* Header */}
             {/* Header */}
             <header className="slideshow-header">
-                <div>
-                    <h1 className="logo-text">Debate Wrapped</h1>
+                <img 
+                  src={dcLogo} 
+                  alt="Debate Council Logo" 
+                  className="header-logo" 
+                  onClick={handleRestart}
+                  title="Return to Home"
+                />
+                <div className="header-title-section">
+                    <h1 className="logo-text">DC Wrapped</h1>
                     <p className="logo-subtext">{wrappedData.userName}'s year</p>
                 </div>
 
-                {/* Only show Replay button on the last slide */}
-                {currentIndex === slides.length - 1 && (
-                    <button
-                        className="icon-button"
-                        onClick={handleRestart}
-                        title="Replay Wrapped"
-                    >
-                        {/* SVG for a Replay / Rotate Arrow */}
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 12" />
-                            <path d="M3 5v7h7" />
-                        </svg>
-                    </button>
-                )}
             </header>
 
           {/* Main Slide Card */}
@@ -458,6 +444,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
+    case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
     case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
     default: return null;
   }
@@ -496,6 +483,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
+    case "judge-closing": return <JudgeClosingSlide slide={slide} />;
     case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
     default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;
   }
