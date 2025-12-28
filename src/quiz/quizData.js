@@ -39,7 +39,7 @@ export const questions = [
     id: 'q1',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'Sometimes simplifying analysis is worth it to make a speech feel memorable and emotionally engaging.',
+    text: 'Sometimes simplifying analysis is worth it to make a speech feel memorable',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } }, // Very Technical
       { value: 2, label: 'Disagree', scores: { manner: -25 } },      // Technical
@@ -65,7 +65,7 @@ export const questions = [
     id: 'q3',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'You would rather use strong rhetoric to establish favourable framing than covering logical gaps in a speech.',
+    text: 'Under time constraints you would rather use strong rhetoric to establish favourable framing than cover logical gaps in a speech.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
@@ -90,14 +90,14 @@ export const questions = [
   {
     id: 'q5',
     type: QUESTION_TYPES.LIKERT,
+    text: 'I\'m more likely to be spotted talking about \'epistemic access\' rather than how Saman doesn\'t have money to go to school.',
     dimension: DIMENSIONS.MANNER,
-    text: 'I am conscious of my tone, pacing, and emphasis while speaking',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
-      { value: 2, label: 'Disagree', scores: { manner: -25 } },
+      { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
+      { value: 2, label: 'Disagree', scores: { manner: 25 } },
       { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
+      { value: 4, label: 'Agree', scores: { manner: -25 } },
+      { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }
     ]
   },
   {
@@ -117,13 +117,13 @@ export const questions = [
     id: 'q7',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'I feel nervous when I don’t have my entire speech mapped out after 90 seconds',
+    text: 'I would rather be remembered for my great speeches than the number of tournaments I won.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
-      { value: 2, label: 'Disagree', scores: { manner: 25 } },
+      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
+      { value: 2, label: 'Disagree', scores: { manner: -25 } },
       { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }
+      { value: 4, label: 'Agree', scores: { manner: 25 } },
+      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
     ]
   },
   {
@@ -760,6 +760,8 @@ export function calculatePersonality(answers) {
   // Since total raw scores per dimension can now be high (e.g., +/- 500), 
   // map the range to 0-10 where 5 is neutral.
   const normalizedScores = {};
+  // eslint-disable-next-line no-unused-vars
+  const maxRawScore = 500; // Maximum absolute raw score per dimension
   Object.entries(dimensionScores).forEach(([dimension, score]) => {
     normalizedScores[dimension] = Math.max(0, Math.min(10, (score / 100) + 5));
   });
