@@ -5,40 +5,32 @@ export function QuizLanding({ onStart, hasAuth }) {
   return (
     <div className="quiz-landing">
       <div className="quiz-landing-content">
-        <div className="quiz-icon">🧠</div>
-        <h1 className="quiz-landing-title">Discover Your Debate Personality</h1>
+        <h1 className="quiz-landing-title">Find Out Which Debate Box You Fit Into</h1>
         <p className="quiz-landing-description">
-          Take our quick personality quiz to discover your unique debate style. 
-          Are you a Strategic Analyst, Passionate Advocate, or something else entirely?
+          Spend a few minutes answering vague questions so we can tell you
+          what you already know. Are you a "Strategic Analyst" or just someone who likes being right?
         </p>
         
         <div className="quiz-landing-features">
           <div className="quiz-feature">
-            <span className="quiz-feature-icon">⏱️</span>
-            <span className="quiz-feature-text">Takes just 2-3 minutes</span>
+            <span className="quiz-feature-text">Costs you 5 minutes you won't get back</span>
           </div>
           <div className="quiz-feature">
-            <span className="quiz-feature-icon">📊</span>
-            <span className="quiz-feature-text">10 carefully crafted questions</span>
-          </div>
-          <div className="quiz-feature">
-            <span className="quiz-feature-icon">✨</span>
-            <span className="quiz-feature-text">Personalized insights</span>
+            <span className="quiz-feature-text">30 questions of questionable scientific value</span>
           </div>
           {hasAuth && (
             <div className="quiz-feature">
-              <span className="quiz-feature-icon">💾</span>
-              <span className="quiz-feature-text">Your results will be saved</span>
+              <span className="quiz-feature-text">We'll save this to your profile forever</span>
             </div>
           )}
         </div>
 
         <button className="quiz-start-button" onClick={onStart}>
-          Start Quiz
+          Let's Go
         </button>
         
         <p className="quiz-landing-note">
-          No wrong answers – just discover what makes you unique!
+          Don't overthink it. It's not like there are wrong answers.
         </p>
       </div>
     </div>
