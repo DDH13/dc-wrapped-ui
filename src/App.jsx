@@ -67,6 +67,8 @@ import {
   InterestingStatsIntroSlideBackground,
   HarshnessLeniencyExplainerSlide,
   HarshnessLeniencyExplainerSlideBackground,
+  FavoriteRoundSlide,
+  FavoriteRoundSlideBackground,
   JudgeClosingSlide,
   JudgeClosingSlideBackground
 } from "./judgeSlides";
@@ -493,6 +495,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
+    case "judge-favorite-round": return <FavoriteRoundSlideBackground key={`bg-${slideId}`} />;
     case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
     case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
     default: return null;
@@ -532,6 +535,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
+    case "judge-favorite-round": return <FavoriteRoundSlide slide={slide} />;
     case "judge-closing": return <JudgeClosingSlide slide={slide} />;
     case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
     default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;

@@ -2,6 +2,27 @@ export const mapJudgeToWrapped = (backendData) => {
     // Format percentile to whole number
     const formatPercentile = (val) => val ? Math.round(val) : 0;
     
+    // Find favorite round from round_preferences
+    const getFavoriteRound = (roundPrefs) => {
+        if (!roundPrefs || typeof roundPrefs !== 'object') {
+            return { round: 'Round 1', count: 0 };
+        }
+        
+        let maxCount = 0;
+        let favoriteRound = 'Round 1';
+        
+        for (const [round, count] of Object.entries(roundPrefs)) {
+            if (count > maxCount) {
+                maxCount = count;
+                favoriteRound = round;
+            }
+        }
+        
+        return { round: favoriteRound, count: maxCount };
+    };
+    
+    const { round: favoriteRound, count: favoriteRoundCount } = getFavoriteRound(backendData.round_preferences);
+    
     return {
         userName: `${backendData.first_name} ${backendData.last_name}`,
         email: backendData.email || backendData.code,
@@ -32,8 +53,18 @@ export const mapJudgeToWrapped = (backendData) => {
                     breaks: backendData.breaks_judged || 0
                 }
             },
+
+            // Slide 4: Favorite Round
+            {
+                id: "judge-favorite-round",
+                type: "judge-favorite-round",
+                data: {
+                    favoriteRound: favoriteRound,
+                    judgedCount: favoriteRoundCount
+                }
+            },
             
-            // Slide 4: Activity Percentile
+            // Slide 5: Activity Percentile
             {
                 id: "judge-activity-percentile",
                 type: "judge-activity-percentile",
@@ -44,7 +75,7 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 5: Scoring Pattern Intro
+            // Slide 6: Scoring Pattern Intro
             {
                 id: "judge-scoring-intro",
                 type: "judge-scoring-intro",
@@ -53,7 +84,7 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 6: Scoring Breakdown
+            // Slide 7: Scoring Breakdown
             {
                 id: "judge-scoring-breakdown",
                 type: "judge-scoring-breakdown",
@@ -64,7 +95,7 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 7: Average Speech Score
+            // Slide 8: Average Speech Score
             {
                 id: "judge-average-score",
                 type: "judge-average-score",
@@ -73,21 +104,21 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 8: Interesting Stats Intro
+            // Slide 9: Interesting Stats Intro
             {
                 id: "judge-interesting-intro",
                 type: "judge-interesting-intro",
                 data: {}
             },
             
-            // Slide 9: Harshness/Leniency Explainer
+            // Slide 10: Harshness/Leniency Explainer
             {
                 id: "judge-harshness-leniency",
                 type: "judge-harshness-leniency",
                 data: {}
             },
             
-            // Slide 10: Closing
+            // Slide 11: Closing
             {
                 id: "judge-closing",
                 type: "judge-closing",
