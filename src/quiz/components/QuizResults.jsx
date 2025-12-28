@@ -21,17 +21,17 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           <p className="results-description">{personalityType.description}</p>
         </div>
 
-        <div className="results-traits">
+        {/* <div className="results-traits">
           <h3 className="results-section-title">Your Key Traits</h3>
           <div className="trait-tags">
             {personalityType.traits.map((trait, index) => (
               <span key={index} className="trait-tag">{trait}</span>
             ))}
           </div>
-        </div>
+        </div> */}
 
         <div className="results-dimensions">
-          <h3 className="results-section-title">Your Debate Profile</h3>
+          <h3 className="results-section-title">Your Traits</h3>
           {Object.entries(dimensionScores).map(([dimension, score]) => (
             <DimensionBar 
               key={dimension}
@@ -53,7 +53,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
             </button>
           )}
           {onReturn && (
-            <button className="results-button primary" onClick={onReturn}>
+            <button className="results-button secondary" onClick={onReturn}>
               {hasAuth ? 'Return to Wrapped' : 'Return to Home'}
             </button>
           )}
@@ -80,7 +80,7 @@ function DimensionBar({ label, description, score }) {
             background: getBarColor(score)
           }}
         >
-          <span className="dimension-score">{score.toFixed(1)}</span>
+          <span className="dimension-score">{(score * 10).toFixed(0) + '%'}</span>
         </div>
       </div>
     </div>
