@@ -6,10 +6,6 @@ import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
 import {
   LandingHome,
-  StatSlide,
-  StatSlideBackground,
-  ThemesSlide,
-  ThemesSlideBackground,
   PersonalitySlide,
   PersonalitySlideBackground,
   ClosingSlide,
