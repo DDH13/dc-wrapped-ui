@@ -35,6 +35,14 @@ export function OverallSpeaksRankedSlide({ slide }) {
     const atss = slide.data?.average_speaker_score || 0;
     const rawRank = slide.data?.speaker_rank;
 
+    const rankForCheck = rawRank || 999;
+    const isTop50 = rankForCheck <= 50;
+
+// Determine the text:
+// If Top 50: "Congratulations."
+// If Not: "The Results." (This flows well into "WITH 76.xxx...")
+    const headerText = isTop50 ? "Congratulations." : "The Results.";
+
     // Check if rank exists and is greater than 0
     const hasRank = rawRank && rawRank > 0;
 
@@ -49,7 +57,7 @@ export function OverallSpeaksRankedSlide({ slide }) {
                     fontSize: '1.2rem',
                     fontWeight: 700
                 }}>
-                    Congratulations.
+                    {headerText}
                 </h3>
             </div>
 
