@@ -145,7 +145,7 @@ function QuizContent({
   saveError,
   saveSuccess
 }) {
-  const { isComplete, result } = useQuiz();
+  const { isComplete, result, resetQuiz } = useQuiz();
 
   useEffect(() => {
     if (isComplete && result) {
@@ -167,7 +167,10 @@ function QuizContent({
   }, [isComplete, result, hasAuth, email, userType]);
 
   if (quizState === 'landing') {
-    return <QuizLanding onStart={onStartQuiz} hasAuth={hasAuth} />;
+    return <QuizLanding onStart={() => {
+      resetQuiz();
+      onStartQuiz();
+    }} hasAuth={hasAuth} />;
   }
 
   if (quizState === 'quiz') {

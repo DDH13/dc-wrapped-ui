@@ -21,12 +21,15 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           <div className="results-icon"></div>
           {personalityType.id && (
             <img 
-              src={new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.png`, import.meta.url).href}
+              src={new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.svg`, import.meta.url).href}
               alt={personalityType.name}
               className="results-image"
               onError={(e) => {
-                // Fallback if image doesn't exist
-                e.target.style.display = 'none';
+                // Fallback to .png if .svg doesn't exist
+                e.target.src = new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.png`, import.meta.url).href;
+                e.target.onerror = () => {
+                  e.target.style.display = 'none';
+                };
               }}
             />
           )}
@@ -60,7 +63,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz
           </button>
-          <button className="results-button secondary" onClick={() => setShowMatches(true)}>
+          <button className="results-button primary" onClick={() => setShowMatches(true)}>
             Find Matches
           </button>
           {!hasAuth && (

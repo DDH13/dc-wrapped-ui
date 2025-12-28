@@ -234,7 +234,7 @@ export const questions = [
     ]
   },
   {
-    id: 'mat7',
+    id: 'q15',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MATTER,
     text: 'I like to trust my instincts more than structured reasoning.',
@@ -247,7 +247,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q15',
+    id: 'q16',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MATTER,
     text: 'I like experimenting with novel arguments or approaches to doing speeches during practices to test what sticks.',
@@ -260,7 +260,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q16',
+    id: 'q17',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.MATTER,
     text: 'The motion is “This house prefers the use of jury trials over bench trials.” What is the first thing you think about when coming up with arguments?',
@@ -279,7 +279,7 @@ export const questions = [
   },
   // --- METHOD DIMENSION (Adaptive vs Rigid) ---
   {
-    id: 'q17',
+    id: 'q18',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'The way I structure my speech rarely varies from debate to debate.',
@@ -292,7 +292,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q18',
+    id: 'q19',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'Judges often tell me that my signposting and transitions could be clearer.',
@@ -305,7 +305,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q19',
+    id: 'q20',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.METHOD,
     text: 'Someone offered you a difficult POI, how do you respond?',  
@@ -315,7 +315,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q19',
+    id: 'q21',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.METHOD,
     text: 'You are on opp 2 and prop 2 has given a very different interpretation of the motion to prop 1. How do you structure your speech?',
@@ -326,7 +326,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q20',
+    id: 'q22',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'I rarely deviate from my notes mid-speech.',
@@ -339,7 +339,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q21',
+    id: 'q23',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'I’m uncomfortable outside my usual speaker position.',
@@ -352,7 +352,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q22',
+    id: 'q24',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'I avoid independently adjusting our strategy beyond what was discussed in prep.',
@@ -365,7 +365,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q23',
+    id: 'q25',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'Clash point analysis and thematic rebuttal are overrated.',
@@ -378,7 +378,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q24',
+    id: 'q26',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.METHOD,
     text: 'You have a case with arguments covering economy, social justice and the environment as themes. How would you prioritise the arguments?',
@@ -390,7 +390,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q25',
+    id: 'q27',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.METHOD,
     text: 'You are going prop 3, and opp 2 has given 4 distinct themes of analysis. How do you structure your speech?',
@@ -401,7 +401,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q26',
+    id: 'q28',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.METHOD,
     text: 'How the core of the argument is conveyed to the judge is more important than clearly defined levels of analysis.',
@@ -415,7 +415,7 @@ export const questions = [
   },
   // --- ATTITUDE DIMENSION (Offense vs Defense) ---
   {
-    id: 'q27',
+    id: 'q29',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: "I find it more satisfying to point out a logical fallacy in an opponent's case than to add a new layer to my own.",
@@ -428,7 +428,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q28',
+    id: 'q30',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'I spend more time in prep thinking about how to outframe my opponents than pre-emptive responses.',
@@ -441,7 +441,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q29',
+    id: 'q31',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: "I like to win debates on the merits of my case rather than by showing why the other team's arguments don't stand.",
@@ -454,7 +454,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q30',
+    id: 'q32',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: "I feel vulnerable if our team hasn't spent significant time on devil's advocate",
@@ -467,7 +467,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q31',
+    id: 'q33',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'I prefer speaker positions that allow me to spend the majority of my time on rebuttal and clash.',
@@ -480,7 +480,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q32',
+    id: 'q34',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'You are going 3rd in a very messy round. What is your approach?',
@@ -490,7 +490,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q33',
+    id: 'q35',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'I prioritize burden-pushing (telling the other team what they must prove) over expanding my own constructive points.',
@@ -503,7 +503,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q34',
+    id: 'q36',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'In my speech I would rather have three minutes of solid, unshakeable constructive material than three minutes of devastating rebuttal.',
@@ -516,7 +516,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q35',
+    id: 'q37',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'I often use POIs to trap opponents in contradictions rather than to clarify my own position.',
@@ -529,7 +529,7 @@ export const questions = [
     ]
   },
   {
-    id: 'q36',
+    id: 'q38',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.ATTITUDE,
     text: 'The opposition has just delivered a surprising new argument. What is your immediate reaction?',
