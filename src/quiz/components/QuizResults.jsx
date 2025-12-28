@@ -18,8 +18,20 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
     <div className="quiz-results">
       <div className="results-card">
         <div className="results-header">
-          <div className="results-icon">{personalityType.icon}</div>
+          <div className="results-icon"></div>
+          {personalityType.id && (
+            <img 
+              src={new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.png`, import.meta.url).href}
+              alt={personalityType.name}
+              className="results-image"
+              onError={(e) => {
+                // Fallback if image doesn't exist
+                e.target.style.display = 'none';
+              }}
+            />
+          )}
           <h1 className="results-title">{personalityType.name}</h1>
+          <h1 className="results-subtitle">{personalityType.code} {personalityType.icon}</h1>
           <p className="results-description">{personalityType.description}</p>
         </div>
 
