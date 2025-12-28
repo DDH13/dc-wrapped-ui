@@ -13,7 +13,7 @@ export function StatSlide({ slide }) {
 
     return (
         <div className="slide-inner">
-            <p className="pill">Volume</p>
+            {/* <p className="pill">Volume</p> */}
 
             {/* Hardcoded Title & Subtitle */}
             <h2 className="slide-title">You really like to talk...</h2>

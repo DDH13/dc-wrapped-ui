@@ -54,6 +54,36 @@ export function AverageSpeakerScoreTeaserSlideBackground() {
                 background: 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%)',
                 top: '60%' // Pushes the glow down slightly
             }} />
+            
+            {/* Calculator/numbers pattern - moved to left */}
+            <svg className="decoration-calculator" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="15" y="15" width="50" height="70" rx="4" fill="#7f1d1d" opacity="0.15"/>
+                <rect x="20" y="22" width="40" height="15" fill="#991b1b" opacity="0.2"/>
+                <circle cx="28" cy="52" r="4" fill="#dc2626" opacity="0.25"/>
+                <circle cx="40" cy="52" r="4" fill="#dc2626" opacity="0.25"/>
+                <circle cx="52" cy="52" r="4" fill="#dc2626" opacity="0.25"/>
+                <circle cx="28" cy="65" r="4" fill="#dc2626" opacity="0.25"/>
+                <circle cx="40" cy="65" r="4" fill="#dc2626" opacity="0.25"/>
+                <circle cx="52" cy="65" r="4" fill="#dc2626" opacity="0.25"/>
+            </svg>
+
+            {/* Trophy/Score display - on the right */}
+            <svg className="decoration-trophy" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 40 30 L 40 50 L 35 55 L 35 70 L 45 75 L 45 85 L 40 85 L 40 95 L 60 95 L 60 85 L 55 85 L 55 75 L 65 70 L 65 55 L 60 50 L 60 30 Z" fill="#991b1b" opacity="0.25"/>
+                <rect x="30" y="20" width="40" height="15" rx="3" fill="#dc2626" opacity="0.2"/>
+                <ellipse cx="50" cy="27" rx="12" ry="8" fill="#7f1d1d" opacity="0.2"/>
+                <path d="M 25 30 Q 20 35 22 42 L 30 42 L 30 30 Z" fill="#991b1b" opacity="0.2"/>
+                <path d="M 75 30 Q 80 35 78 42 L 70 42 L 70 30 Z" fill="#991b1b" opacity="0.2"/>
+                <rect x="38" y="92" width="24" height="8" rx="2" fill="#7f1d1d" opacity="0.25"/>
+            </svg>
+
+            {/* Target/bullseye circles with pulsing glow rings */}
+            <svg className="decoration-target" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle className="target-pulse-ring" cx="50" cy="50" r="35" stroke="#7f1d1d" strokeWidth="2" fill="none" opacity="0.15"/>
+                <circle className="target-pulse-ring" cx="50" cy="50" r="25" stroke="#991b1b" strokeWidth="2" fill="none" opacity="0.2"/>
+                <circle className="target-pulse-ring" cx="50" cy="50" r="15" stroke="#dc2626" strokeWidth="2" fill="none" opacity="0.25"/>
+                <circle cx="50" cy="50" r="5" fill="#fca5a5" opacity="0.3"/>
+            </svg>
         </div>
     );
 }

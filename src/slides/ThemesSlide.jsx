@@ -6,7 +6,7 @@ export function ThemesSlide({ slide }) {
 
     return (
         <div className="slide-inner">
-            <p className="pill">Themes</p>
+            {/* <p className="pill">Themes</p> */}
 
             {/* Text is now hardcoded here */}
             <h2 className="slide-title">Your Top Stats</h2>

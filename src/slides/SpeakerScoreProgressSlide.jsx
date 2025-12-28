@@ -70,7 +70,7 @@ export function SpeakerScoreProgressSlide({ slide }) {
                                         stroke="rgba(255,255,255,0.1)" strokeWidth="1" strokeDasharray="4 4"
                                     />
                                     <text
-                                        x={padding.left - 5} y={yPos + 3}
+                                        x={padding.left - 10} y={yPos + 3}
                                         textAnchor="end" fill="#9ca3af" fontSize="8" fontFamily="sans-serif"
                                     >
                                         {score}
@@ -117,15 +117,21 @@ export function SpeakerScoreProgressSlide({ slide }) {
                             const nextCx = getX(i + 1);
                             const nextCy = getY(nextD.average || MIN_SCORE);
 
+                            // Calculate the actual length of this line segment
+                            const lineLength = Math.sqrt(
+                                Math.pow(nextCx - cx, 2) + Math.pow(nextCy - cy, 2)
+                            );
+
                             const lineDelay = LINE_START_TIME + (i * LINE_DRAW_SPEED);
 
                             lineEl = (
                                 <line
                                     x1={cx} y1={cy} x2={nextCx} y2={nextCy}
-                                    stroke="#fff" strokeWidth="2" className="graph-line-segment"
+                                    stroke="#fff" strokeWidth="2.5" className="graph-line-segment"
+                                    strokeDasharray={lineLength}
+                                    strokeDashoffset={lineLength}
                                     style={{
                                         animationDelay: `${lineDelay}s`,
-                                        // Pass duration to CSS so we can match it
                                         animationDuration: `${LINE_DRAW_SPEED}s`
                                     }}
                                 />
@@ -136,9 +142,13 @@ export function SpeakerScoreProgressSlide({ slide }) {
                             <g key={i}>
                                 {lineEl}
                                 <circle
-                                    cx={cx} cy={cy} r="3" fill="#fff" className="graph-dot"
+                                    cx={cx} cy={cy} r="4.5" fill="#fff" className="graph-dot"
                                     style={{ animationDelay: `${dotDelay}s` }}
-                                />
+                                >
+                                    <title>
+                                        {d.tournamentName || 'Unknown'}: {(d.average || MIN_SCORE).toFixed(2)}
+                                    </title>
+                                </circle>
                             </g>
                         );
                     })}
