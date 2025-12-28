@@ -43,8 +43,14 @@ import {
   SpeakerScoreProgressTeaserSlide,
   SpeakerScoreProgressTeaserSlideBackground,
   SpeakerScoreProgressSlide,
-  SpeakerScoreProgressSlideBackground
+  SpeakerScoreProgressSlideBackground,
+  NotEligibleSlide,
+  FurthestOutroundTeaser,
+  FurthestOutroundTeaserBackground,
+  RoundsCountSlide,
+  RoundsCountSlideBackground
 } from "./slides";
+
 import { 
   PlaceholderSlide, 
   PlaceholderSlideBackground,
@@ -87,6 +93,10 @@ function App() {
 
   const SLIDE_DURATION = 8000;
   const minSwipeDistance = 50;
+
+  //Track why they aren't eligible
+  const [ineligibilityReason, setIneligibilityReason] = useState(null);
+
 
   // --- Auto-Advance Engine ---
   useEffect(() => {
@@ -146,6 +156,12 @@ function App() {
     }
   };
 
+  const handleNotEligible = (reason) => {
+      setIneligibilityReason(reason);
+      setViewMode("not-eligible");
+  };
+
+
   // --- Swipe Handlers ---
   const onTouchStart = (e) => {
     setIsPaused(true);
@@ -171,6 +187,11 @@ function App() {
 
   // --- RENDER SWITCHER ---
 
+  //if data is insufficient
+  if (viewMode === "not-eligible") {
+    return <NotEligibleSlide reason={ineligibilityReason} />;
+  }
+
   // 1. Show Home (Role Selection) - Uses the imported component
   if (viewMode === "home") {
     return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} />;
@@ -184,6 +205,7 @@ function App() {
         setEmail={setEmail}
         onDataLoaded={handleDataLoaded}
         userType={userType}
+        onNotEligible={handleNotEligible}
       />
     );
   }
@@ -292,86 +314,118 @@ function App() {
 // We keep this here so you don't have to make too many files at once,
 // but you can move this to "EmailInputScreen.jsx" later if you want.
 
-function EmailInputScreen({ email, setEmail, onDataLoaded, userType }) {
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-  const isJudge = userType === 'judge';
+// ---- Sub-Component: Email Input Screen (Internal Helper) -------
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
+function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible }) {
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
+    const isJudge = userType === 'judge';
 
-    if (!email.trim()) {
-      setError(isJudge ? "Please enter your judge code." : "Please enter an email.");
-      return;
-    }
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        setError("");
 
-    setIsLoading(true);
-    try {
-      const json = isJudge 
-        ? await fetchWrappedDataForJudge(email.trim())
-        : await fetchWrappedDataForEmail(email.trim());
-      
-      const rawUser = Array.isArray(json) 
-        ? (isJudge ? json[0] : json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()))
-        : json;
+        if (!email.trim()) {
+            setError(isJudge ? "Please enter your judge code." : "Please enter an email.");
+            return;
+        }
 
-      if (!rawUser) {
-         setError(isJudge ? "No data found for this judge code." : "No data found for this email.");
-         setIsLoading(false);
-         return;
-      }
+        setIsLoading(true);
+        try {
+            const json = isJudge
+                ? await fetchWrappedDataForJudge(email.trim())
+                : await fetchWrappedDataForEmail(email.trim());
 
-      const mappedData = isJudge
-        ? mapJudgeToWrapped(rawUser)
-        : mapDebaterToWrapped(rawUser);
-      onDataLoaded(mappedData); // Pass data back up to App
+            // 1. Safety Check: If API returns null/undefined immediately
+            if (!json) {
+                onNotEligible("not-found");
+                setIsLoading(false);
+                return;
+            }
 
-    } catch (err) {
-      console.error(err);
-      setError("Something went wrong connecting to the server.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+            const rawUser = Array.isArray(json)
+                ? (isJudge ? json[0] : json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()))
+                : json;
 
-  return (
-    <div className="app-root app-gradient">
-      <div className="landing-card">
-        <h1 className="app-title">Debate Wrapped</h1>
-        <p className="app-subtitle">
-          {isJudge 
-            ? "Enter your judge code to see your year in judging."
-            : "Drop your email to see your year in debates, wrapped up like a highlight reel."}
-        </p>
+            // --- CHECK 1: NOT FOUND (Normal Case) ---
+            if (!rawUser) {
+                onNotEligible("not-found");
+                setIsLoading(false);
+                return;
+            }
 
-        <form className="email-form" onSubmit={onSubmit}>
-          <label className="email-label" htmlFor="email">
-            {isJudge ? "Judge Code" : "Email"}
-          </label>
-          <input
-            id="email"
-            className="email-input"
-            type={isJudge ? "text" : "email"}
-            placeholder={isJudge ? "0755071f-e1cb-43dd-ba13-614b47ce73d0" : "you@example.com"}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={isLoading}
-          />
-          <button
-            className="primary-button"
-            type="submit"
-            disabled={isLoading}
-          >
-            {isLoading ? "Loading..." : "Show my Wrapped"}
-          </button>
-        </form>
+            // --- DEBATER SPECIFIC CHECKS ---
+            if (!isJudge) {
+                // --- CHECK 2: LESS THAN 2 TOURNAMENTS ---
+                if ((rawUser.tournaments_debated || 0) < 2) {
+                    onNotEligible("not-enough-tournaments");
+                    setIsLoading(false);
+                    return;
+                }
 
-        {error && <p className="error-text">{error}</p>}
-        <p className="tiny-text">This is a demo. No data is actually sent.</p>
-      </div>
-    </div>
-  );
+                // --- CHECK 3: LESS THAN 5 ROUNDS ---
+                if ((rawUser.prelims_debated || 0) < 5) {
+                    onNotEligible("not-enough-rounds");
+                    setIsLoading(false);
+                    return;
+                }
+            }
+
+            // If eligible, map the data
+            const mappedData = isJudge
+                ? mapJudgeToWrapped(rawUser)
+                : mapDebaterToWrapped(rawUser);
+            onDataLoaded(mappedData);
+
+        } catch (err) {
+            console.error(err);
+
+            // 👇 THIS IS THE FIX 👇
+            // Instead of showing a text error, we assume the API failed because
+            // the user wasn't found (e.g. 404), so we redirect to the slide.
+            onNotEligible("not-found");
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <div className="app-root app-gradient">
+            <div className="landing-card">
+                <h1 className="app-title">Debate Wrapped</h1>
+                <p className="app-subtitle">
+                    {isJudge
+                        ? "Enter your judge code to see your year in judging."
+                        : "Drop your email to see your year in debates, wrapped up like a highlight reel."}
+                </p>
+
+                <form className="email-form" onSubmit={onSubmit}>
+                    <label className="email-label" htmlFor="email">
+                        {isJudge ? "Judge Code" : "Email"}
+                    </label>
+                    <input
+                        id="email"
+                        className="email-input"
+                        type={isJudge ? "text" : "email"}
+                        placeholder={isJudge ? "0755071f-e1cb-43dd-ba13-614b47ce73d0" : "you@example.com"}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    <button
+                        className="primary-button"
+                        type="submit"
+                        disabled={isLoading}
+                    >
+                        {isLoading ? "Loading..." : "Show my Wrapped"}
+                    </button>
+                </form>
+
+                {error && <p className="error-text">{error}</p>}
+                <p className="tiny-text">This is a demo. No data is actually sent.</p>
+            </div>
+        </div>
+    );
 }
 
 // ---- Helpers ---------------------------------------------
@@ -386,6 +440,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "activity-reveal": return <ActivityRevealSlideBackground key={`bg-${slideId}`} />;
     case "tournaments": return <TournamentSlideBackground key={`bg-${slideId}`} />;
     case "round-percentage": return <RoundPercentageSlideBackground key={`bg-${slideId}`} />;
+    case "furthest-teaser": return <FurthestOutroundTeaserBackground key={`bg-${slideId}`} />;
     case "furthest-round": return <FurthestRoundSlideBackground key={`bg-${slideId}`} />
     case "speaks-teaser": return <SpeaksTeaserSlideBackground key={`bg-${slideId}`} />
     case "speaker-scores-reveal" : return <SpeakerScoreRankingRevealBackground key={`bg-${slideId}`} />;
@@ -393,6 +448,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "overall-rank": return <OverallSpeaksRankedSlideBackground key={`bg-${slideId}`} />;
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
     case "score-progress": return <SpeakerScoreProgressSlideBackground key={`bg-${slideId}`} />;
+    case "rounds-count": return <RoundsCountSlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -421,6 +477,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "activity-reveal": return <ActivityRevealSlide slide={slide} />;
     case "tournaments": return <TournamentSlide slide={slide} />;
     case "round-percentage": return <RoundPercentageSlide slide={slide} />;
+    case "furthest-teaser": return <FurthestOutroundTeaser slide={slide} />;
     case "furthest-round": return <FurthestRoundSlide slide={slide} />;
     case "speaks-teaser": return <SpeaksTeaserSlide slide={slide} />;
     case "speaker-scores-reveal": return <SpeakerScoreRankingReveal slide={slide} />;
@@ -428,6 +485,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "overall-rank": return <OverallSpeaksRankedSlide slide={slide} />;
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
     case "score-progress": return <SpeakerScoreProgressSlide slide={slide} />;
+    case "rounds-count": return <RoundsCountSlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

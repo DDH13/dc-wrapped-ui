@@ -4,6 +4,54 @@ export function MinutesSlide({ slide }) {
     // 1. Get total minutes (default to 0)
     const minutes = slide.data?.totalMinutes || 0;
 
+    // 2. Determine Footer Text based on Minutes
+    let footerContent;
+
+    if (minutes > 350) {
+        // --- HIGHEST TIER (> 350 mins) ---
+        footerContent = (
+            <>
+                <div className="roll-mask">
+                    <p className="slide-footnote roll-text roll-delay-3" style={{ maxWidth: '450px', margin: '0 auto', lineHeight: 1.4 }}>
+                        Name one person in your life who’d genuinely like to listen to your voice for that long.
+                    </p>
+                </div>
+                <div className="roll-mask">
+                    <p className="slide-footnote roll-text roll-delay-3" style={{ marginTop: '0.5rem' }}>
+                        We’ll wait.
+                    </p>
+                </div>
+            </>
+        );
+    } else if (minutes > 200) {
+        // --- HIGH TIER (> 200 mins) ---
+        footerContent = (
+            <div className="roll-mask">
+                <p className="slide-footnote roll-text roll-delay-3" style={{ maxWidth: '450px', margin: '0 auto', lineHeight: 1.4 }}>
+                    At this point, just start a podcast. At least then you might get sponsors.
+                </p>
+            </div>
+        );
+    } else if (minutes > 100) {
+        // --- MID TIER (> 100 mins) ---
+        footerContent = (
+            <div className="roll-mask">
+                <p className="slide-footnote roll-text roll-delay-3" style={{ maxWidth: '450px', margin: '0 auto', lineHeight: 1.4 }}>
+                    Balanced. Calculated. You didn't just speak; you (hopefully) made sense.
+                </p>
+            </div>
+        );
+    } else {
+        // --- LOWEST TIER (<= 100 mins) ---
+        footerContent = (
+            <div className="roll-mask">
+                <p className="slide-footnote roll-text roll-delay-3" style={{ maxWidth: '450px', margin: '0 auto', lineHeight: 1.4 }}>
+                    A person of few words. The judges probably loved you for it.
+                </p>
+            </div>
+        );
+    }
+
     return (
         <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
 
@@ -24,18 +72,9 @@ export function MinutesSlide({ slide }) {
             {/* 👇 THE SLOT MACHINE LOCK */}
             <SlotMachineNumber value={minutes} />
 
-            {/* Bottom Footnote Block */}
+            {/* Bottom Footnote Block (Dynamic) */}
             <div style={{ marginTop: '1.5rem' }}>
-                <div className="roll-mask">
-                    <p className="slide-footnote roll-text roll-delay-3" style={{ maxWidth: '450px', margin: '0 auto', lineHeight: 1.4 }}>
-                        Name one person in your life who’d genuinely like to listen to your voice for that long.
-                    </p>
-                </div>
-                <div className="roll-mask">
-                    <p className="slide-footnote roll-text roll-delay-3" style={{ marginTop: '0.5rem' }}>
-                        We’ll wait.
-                    </p>
-                </div>
+                {footerContent}
             </div>
 
         </div>

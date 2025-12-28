@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 
 // --- HELPER: SLOT MACHINE TICKER ---
-// Animates a number from start to end
 const SlotCounter = ({ value, duration = 2000, decimals = 0 }) => {
     const [count, setCount] = useState(0);
 
@@ -12,13 +11,8 @@ const SlotCounter = ({ value, duration = 2000, decimals = 0 }) => {
         const animate = (timestamp) => {
             if (!startTime) startTime = timestamp;
             const progress = timestamp - startTime;
-
-            // Calculate current percentage (0 to 1)
             const percentage = Math.min(progress / duration, 1);
-
-            // EaseOutExpo function for that "slot machine slowing down" feel
             const easeOut = (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
-
             const currentVal = easeOut(percentage) * value;
 
             setCount(currentVal);
@@ -39,7 +33,10 @@ const SlotCounter = ({ value, duration = 2000, decimals = 0 }) => {
 export function OverallSpeaksRankedSlide({ slide }) {
     // 1. Get Data
     const atss = slide.data?.average_speaker_score || 0;
-    const rank = slide.data?.speaker_rank || 0;
+    const rawRank = slide.data?.speaker_rank;
+
+    // Check if rank exists and is greater than 0
+    const hasRank = rawRank && rawRank > 0;
 
     return (
         <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
@@ -56,7 +53,7 @@ export function OverallSpeaksRankedSlide({ slide }) {
                 </h3>
             </div>
 
-            {/* 2. ATSS SECTION (Merge Animation) */}
+            {/* 2. ATSS SECTION (Always show score) */}
             <div className="merge-text-container" style={{ marginBottom: '1.5rem', marginTop: '0' }}>
 
                 <h1 className="merge-line left delay-2" style={{ fontSize: 'clamp(1rem, 4vw, 1.5rem)', color: '#d1d5db', marginBottom: '0.5rem' }}>
@@ -80,25 +77,37 @@ export function OverallSpeaksRankedSlide({ slide }) {
             {/* 3. RANK INTRO */}
             <div className="rise-up delay-5" style={{ marginBottom: '1rem', maxWidth: '80%' }}>
                 <p style={{ margin: 0, color: '#9ca3af', fontSize: '1rem', lineHeight: 1.4 }}>
-                    your overall rank in the Sri Lankan Debating Circuit is
+                    {hasRank
+                        ? "your overall rank in the Sri Lankan Debating Circuit is"
+                        : "you are currently flying under the radar as" // Polite phrasing
+                    }
                 </p>
             </div>
 
-            {/* 4. THE RANK (Halo + Slot Machine) */}
+            {/* 4. THE RANK (Conditional Display) */}
             <div className="rank-halo-wrapper rise-up delay-6">
                 {/* The Shining Halo */}
                 <div className="rank-halo" />
 
-                {/* The Number */}
-                <h1 className="rank-big-number">
-                    #<SlotCounter value={rank} decimals={0} />
+                {/* The Number OR Text */}
+                <h1 className="rank-big-number" style={{
+                    fontSize: hasRank ? 'clamp(4rem, 15vw, 6rem)' : 'clamp(3rem, 10vw, 4.5rem)'
+                }}>
+                    {hasRank ? (
+                        <>#<SlotCounter value={rawRank} decimals={0} /></>
+                    ) : (
+                        "UNRANKED"
+                    )}
                 </h1>
             </div>
 
             {/* 5. FOOTER */}
             <div className="rise-up delay-6" style={{ marginTop: '3rem' }}>
                 <p className="slide-footnote" style={{ opacity: 0.6 }}>
-                    New Year's Resolution: bump up at least one place in 2026
+                    {hasRank
+                        ? "New Year's Resolution: bump up at least one place in 2026."
+                        : "New Year's Resolution: Go to more tournaments. We want to see you on the board."
+                    }
                 </p>
             </div>
 

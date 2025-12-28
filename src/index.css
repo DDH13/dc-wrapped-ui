@@ -582,9 +582,9 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, 
-    transparent 0%, 
-    rgba(220, 38, 38, 0.15) 50%, 
+  background: linear-gradient(135deg,
+    transparent 0%,
+    rgba(220, 38, 38, 0.15) 50%,
     transparent 100%
   );
   opacity: 0.5;
@@ -611,7 +611,7 @@ body {
 .stat-card:hover {
   transform: translateY(-3px);
   border-color: rgba(220, 38, 38, 0.7);
-  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4), 
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4),
               0 0 20px rgba(220, 38, 38, 0.2);
 }
 
@@ -689,7 +689,7 @@ body {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #dc2626, #991b1b);
-  box-shadow: 
+  box-shadow:
     0 0 10px rgba(220, 38, 38, 0.6),
     0 0 20px rgba(220, 38, 38, 0.4),
     0 2px 4px rgba(0, 0, 0, 0.3);
@@ -876,7 +876,7 @@ body {
   white-space: nowrap; /* Keeps the content on a single line */
   margin: 0 auto; /* Gives that scrolling effect as the typing happens */
   letter-spacing: 0.02em;
-  animation: 
+  animation:
     typing 2.5s steps(20, end),
     blink-caret .75s step-end infinite;
   max-width: fit-content;
@@ -1693,3 +1693,89 @@ body {
     to { opacity: 1; transform: scale(1); }
 }
 
+/* FINAL FIX FOR OVERFLOWING & CENTERING ON MOBILE */
+@media (max-width: 480px) {
+
+    /* 1. The Container: Keep it inside the card (No negative margins) */
+    .roll-mask {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important; /* Horizontally center flex items */
+        justify-content: center !important;
+
+        width: 100% !important;
+        overflow: visible !important;
+
+        /* Reset margins so it doesn't push off the screen */
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* 2. The Text: Fluid size + Forced Wrapping */
+    h1.activity-circuit-text {
+        /* Scale down smoothly: Minimum 1.8rem, Max 2.5rem */
+        font-size: clamp(1.8rem, 8vw, 2.5rem) !important;
+
+        line-height: 1.1 !important;
+        text-align: center !important;
+
+        /* Force text to stay inside */
+        width: 100% !important;
+        max-width: 100% !important;
+
+        /* CRITICAL: Ensure wrapping happens */
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+}
+
+/* --- ROUND PERCENTAGE SLIDE SPECIFIC STYLES (UPDATED) --- */
+
+/* 1. The Numbers (e.g., 50%, SOON) */
+.round-stat-number {
+    font-size: clamp(4rem, 15vw, 6rem);
+    width: 100%;
+    display: block;
+
+    /* Force Centering */
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    white-space: nowrap;
+}
+
+/* 2. The Labels (e.g., FOR PRELIMS) */
+.round-stat-label {
+    font-size: 1.4rem;
+    width: 100%;
+    display: block;
+
+    /* Force Centering */
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* 3. Mobile Specific Overrides JUST for this slide */
+@media (max-width: 480px) {
+
+    .round-stat-number {
+        font-size: clamp(3rem, 12vw, 4.5rem) !important;
+        white-space: nowrap !important;
+
+        /* Double check centering on mobile */
+        text-align: center !important;
+    }
+
+    .round-stat-label {
+        font-size: 1rem !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+
+        /* Double check centering on mobile */
+        text-align: center !important;
+        width: 100% !important;
+    }
+}
