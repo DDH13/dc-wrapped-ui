@@ -148,10 +148,10 @@
   padding-right: 0.75rem;
   border-radius: 999px;
   transition: width 0.8s ease-out;
-  animation: fillBar 1s ease-out;
+  animation: dimensionfillBar 1s ease-out;
 }
 
-@keyframes fillBar {
+@keyframes dimensionfillBar {
   from { width: 0 !important; }
 }
 

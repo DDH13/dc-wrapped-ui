@@ -66,7 +66,9 @@ export function ActivityPercentileTeaserSlideBackground() {
                 <path d="M 15 85 Q 15 25 70 25 Q 125 25 125 85" stroke="#7f1d1d" strokeWidth="10" fill="none" opacity="0.06"/>
                 <path d="M 25 83 Q 25 35 70 35 Q 115 35 115 83" stroke="#dc2626" strokeWidth="6" fill="none" opacity="0.09"/>
                 <circle cx="70" cy="85" r="6" fill="#fca5a5" opacity="0.12"/>
-                <line x1="70" y1="85" x2="100" y2="55" stroke="#fca5a5" strokeWidth="4" opacity="0.2"/>
+                <g className="gauge-pointer" style={{ transformOrigin: '70px 85px' }}>
+                    <line x1="70" y1="85" x2="100" y2="55" stroke="#fca5a5" strokeWidth="4" opacity="0.2"/>
+                </g>
             </svg>
         </div>
     );
