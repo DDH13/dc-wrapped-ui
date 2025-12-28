@@ -78,7 +78,7 @@ export const questions = [
     id: 'q4',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'You find technical explanations and careful weighing to be more persuasive than painting a picture of real world scenarios or hypotheticals',
+    text: 'You think Debating is vastly superior to Gavel or any form of public speaking.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
       { value: 2, label: 'Disagree', scores: { manner: 25 } },
