@@ -184,6 +184,80 @@ body {
   color: #9ca3af;
 }
 
+/* Email/Judge Code Input Screen Header */
+
+.email-screen-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  z-index: 100;
+}
+@media (max-width: 768px) {
+  .email-screen-header {
+    top: 6%;
+  }
+}
+
+.email-screen-logo {
+  height: 50px;
+  width: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.email-screen-logo:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.email-screen-logo:active {
+  transform: scale(0.98);
+}
+
+.email-screen-year {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.year-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.year-number {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #f9fafb;
+  font-family: 'Arial Black', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .email-screen-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .email-screen-logo {
+    height: 40px;
+  }
+  
+  .year-label {
+    font-size: 0.65rem;
+  }
+  
+  .year-number {
+    font-size: 1.5rem;
+  }
+}
+
 /* Slideshow layout */
 
 .slideshow-shell {

@@ -1,10 +1,60 @@
 .question-screen {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 2rem;
   background: radial-gradient(circle at top, #7f1d1d 0, #0a0a0a 60%);
+}
+
+/* Quiz Screen Header */
+.quiz-screen-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  z-index: 100;
+}
+@media (max-width: 768px) {
+  .quiz-screen-header {
+    top: 6%;
+  }
+}
+
+.quiz-screen-logo {
+  height: 50px;
+  width: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-screen-logo:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.quiz-screen-logo:active {
+  transform: scale(0.98);
+}
+
+.quiz-screen-year {
+  text-align: right;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .quiz-screen-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .quiz-screen-logo {
+    height: 40px;
+  }
 }
 
 .question-card {
@@ -14,6 +64,7 @@
   border-radius: 24px;
   padding: 3rem;
   animation: slideIn 0.3s ease-out;
+  margin-top: 80px; /* Add space for fixed header */
 }
 
 @keyframes slideIn {

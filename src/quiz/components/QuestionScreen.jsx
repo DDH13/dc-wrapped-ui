@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useQuiz } from '../QuizContext';
 import { QuizProgress } from './QuizProgress';
 import { QUESTION_TYPES } from '../quizData';
+import dcLogo from '../../assets/dc-logo.svg';
 import './QuestionScreen.css';
 
-export function QuestionScreen() {
+export function QuestionScreen({ onReturnToHome }) {
   const { 
     currentQuestion, 
     answerQuestion, 
@@ -40,6 +41,21 @@ export function QuestionScreen() {
 
   return (
     <div className="question-screen">
+      {/* Header with logo and year */}
+      <header className="quiz-screen-header">
+        <img 
+          src={dcLogo} 
+          alt="Debate Council Logo" 
+          className="quiz-screen-logo" 
+          onClick={onReturnToHome}
+          title="Return to Home"
+        />
+        <div className="quiz-screen-year">
+          <div className="year-label">DC WRAPPED</div>
+          <div className="year-number">2025</div>
+        </div>
+      </header>
+
       <div className="question-card">
         <QuizProgress />
         

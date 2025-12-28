@@ -203,6 +203,7 @@ function App() {
         onDataLoaded={handleDataLoaded}
         userType={userType}
         onNotEligible={handleNotEligible}
+        onReturnHome={handleRestart}
       />
     );
   }
@@ -296,9 +297,7 @@ function App() {
 
 // ---- Sub-Component: Email Input Screen (Internal Helper) -------
 
-// ---- Sub-Component: Email Input Screen (Internal Helper) -------
-
-function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible }) {
+function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible, onReturnHome }) {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
     const isJudge = userType === 'judge';
@@ -362,12 +361,23 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
 
     return (
         <div className="app-root app-gradient">
-            <div className="landing-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            {/* Header with logo and year */}
+            <header className="email-screen-header">
+                <img 
+                    src={dcLogo} 
+                    alt="Debate Council Logo" 
+                    className="email-screen-logo" 
+                    onClick={onReturnHome}
+                    title="Return to Home"
+                />
+                <div className="email-screen-year">
+                    <div className="year-label">DC WRAPPED</div>
+                    <div className="year-number">2025</div>
+                </div>
+            </header>
 
-                {/* 1. ANIMATED TITLE */}
-                <h1 className="app-title">Debate Wrapped 2025</h1>
-
-
+            <div className="landing-card">
+                <h1 className="app-title">Debate Wrapped</h1>
                 <p className="app-subtitle">
                     {isJudge
                         ? "Enter your judge code to see your year in judging."
