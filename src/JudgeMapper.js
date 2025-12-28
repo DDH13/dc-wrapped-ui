@@ -75,12 +75,15 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 6: Scoring Pattern Intro
+            // Slide 5: Scoring Pattern Intro
             {
                 id: "judge-scoring-intro",
                 type: "judge-scoring-intro",
                 data: {
-                    firstName: backendData.first_name || "Judge"
+                    firstName: backendData.first_name || "Judge",
+                    firstSpeaker: backendData.average_first || 0,
+                    secondSpeaker: backendData.average_second || 0,
+                    thirdSpeaker: backendData.average_third || 0
                 }
             },
             
