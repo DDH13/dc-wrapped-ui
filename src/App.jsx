@@ -431,7 +431,7 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                         id="email"
                         className="email-input"
                         type={isJudge ? "text" : "email"}
-                        placeholder={isJudge ? "0755071f-e1cb-43dd-ba13-614b47ce73d0" : "you@example.com"}
+                        placeholder={isJudge ? "XXXXXXXX" : "you@example.com"}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         disabled={isLoading}
