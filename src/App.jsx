@@ -94,6 +94,45 @@ function App() {
   //Track why they aren't eligible
   const [ineligibilityReason, setIneligibilityReason] = useState(null);
 
+  // --- Hash-based Navigation (for back button support) ---
+  useEffect(() => {
+    // Update hash when viewMode changes
+    if (viewMode === "home") {
+      window.history.replaceState(null, '', window.location.pathname);
+    } else if (viewMode === "email") {
+      window.location.hash = "email";
+    } else if (viewMode === "slideshow") {
+      window.location.hash = "slideshow";
+    } else if (viewMode === "quiz") {
+      window.location.hash = "quiz";
+    } else if (viewMode === "not-eligible") {
+      window.location.hash = "not-eligible";
+    }
+  }, [viewMode]);
+
+  useEffect(() => {
+    // Listen for back button (hashchange event)
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1); // Remove the '#'
+      
+      if (!hash || hash === "") {
+        // Back to home
+        handleRestart();
+      }
+      // If hash exists but doesn't match current viewMode, user manually changed it
+      // We don't need to handle other cases as viewMode drives the hash
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    
+    // Check initial hash on mount
+    const initialHash = window.location.hash.slice(1);
+    if (!initialHash) {
+      setViewMode("home");
+    }
+
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   // --- Auto-Advance Engine ---
   useEffect(() => {
