@@ -50,6 +50,7 @@
   color: #f9fafb;
   margin-bottom: 1rem;
   line-height: 1.2;
+  font-family: 'Arial Black', sans-serif;
 }
 
 .results-description {
@@ -65,6 +66,7 @@
   font-weight: 700;
   color: #f9fafb;
   margin-bottom: 1rem;
+  font-family: 'Arial Black', sans-serif;
 }
 
 /* Traits Section */
