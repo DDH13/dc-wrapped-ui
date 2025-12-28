@@ -103,11 +103,11 @@ function App() {
     // Only run timer if we are in slideshow mode, have data, aren't finished, and aren't paused
     if (viewMode !== "slideshow" || !wrappedData || currentIndex === wrappedData.slides.length - 1 || isPaused) return;
 
-    const timer = setTimeout(() => {
-      handleNext();
-    }, SLIDE_DURATION);
+    // const timer = setTimeout(() => {
+    //   handleNext();
+    // }, SLIDE_DURATION);
 
-    return () => clearTimeout(timer);
+    // return () => clearTimeout(timer);
   }, [currentIndex, wrappedData, isPaused, viewMode]);
 
   // --- Actions ---

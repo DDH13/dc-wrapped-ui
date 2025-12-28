@@ -315,6 +315,24 @@ body {
   }
 }
 
+@keyframes floatSlowRotateF {
+  0%, 100% {
+    transform: translateY(0) rotate(25deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(27deg);
+  }
+}
+
+@keyframes floatSlowRotateB {
+  0%, 100% {
+    transform: translateY(0) rotate(-25deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-23deg);
+  }
+}
+
 /* IntroSlide decorations */
 .decoration-microphone {
   position: absolute;
@@ -421,6 +439,127 @@ body {
   width: clamp(90px, 9vw, 140px);
   height: clamp(90px, 9vw, 140px);
   animation: floatSlow 8s ease-in-out infinite reverse;
+}
+
+/* ActivityPercentileTeaserSlide decorations */
+.decoration-ruler {
+  position: absolute;
+  top: 22%;
+  right: 18%;
+  width: clamp(140px, 15vw, 220px);
+  height: clamp(35px, 4vw, 55px);
+  transform: rotate(25deg);
+  animation: floatSlowRotateF 7s ease-in-out infinite;
+}
+@media (max-width: 768px) {
+  .decoration-ruler {
+    top: 32%;
+    right: 12%;
+  }
+}
+
+.decoration-compare-arrows {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: clamp(90px, 10vw, 140px);
+  height: clamp(55px, 6vw, 85px);
+  animation: floatSlow 6s ease-in-out infinite reverse;
+}
+
+.decoration-gauge {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+  width: clamp(300px, 30vw, 440px);
+  height: clamp(200px, 28vw, 300px);
+  /* animation: floatSlow 8s ease-in-out infinite; */
+}
+
+/* ActivityRevealSlide decorations */
+.decoration-badge {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: clamp(90px, 9vw, 140px);
+  height: clamp(110px, 11vw, 170px);
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.decoration-trending {
+  position: absolute;
+  bottom: 20%;
+  left: 8%;
+  width: clamp(100px, 10vw, 160px);
+  height: clamp(100px, 10vw, 160px);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.decoration-achievement {
+  position: absolute;
+  bottom: 18%;
+  right: 15%;
+  width: clamp(80px, 8vw, 120px);
+  height: clamp(80px, 8vw, 120px);
+  animation: twinkle 5s ease-in-out infinite 1s;
+}
+@media (max-width: 768px) {
+  .decoration-achievement {
+    bottom: 6%;
+  }
+}
+
+/* AverageSpeakerScoreTeaserSlide decorations */
+.decoration-calculator {
+  position: absolute;
+  top: 40%;
+  left: 8%;
+  width: clamp(70px, 7vw, 110px);
+  height: clamp(90px, 9vw, 140px);
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.decoration-trophy {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: clamp(85px, 9vw, 130px);
+  height: clamp(100px, 10vw, 155px);
+  animation: floatSlow 8s ease-in-out infinite reverse;
+}
+
+.decoration-target {
+  position: absolute;
+  bottom: 18%;
+  right: 12%;
+  width: clamp(100px, 10vw, 160px);
+  height: clamp(100px, 10vw, 160px);
+}
+@media (max-width: 768px) {
+  .decoration-target {
+    bottom: 8%;
+  }
+}
+
+.target-pulse-ring {
+  animation: targetPulse 2.5s ease-in-out infinite;
+}
+
+.target-pulse-ring:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.target-pulse-ring:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes targetPulse {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.4;
+  }
 }
 
 /* ClosingSlide decorations */

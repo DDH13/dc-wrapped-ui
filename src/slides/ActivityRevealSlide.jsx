@@ -83,6 +83,29 @@ export function ActivityRevealSlideBackground() {
     return (
         <div className="slide-bg-decorations">
             <div className="welcome-bg-glow" style={{ opacity: 0.2 }} />
+            
+            {/* Ribbon/badge icon */}
+            <svg className="decoration-badge" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="40" r="25" fill="#dc2626" opacity="0.25"/>
+                <circle cx="50" cy="40" r="18" fill="#991b1b" opacity="0.3"/>
+                <path d="M 35 60 L 35 100 L 50 90 L 65 100 L 65 60 Z" fill="#7f1d1d" opacity="0.2"/>
+                <circle cx="50" cy="40" r="12" stroke="#fca5a5" strokeWidth="2" fill="none" opacity="0.4"/>
+            </svg>
+
+            {/* Upward trending arrow/graph */}
+            <svg className="decoration-trending" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 10 80 L 30 60 L 50 65 L 70 40 L 90 25" stroke="#dc2626" strokeWidth="3" fill="none" opacity="0.3"/>
+                <path d="M 90 25 L 80 22 L 83 35 Z" fill="#dc2626" opacity="0.3"/>
+                <circle cx="30" cy="60" r="4" fill="#fca5a5" opacity="0.4"/>
+                <circle cx="50" cy="65" r="4" fill="#fca5a5" opacity="0.4"/>
+                <circle cx="70" cy="40" r="4" fill="#fca5a5" opacity="0.4"/>
+            </svg>
+
+            {/* Crown/star burst */}
+            <svg className="decoration-achievement" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 50 20 L 55 40 L 75 40 L 60 52 L 65 72 L 50 60 L 35 72 L 40 52 L 25 40 L 45 40 Z" fill="#dc2626" opacity="0.25"/>
+                <circle cx="50" cy="50" r="8" fill="#fca5a5" opacity="0.3"/>
+            </svg>
         </div>
     );
 }
