@@ -6,8 +6,6 @@ import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
 import {
   LandingHome,
-  IntroSlide,
-  IntroSlideBackground,
   StatSlide,
   StatSlideBackground,
   ThemesSlide,
@@ -316,6 +314,8 @@ function App() {
 
 // ---- Sub-Component: Email Input Screen (Internal Helper) -------
 
+// ---- Sub-Component: Email Input Screen (Internal Helper) -------
+
 function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible }) {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
@@ -336,7 +336,6 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                 ? await fetchWrappedDataForJudge(email.trim())
                 : await fetchWrappedDataForEmail(email.trim());
 
-            // 1. Safety Check: If API returns null/undefined immediately
             if (!json) {
                 onNotEligible("not-found");
                 setIsLoading(false);
@@ -347,23 +346,18 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                 ? (isJudge ? json[0] : json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()))
                 : json;
 
-            // --- CHECK 1: NOT FOUND (Normal Case) ---
             if (!rawUser) {
                 onNotEligible("not-found");
                 setIsLoading(false);
                 return;
             }
 
-            // --- DEBATER SPECIFIC CHECKS ---
             if (!isJudge) {
-                // --- CHECK 2: LESS THAN 2 TOURNAMENTS ---
                 if ((rawUser.tournaments_debated || 0) < 2) {
                     onNotEligible("not-enough-tournaments");
                     setIsLoading(false);
                     return;
                 }
-
-                // --- CHECK 3: LESS THAN 5 ROUNDS ---
                 if ((rawUser.prelims_debated || 0) < 5) {
                     onNotEligible("not-enough-rounds");
                     setIsLoading(false);
@@ -371,7 +365,6 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                 }
             }
 
-            // If eligible, map the data
             const mappedData = isJudge
                 ? mapJudgeToWrapped(rawUser)
                 : mapDebaterToWrapped(rawUser);
@@ -379,10 +372,6 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
 
         } catch (err) {
             console.error(err);
-
-            // 👇 THIS IS THE FIX 👇
-            // Instead of showing a text error, we assume the API failed because
-            // the user wasn't found (e.g. 404), so we redirect to the slide.
             onNotEligible("not-found");
         } finally {
             setIsLoading(false);
@@ -391,15 +380,18 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
 
     return (
         <div className="app-root app-gradient">
-            <div className="landing-card">
+            <div className="landing-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+
+                {/* 1. ANIMATED TITLE */}
                 <h1 className="app-title">Debate Wrapped</h1>
+
                 <p className="app-subtitle">
                     {isJudge
                         ? "Enter your judge code to see your year in judging."
-                        : "Drop your email to see your year in debates, wrapped up like a highlight reel."}
+                        : "The judges have been keeping score all year. Now it’s time to see where you stack up on the break."}
                 </p>
 
-                <form className="email-form" onSubmit={onSubmit}>
+                <form className="email-form" onSubmit={onSubmit} style={{ width: '100%' }}>
                     <label className="email-label" htmlFor="email">
                         {isJudge ? "Judge Code" : "Email"}
                     </label>
@@ -422,7 +414,13 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                 </form>
 
                 {error && <p className="error-text">{error}</p>}
-                <p className="tiny-text">This is a demo. No data is actually sent.</p>
+
+                <p className="tiny-text" style={{ opacity: 0.6, marginTop: '1.5rem', textAlign: 'center' }}>
+                    {isJudge
+                        ? "Please check your inbox for the code sent to you."
+                        : "Please enter the email you used in the Debater Data Form."
+                    }
+                </p>
             </div>
         </div>
     );

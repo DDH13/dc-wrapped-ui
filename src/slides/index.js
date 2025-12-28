@@ -1,5 +1,4 @@
 // Central export file for all slide components
-export { IntroSlide, IntroSlideBackground } from "./IntroSlide";
 export { default as LandingHome } from './LandingHome';
 export { StatSlide, StatSlideBackground } from "./StatSlide";
 export { ThemesSlide, ThemesSlideBackground } from "./ThemesSlide";
@@ -24,7 +23,6 @@ export { FurthestOutroundTeaser, FurthestOutroundTeaserBackground} from "./Furth
 export { RoundsCountSlide, RoundsCountSlideBackground } from "./RoundsCountSlide";
 // Slide type to component mapping
 export const slideComponents = {
-  intro: "IntroSlide",
   stat: "StatSlide",
   themes: "ThemesSlide",
   personality: "PersonalitySlide",
