@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuiz } from '../QuizContext';
 import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizData';
+import { PersonalityMatches } from './PersonalityMatches';
 import './QuizResults.css';
 
 export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
   const { result } = useQuiz();
+  const [showMatches, setShowMatches] = useState(false);
 
   if (!result) {
     return <div>Loading results...</div>;
@@ -42,10 +44,12 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           ))}
         </div>
 
-
         <div className="results-actions">
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz
+          </button>
+          <button className="results-button secondary" onClick={() => setShowMatches(true)}>
+            Find Matches
           </button>
           {!hasAuth && (
             <button className="results-button primary" onClick={onSavePrompt}>
@@ -59,6 +63,14 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           )}
         </div>
       </div>
+
+      {showMatches && (
+        <PersonalityMatches 
+          personalityCode={personalityType.code}
+          personalityName={personalityType.name}
+          onClose={() => setShowMatches(false)}
+        />
+      )}
     </div>
   );
 }
