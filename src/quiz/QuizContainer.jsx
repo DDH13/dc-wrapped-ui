@@ -12,7 +12,8 @@ export function QuizContainer({
   userType, 
   existingQuizData,
   onReturnToWrapped,
-  onReturnToHome 
+  onReturnToHome,
+  onViewPersonalities
 }) {
   const [quizState, setQuizState] = useState('check'); // 'check' | 'landing' | 'quiz' | 'results' | 'existing-results'
   const [showSavePrompt, setShowSavePrompt] = useState(false);
@@ -126,6 +127,7 @@ export function QuizContainer({
         saveSuccess={saveSuccess}
         resultsSaved={resultsSaved}
         setResultsSaved={setResultsSaved}
+        onViewPersonalities={onViewPersonalities}
       />
     </QuizProvider>
   );
@@ -149,7 +151,8 @@ function QuizContent({
   saveError,
   saveSuccess,
   resultsSaved,
-  setResultsSaved
+  setResultsSaved,
+  onViewPersonalities
 }) {
   const { isComplete, result, resetQuiz } = useQuiz();
 
@@ -201,6 +204,7 @@ function QuizContent({
           onSavePrompt={() => setShowSavePrompt(true)}
           hasAuth={hasAuth}
           resultsSaved={resultsSaved || hasAuth}
+          onViewPersonalities={onViewPersonalities}
         />
         {showSavePrompt && (
           <SaveResultsPrompt 

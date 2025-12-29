@@ -5,7 +5,7 @@ import { PersonalityMatches } from './PersonalityMatches';
 import dcLogo from '../../assets/dc-logo.svg';
 import './QuizResults.css';
 
-export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved }) {
+export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved, onViewPersonalities }) {
   const { result } = useQuiz();
   const [showMatches, setShowMatches] = useState(false);
 
@@ -75,6 +75,11 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz
           </button>
+          {onViewPersonalities && (
+            <button className="results-button primary" onClick={onViewPersonalities}>
+              Explore All Personalities
+            </button>
+          )}
           <div className="button-wrapper">
             <button 
               className="results-button primary" 

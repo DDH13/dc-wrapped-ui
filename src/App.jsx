@@ -4,6 +4,7 @@ import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
 import { mapDebaterToWrapped } from './DebaterMapper.js';
 import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
+import { PersonalitiesGallery } from './PersonalitiesGallery';
 import dcLogo from './assets/dc-logo.svg';
 import {
   LandingHome,
@@ -91,7 +92,7 @@ import {
 
 function App() {
   // Navigation State
-  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow" | "quiz"
+  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow" | "quiz" | "personalities"
   const [userType, setUserType] = useState(null); // "debater" | "judge"
   
   // Data State
@@ -123,6 +124,8 @@ function App() {
       window.location.hash = "quiz";
     } else if (viewMode === "not-eligible") {
       window.location.hash = "not-eligible";
+    } else if (viewMode === "personalities") {
+      window.location.hash = "personalities";
     }
   }, [viewMode]);
 
@@ -199,6 +202,10 @@ function App() {
     setViewMode("quiz");
   };
 
+  const handleViewPersonalities = () => {
+    setViewMode("personalities");
+  };
+
   const handleQuizReturn = () => {
     if (wrappedData) {
       setViewMode("slideshow");
@@ -249,6 +256,11 @@ function App() {
     return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} />;
   }
 
+  // 1.5 Show Personalities Gallery
+  if (viewMode === "personalities") {
+    return <PersonalitiesGallery onBack={handleRestart} />;
+  }
+
   // 2. Show Email Input Form
   if (viewMode === "email") {
     return (
@@ -272,6 +284,7 @@ function App() {
         existingQuizData={wrappedData?.quizResults || null}
         onReturnToWrapped={wrappedData ? handleQuizReturn : null}
         onReturnToHome={handleRestart}
+        onViewPersonalities={handleViewPersonalities}
       />
     );
   }
