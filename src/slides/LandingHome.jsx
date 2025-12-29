@@ -1,10 +1,15 @@
-import React, { useState} from 'react';
+import React, { useState } from 'react';
 // import logo from '../assets/dclogo.png';
 import logo from '../assets/dc-logo.svg';
 
-export default function LandingHome({ onSelectRole, onStartQuiz }) {
+export default function LandingHome({ onSelectRole, onStartQuiz, onViewSavedResults }) {
   // Optional: State to handle selection if needed later
-  const [role, setRole] = useState(null);
+  const [, setRole] = useState(null);
+  const [hasSavedResults] = useState(() => {
+    // Check if results are stored in localStorage
+    const savedResults = localStorage.getItem('quizResults');
+    return !!savedResults;
+  });
 
   const handleSelection = (selectedRole) => {
     setRole(selectedRole);
@@ -61,6 +66,15 @@ export default function LandingHome({ onSelectRole, onStartQuiz }) {
             >
               Take the Personality Quiz
             </button>
+            {hasSavedResults && onViewSavedResults && (
+              <button 
+                className="secondary-button landing-btn"
+                onClick={onViewSavedResults}
+                style={{ marginTop: '10px' }}
+              >
+                View Your Results
+              </button>
+            )}
           </div>
         )}
 

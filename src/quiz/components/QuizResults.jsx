@@ -5,8 +5,9 @@ import { PersonalityMatches } from './PersonalityMatches';
 import dcLogo from '../../assets/dc-logo.svg';
 import './QuizResults.css';
 
-export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved, onViewPersonalities }) {
-  const { result } = useQuiz();
+export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved, onViewPersonalities, savedResult }) {
+  const quizContext = useQuiz();
+  const result = savedResult || quizContext.result;
   const [showMatches, setShowMatches] = useState(false);
 
   if (!result) {

@@ -99,6 +99,7 @@ function App() {
   const [email, setEmail] = useState("");
   const [wrappedData, setWrappedData] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [savedQuizData, setSavedQuizData] = useState(null); // For viewing saved quiz results
   
   // Interaction State
   const [touchStart, setTouchStart] = useState(null);
@@ -195,6 +196,7 @@ function App() {
     setEmail("");
     setCurrentIndex(0);
     setUserType(null);
+    setSavedQuizData(null);
     setViewMode("home"); // Go back to the very start (LandingHome)
   };
 
@@ -204,6 +206,15 @@ function App() {
 
   const handleViewPersonalities = () => {
     setViewMode("personalities");
+  };
+
+  const handleViewSavedResults = () => {
+    const savedResults = localStorage.getItem('quizResults');
+    if (savedResults) {
+      const parsed = JSON.parse(savedResults);
+      setSavedQuizData(parsed);
+      setViewMode("quiz");
+    }
   };
 
   const handleQuizReturn = () => {
@@ -253,7 +264,7 @@ function App() {
 
   // 1. Show Home (Role Selection) - Uses the imported component
   if (viewMode === "home") {
-    return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} />;
+    return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} onViewSavedResults={handleViewSavedResults} />;
   }
 
   // 1.5 Show Personalities Gallery
@@ -281,7 +292,7 @@ function App() {
       <QuizContainer 
         email={email}
         userType={userType}
-        existingQuizData={wrappedData?.quizResults || null}
+        existingQuizData={savedQuizData || (wrappedData?.quizResults || null)}
         onReturnToWrapped={wrappedData ? handleQuizReturn : null}
         onReturnToHome={handleRestart}
         onViewPersonalities={handleViewPersonalities}
