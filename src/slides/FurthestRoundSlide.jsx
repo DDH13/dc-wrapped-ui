@@ -100,21 +100,22 @@ export function FurthestRoundSlide({ slide }) {
     const topRounds = sortedRounds.slice(0, 3);
 
     return (
-        <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
+        <div className="slide-inner slide-center" style={{ justifyContent: 'flex-start', overflowY: 'auto', paddingTop: '1rem', paddingBottom: '1rem', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
             {/* --- BADGE SECTION --- */}
-            <div className="roll-mask" style={{ marginBottom: '2rem' }}>
+            <div className="roll-mask" style={{ marginBottom: '2rem', flexShrink: 0 }}>
                 <div className="badge-container roll-text delay-1">
                     {badgeInfo.badge ? (
                         <img
                             src={badgeInfo.badge}
                             alt={badgeInfo.text}
                             className="achievement-badge"
+                            style={{ width: '80px', height: '80px' }}
                         />
                     ) : (
                         <svg 
-                            width="60" 
-                            height="60" 
+                            width="40" 
+                            height="40" 
                             viewBox="0 0 60 60" 
                             fill="none" 
                             xmlns="http://www.w3.org/2000/svg"
@@ -146,7 +147,7 @@ export function FurthestRoundSlide({ slide }) {
             </div>
 
             {/* --- INTRO TEXT --- */}
-            <div className="roll-mask" style={{ marginBottom: '1.5rem' }}>
+            <div className="roll-mask" style={{ marginBottom: '1.5rem', flexShrink: 0 }}>
                 <p className="slide-subtitle roll-text delay-2" style={{ opacity: 0.8, fontSize: '1rem', lineHeight: 1.5 }}>
                     In case you forgot (as if),<br />
                     here are your top break rounds!
@@ -154,7 +155,7 @@ export function FurthestRoundSlide({ slide }) {
             </div>
 
             {/* --- LIST SECTION --- */}
-            <div className="rounds-list-container" style={{ width: '100%', maxWidth: '500px' }}>
+            <div className="rounds-list-container" style={{ width: '100%', maxWidth: '500px', flexShrink: 0 }}>
                 {topRounds.map((round, index) => {
                     const styles = getRankStyles(index);
 
