@@ -381,7 +381,7 @@ export const questions = [
     id: 'q26',
     type: QUESTION_TYPES.MCQ,
     dimension: DIMENSIONS.METHOD,
-    text: 'You have a case ith arguments covering economy, social justice and the environment as themes. How would you prioritise the arguments?',
+    text: 'You have a case with arguments covering economy, social justice and the environment as themes. How would you prioritise the arguments?',
     options: [
       { value: 'vulnerable', label: 'Most vulnerable stakeholder', scores: { method: -25 } }, // Rigid
       { value: 'severity', label: 'Severity of impact', scores: { method: -25 } },           // Rigid
