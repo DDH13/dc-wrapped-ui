@@ -43,7 +43,9 @@ import {
   FurthestOutroundTeaser,
   FurthestOutroundTeaserBackground,
   RoundsCountSlide,
-  RoundsCountSlideBackground
+  RoundsCountSlideBackground,
+  FinalSummarySlide,
+  FinalSummarySlideBackground
 } from "./slides";
 
 import { 
@@ -297,20 +299,22 @@ function App() {
 
           {/* Header */}
             {/* Header */}
-            <header className="slideshow-header">
-                <img 
-                  src={dcLogo} 
-                  alt="Debate Council Logo" 
-                  className="header-logo" 
-                  onClick={handleRestart}
-                  title="Return to Home"
-                />
-                <div className="header-title-section">
-                    <h1 className="logo-text">DC Wrapped</h1>
-                    <p className="logo-subtext">{wrappedData.userName}'s year</p>
-                </div>
+            {currentSlide.type !== 'final-summary' && (
+              <header className="slideshow-header">
+                  <img 
+                    src={dcLogo} 
+                    alt="Debate Council Logo" 
+                    className="header-logo" 
+                    onClick={handleRestart}
+                    title="Return to Home"
+                  />
+                  <div className="header-title-section">
+                      <h1 className="logo-text">DC Wrapped</h1>
+                      <p className="logo-subtext">{wrappedData.userName}'s year</p>
+                  </div>
 
-            </header>
+              </header>
+            )}
 
           {/* Main Slide Card */}
           <div className="slideshow-main">
@@ -481,6 +485,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
     case "score-progress": return <SpeakerScoreProgressSlideBackground key={`bg-${slideId}`} />;
     case "rounds-count": return <RoundsCountSlideBackground key={`bg-${slideId}`} />;
+    case "final-summary": return <FinalSummarySlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -520,6 +525,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
     case "score-progress": return <SpeakerScoreProgressSlide slide={slide} />;
     case "rounds-count": return <RoundsCountSlide slide={slide} />;
+    case "final-summary": return <FinalSummarySlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;

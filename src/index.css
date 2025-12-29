@@ -30,6 +30,11 @@ body {
   justify-content: center;
   padding: 1.5rem;
 }
+@media (max-width: 768px) {
+  .app-root {
+    padding: 1rem;
+  }
+}
 
 .app-gradient {
   background: radial-gradient(circle at top, #7f1d1d 0, #0a0a0a 60%);
@@ -278,10 +283,11 @@ body {
 
 @media (max-width: 768px) {
   .slideshow-shell {
-    padding-top: 4rem;
+    padding-top: 3rem;
     margin-top: 0.5rem;
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+    gap: 0.5rem;
   }
 }
 
@@ -297,6 +303,11 @@ body {
   z-index: 20;
   display: flex;
   gap: 0.35rem;
+}
+@media (max-width: 768px) {
+  .progress-bars {
+    top: 3rem;
+  }
 }
 
 .progress-bar-container {
@@ -344,6 +355,11 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+}
+@media (max-width: 768px) {
+  .slideshow-header {
+    gap: 0.5rem;
+  }
 }
 
 .header-logo {
@@ -2097,4 +2113,408 @@ body {
         text-align: center !important;
         width: 100% !important;
     }
+}
+
+/* ==================== FINAL SUMMARY SLIDE ==================== */
+
+.final-summary-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+@media (max-width: 768px) {
+  .final-summary-slide {
+    padding: 0;
+  }
+}
+
+.final-summary-container {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  
+  /* Card appearance */
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(20px);
+  border-radius: 1.5rem;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(148, 163, 184, 0.1);
+}
+@media (max-width: 480px) {
+  .final-summary-container {
+    gap: 1rem;
+    border-radius: 1.25rem;
+  }
+}
+
+/* Logo */
+.final-summary-logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.final-summary-logo {
+  height: 50px;
+  width: auto;
+}
+
+.final-summary-logo-in-row {
+  display: none; /* Hidden on mobile */
+}
+
+/* Mobile: Title + Badge Row */
+.final-summary-title-row-mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.final-summary-title-block-desktop {
+  display: none;
+}
+
+.final-summary-title-block {
+  flex: 1;
+}
+
+.final-summary-title-line {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.15rem;
+}
+
+.final-summary-title-year {
+  font-size: 3rem;
+}
+
+.final-summary-title-wrapped {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.5rem;
+}
+
+/* Badge Mobile */
+.final-summary-badge-mobile {
+  display: flex;
+  align-items: flex-start;
+}
+
+.final-summary-badge-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.final-summary-badge-icon {
+  color: #dc2626;
+  width: 100px;
+  height: 100px;
+}
+
+.final-summary-badge-text {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #dc2626;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* Badge Desktop - Hidden on Mobile */
+.final-summary-right {
+  display: none;
+}
+
+/* Stats Section */
+.final-summary-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.final-summary-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  backdrop-filter: blur(10px);
+}
+
+.final-summary-stat-label {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-transform: lowercase;
+}
+
+.final-summary-stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+/* Top 3 Performances */
+.final-summary-top3 {
+  margin-bottom: 1.5rem;
+}
+
+.final-summary-top3-heading {
+  font-size: 0.75rem;
+  text-transform: lowercase;
+  color: #9ca3af;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.final-summary-top3-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.final-summary-top3-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.final-summary-top3-rank {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #9ca3af;
+  min-width: 2rem;
+}
+
+.final-summary-top3-rank.first {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.final-summary-top3-rank.second {
+  color: #d1d5db;
+  font-weight: 700;
+}
+
+.final-summary-top3-rank.third {
+  color: #cd7f32;
+  font-weight: 700;
+}
+
+.final-summary-top3-tournament {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #f9fafb;
+}
+
+.final-summary-top3-score {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.final-summary-top3-empty {
+  padding: 1rem 0;
+  text-align: center;
+}
+
+/* Share Button */
+.final-summary-share-button {
+  width: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ==================== DESKTOP LAYOUT (768px+) ==================== */
+@media (min-width: 768px) {
+  .final-summary-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .final-summary-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .final-summary-right {
+    display: none;
+  }
+
+  /* Logo - Hide standalone wrapper on desktop */
+  .final-summary-logo-wrapper {
+    display: none;
+  }
+
+  /* Logo in title row on desktop */
+  .final-summary-title-row-mobile {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .final-summary-logo-in-row {
+    display: block;
+    height: 60px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .final-summary-title-block {
+    flex: none;
+  }
+
+  .final-summary-title-line {
+    font-size: 2.5rem;
+    text-align: center;
+  }
+
+  .final-summary-title-year {
+    font-size: 4rem;
+  }
+
+  .final-summary-title-wrapped {
+    font-size: 2rem;
+  }
+
+  /* Show badge on desktop in same row as title */
+  .final-summary-badge-mobile {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .final-summary-badge-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .final-summary-badge-text {
+    font-size: 0.8rem;
+  }
+
+  /* Hide Desktop Title Block */
+  .final-summary-title-block-desktop {
+    display: none;
+  }
+
+  /* Stats and Top 3 side by side */
+  .final-summary-stats-top3-row {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Stats */
+  .final-summary-stats {
+    flex: 1;
+    margin-bottom: 0;
+  }
+
+  .final-summary-stat-row {
+    padding: 1rem 1.25rem;
+  }
+
+  .final-summary-stat-label {
+    font-size: 0.9rem;
+  }
+
+  .final-summary-stat-value {
+    font-size: 1.1rem;
+  }
+
+  /* Top 3 */
+  .final-summary-top3 {
+    flex: 1;
+    margin-bottom: 0;
+  }
+
+  .final-summary-top3-heading {
+    text-align: left;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .final-summary-top3-row {
+    padding: 0.75rem 0;
+  }
+
+  .final-summary-top3-rank {
+    font-size: 1rem;
+    min-width: 2.5rem;
+  }
+
+  .final-summary-top3-tournament {
+    font-size: 1rem;
+  }
+
+  .final-summary-top3-score {
+    font-size: 1rem;
+  }
+
+  /* Share Button - Left Aligned */
+  .final-summary-share-button {
+    width: auto;
+    align-self: center;
+    padding-inline: 3rem;
+    margin-bottom: 5px;
+  }
+
+  /* Badge Desktop - Hidden */
+  .final-summary-badge-desktop {
+    display: none;
+  }
+}
+
+/* ==================== LARGER DESKTOP (1024px+) ==================== */
+@media (min-width: 1024px) {
+  .final-summary-container {
+    padding: 2.5rem 2rem;
+  }
+
+  .final-summary-logo-in-row {
+    height: 80px;
+  }
+
+  .final-summary-title-line {
+    font-size: 3rem;
+  }
+
+  .final-summary-title-year {
+    font-size: 5rem;
+  }
+
+  .final-summary-title-wrapped {
+    font-size: 2.5rem;
+  }
+
+  .final-summary-badge-icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .final-summary-badge-text {
+    font-size: 0.9rem;
+  }
+
+  .final-summary-stats-top3-row {
+    gap: 3rem;
+  }
 }
