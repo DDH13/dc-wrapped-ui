@@ -29,7 +29,7 @@ export function PersonalitiesGallery({ onBack }) {
           />
           <div className="gallery-title">
             <h1>Debate Personalities</h1>
-            <p>Explore all 16 personality archetypes</p>
+            <p>Explore all 16 personality types</p>
           </div>
         </div>
       </header>

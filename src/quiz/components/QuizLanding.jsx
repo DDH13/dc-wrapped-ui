@@ -21,7 +21,7 @@ export function QuizLanding({ onStart, onReturnToHome }) {
       <div className="quiz-landing-content">
         <h1 className="quiz-landing-title">
           <div>FIND OUT WHICH</div>
-          <div className="quiz-landing-title-main">DEBATE ARCHETYPE</div>
+          <div className="quiz-landing-title-main">DEBATE PERSONALITY</div>
           <div>YOU FIT INTO!</div>
         </h1>
         <h3 className="quiz-landing-subtitle">Are you a Visionary, Disruptor, Innovator or something else entirely? 
