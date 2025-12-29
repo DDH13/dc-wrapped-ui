@@ -29,7 +29,9 @@ export function ActivityPercentileSlide({ slide }) {
           verticalAlign: 'super'
         }}>
           {superscriptMap(percentile)}
-        </sup> PERCENTILE
+        </sup>
+        <br/> 
+        <span style={{fontSize: '3rem'}}> PERCENTILE </span>
       </h2>
       
       <p className="slide-subtitle" style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>
