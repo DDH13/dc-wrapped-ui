@@ -232,10 +232,9 @@ function App() {
   };
 
 
-  // --- Swipe Handlers ---
+  // --- Touch Handlers ---
   const onTouchStart = (e) => {
     setIsPaused(true);
-    setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
 
@@ -245,14 +244,19 @@ function App() {
 
   const onTouchEnd = () => {
     setIsPaused(false);
-    if (!touchStart || !touchEnd) return;
+    if (!touchStart) return;
     
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe) handleNext();
-    else if (isRightSwipe) handlePrev();
+    // Determine which half of the screen was touched
+    const screenWidth = window.innerWidth;
+    const midpoint = screenWidth / 2;
+    
+    if (touchStart < midpoint) {
+      // Touched left half - go back
+      handlePrev();
+    } else {
+      // Touched right half - go forward
+      handleNext();
+    }
   };
 
   // --- RENDER SWITCHER ---
