@@ -21,7 +21,7 @@ export function OverallSentimentSlide({ slide }) {
   return (
     <div className="slide-inner slide-center">
       <p className="slide-subtitle" style={{ marginBottom: '1.5rem', fontSize: '1.1rem' }}>
-        Out of the {totalSpeeches} speeches you've judged, you've judged the kids
+        Out of all the speeches you've judged, you've judged the kids
       </p>
       
       <h2 style={{ 
@@ -36,7 +36,8 @@ export function OverallSentimentSlide({ slide }) {
       
       <div style={{ marginBottom: '1rem' }}>
         <h3 className="rank-big-number" style={{ fontSize: '2.5rem', margin: '0.5rem 0' }}>
-          {neutralCount}/{totalSpeeches} TIMES
+          {totalSpeeches > 0 ? ((neutralCount / totalSpeeches) * 100).toFixed(0) : 0}%
+          OF THE TIME
         </h3>
       </div>
       

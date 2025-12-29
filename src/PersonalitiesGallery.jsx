@@ -3,7 +3,7 @@ import { personalityTypes, PERSONALITY_TYPE_TITLES } from './quiz/quizData';
 import dcLogo from './assets/dc-logo.svg';
 import './PersonalitiesGallery.css';
 
-export function PersonalitiesGallery() {
+export function PersonalitiesGallery({ onBack }) {
   const [selectedPersonality, setSelectedPersonality] = useState(null);
 
   const personalities = Object.values(personalityTypes);
@@ -23,11 +23,13 @@ export function PersonalitiesGallery() {
           <img 
             src={dcLogo} 
             alt="Debate Council Logo" 
-            className="gallery-logo" 
+            className="gallery-logo"
+            onClick={onBack}
+            style={{ cursor: 'pointer' }}
           />
           <div className="gallery-title">
             <h1>Debate Personalities</h1>
-            <p>Explore all 16 personality archetypes</p>
+            <p>Explore all 16 personality types</p>
           </div>
         </div>
       </header>

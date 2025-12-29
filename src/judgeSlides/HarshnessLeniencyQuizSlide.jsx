@@ -23,7 +23,7 @@ export function HarshnessLeniencyQuizSlide({ slide }) {
           letterSpacing: '0.05em',
           margin: 0
         }}>
-          DEFINE <span style={{ color: '#22c55e' }}>leniency</span>
+          DEFINE <span style={{ color: '#22c55e' }}>LENIENCY</span>
         </h3>
       </div>
       

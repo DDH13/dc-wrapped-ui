@@ -11,8 +11,8 @@ export function HarshnessStatsSlide({ slide }) {
 
   return (
     <div className="slide-inner slide-center">
-      <p className="slide-subtitle" style={{ marginBottom: '1.5rem', fontSize: '1.1rem' }}>
-        Out of the {totalSpeeches} speeches you've judged, you've judged the kids
+      <p className="slide-subtitle" style={{ marginTop: '2rem', marginBottom: '1.5rem', fontSize: '1.1rem' }}>
+        Out of the many speeches you've judged, you've judged the kids
       </p>
       
       <h2 style={{ 
@@ -27,7 +27,9 @@ export function HarshnessStatsSlide({ slide }) {
       
       <div style={{ marginBottom: '2rem' }}>
         <h3 className="rank-big-number" style={{ fontSize: '2.5rem', margin: '0.5rem 0' }}>
-          {harshnessCount}/{totalSpeeches} TIMES
+          {totalSpeeches > 0 ? ((harshnessCount / totalSpeeches) * 100).toFixed(0) : 0}% 
+          OF THE TIME
+          
         </h3>
       </div>
       

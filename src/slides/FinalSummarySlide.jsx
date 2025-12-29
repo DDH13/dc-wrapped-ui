@@ -165,22 +165,22 @@ export function FinalSummarySlide({ slide }) {
             {/* Stats Section */}
             <div className="final-summary-stats">
               <div className="final-summary-stat-row">
-                <span className="final-summary-stat-label">overall win rate</span>
+                <span className="final-summary-stat-label">Win Rate</span>
                 <span className="final-summary-stat-value">{overallWinRate}%</span>
               </div>
               <div className="final-summary-stat-row">
-                <span className="final-summary-stat-label">overall average speaker score</span>
+                <span className="final-summary-stat-label">Average Speaker Score</span>
                 <span className="final-summary-stat-value">{overallAvgScore}</span>
               </div>
               <div className="final-summary-stat-row">
-                <span className="final-summary-stat-label">number of prelims debated</span>
+                <span className="final-summary-stat-label">Prelims Debated</span>
                 <span className="final-summary-stat-value">{prelimsDebated}/71</span>
               </div>
             </div>
 
             {/* Top 3 Performances */}
             <div className="final-summary-top3">
-              <h3 className="final-summary-top3-heading">top 3 individual tournament performances</h3>
+              <h3 className="final-summary-top3-heading">top 3 tournament performances</h3>
               <div className="final-summary-top3-list">
                 {topPerformances.length > 0 ? (
                   topPerformances.slice(0, 3).map((perf, idx) => {

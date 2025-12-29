@@ -12,9 +12,9 @@ export function JudgeIntroSlide({ slide, onNext }) {
         </h1>
         
         <p className="welcome-text">
-          From all of us here at <strong>The Debater's Council</strong>, our heartiest 
+          From all of us here at <strong>The Debaters' Council</strong>, our heartiest 
           congratulations on an incredible year of judging. Your dedication and expertise 
-          have been instrumental in shaping debates and helping debaters grow throughout 
+          have been instrumental in shaping young minds and helping debaters grow throughout 
           the circuit.
         </p>
         

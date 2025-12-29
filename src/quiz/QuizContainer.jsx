@@ -238,7 +238,7 @@ function QuizContent({
     return <QuizLanding onStart={() => {
       resetQuiz();
       onStartQuiz();
-    }} hasAuth={hasAuth} />;
+    }} onReturnToHome={onReturnToHome} hasAuth={hasAuth} />;
   }
 
   if (quizState === 'quiz') {

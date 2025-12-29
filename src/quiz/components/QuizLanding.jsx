@@ -2,14 +2,16 @@ import React from 'react';
 import dcLogo from '../../assets/dc-logo.svg';
 import './QuizLanding.css';
 
-export function QuizLanding({ onStart, hasAuth }) {
+export function QuizLanding({ onStart, onReturnToHome }) {
   return (
     <div className="quiz-landing">
       <header className="quiz-screen-header">
         <img 
           src={dcLogo} 
           alt="Debate Council Logo" 
-          className="quiz-screen-logo" 
+          className="quiz-screen-logo"
+          onClick={onReturnToHome}
+          style={{ cursor: 'pointer' }}
         />
         <div className="quiz-screen-year">
           <div className="year-label">DC WRAPPED</div>
@@ -17,26 +19,25 @@ export function QuizLanding({ onStart, hasAuth }) {
         </div>
       </header>
       <div className="quiz-landing-content">
-        <h1 className="quiz-landing-title">Find Out Which Debate Box You Fit Into</h1>
+        <h1 className="quiz-landing-title">
+          <div>FIND OUT WHICH</div>
+          <div className="quiz-landing-title-main">DEBATE PERSONALITY</div>
+          <div>YOU FIT INTO!</div>
+        </h1>
+        <h3 className="quiz-landing-subtitle">Are you a Visionary, Disruptor, Innovator or something else entirely? 
+        </h3>
+        <h3 className="quiz-landing-subtitle">
+          Spend 10 minutes taking our quiz to find out!
+        </h3>
         <p className="quiz-landing-description">
-          Spend a few minutes answering vague questions so we can tell you
-          what you already know. Are you a "Strategic Analyst" or just someone who likes being right?
+      
+        {/* <li>The cost of taking this quiz is 10 minutes from your life that you will never get back</li>
+        <li>This quiz contains around 40 questions of questionable scientific value</li> */}
+        
+        <b>This quiz is open to any and all debaters out there!</b>
+      
         </p>
         
-        <div className="quiz-landing-features">
-          <div className="quiz-feature">
-            <span className="quiz-feature-text">Costs you 5 minutes you won't get back</span>
-          </div>
-          <div className="quiz-feature">
-            <span className="quiz-feature-text">30 questions of questionable scientific value</span>
-          </div>
-          {hasAuth && (
-            <div className="quiz-feature">
-              <span className="quiz-feature-text">We'll save this to your profile forever</span>
-            </div>
-          )}
-        </div>
-
         <button className="quiz-start-button" onClick={onStart}>
           Let's Go
         </button>
