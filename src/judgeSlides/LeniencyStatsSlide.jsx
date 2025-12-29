@@ -11,7 +11,7 @@ export function LeniencyStatsSlide({ slide }) {
 
   return (
     <div className="slide-inner slide-center">
-      <p className="slide-subtitle" style={{ marginBottom: '1.5rem', fontSize: '1.1rem' }}>
+      <p className="slide-subtitle" style={{ marginTop: '2rem', marginBottom: '1.5rem', fontSize: '1.1rem' }}>
         Out of the many speeches you've judged, you've judged the kids
       </p>
       
