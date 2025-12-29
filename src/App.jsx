@@ -391,12 +391,12 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
             }
 
             if (!isJudge) {
-                if ((rawUser.tournaments_debated || 0) < 2) {
-                    onNotEligible("not-enough-tournaments");
-                    setIsLoading(false);
-                    return;
-                }
-                if ((rawUser.prelims_debated || 0) < 5) {
+                // if ((rawUser.tournaments_debated || 0) < 2) {
+                //     onNotEligible("not-enough-tournaments");
+                //     setIsLoading(false);
+                //     return;
+                // }
+                if (((rawUser.prelims_debated+rawUser.breaks_debated) || 0) < 10) {
                     onNotEligible("not-enough-rounds");
                     setIsLoading(false);
                     return;
