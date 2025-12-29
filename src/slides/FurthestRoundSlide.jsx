@@ -1,29 +1,5 @@
 import React from "react";
-
-// --- CONFIGURATION: PRIORITY MAP ---
-const ROUND_PRIORITY = {
-    "Grand Final": 1,
-    "Finals": 1,
-    "Semifinals": 2,
-    "Quarterfinals": 3,
-    "Partial Octofinals": 4,
-    "Octofinals": 5,
-    "Novice Final": 6,
-    "Novice Semifinals": 7
-};
-
-// --- HELPER: GET BADGE IMAGE ---
-const getBadgeImage = (roundName) => {
-    const name = roundName || "";
-    if (name.includes("Final") && !name.includes("Novice") && !name.includes("Octo") && !name.includes("Quarter")) return "/badges/finalist.png";
-    if (name.includes("Semi") && !name.includes("Novice")) return "/badges/semifinalist.png";
-    if (name.includes("Quarter")) return "/badges/quarterfinalist.png";
-    if (name.includes("Octo")) return "/badges/octofinalist.png";
-    if (name.includes("Novice") && name.includes("Final")) return "/badges/novice-finalist.png";
-    if (name.includes("Novice") && name.includes("Semi")) return "/badges/novice-semifinalist.png";
-    if (name.includes("Novice")) return "/badges/novice.png";
-    return "/badges/default-badge.png";
-};
+import { getBadgeInfo, OUTROUND_PRIORITY } from '../utils/badgeUtils';
 
 // --- HELPER: GET RANK COLORS ---
 const getRankStyles = (index) => {
@@ -113,16 +89,15 @@ export function FurthestRoundSlide({ slide }) {
     }
 
     // --- CASE 2: HAS BREAK ROUNDS ---
+    const badgeInfo = getBadgeInfo(rounds);
     const sortedRounds = [...rounds].sort((a, b) => {
-        const pA = ROUND_PRIORITY[a.roundName] || 100;
-        const pB = ROUND_PRIORITY[b.roundName] || 100;
+        const pA = OUTROUND_PRIORITY[a.roundName] || 100;
+        const pB = OUTROUND_PRIORITY[b.roundName] || 100;
         if (pA === pB) return (b.date || 0) - (a.date || 0);
         return pA - pB;
     });
 
-    const bestRound = sortedRounds[0];
     const topRounds = sortedRounds.slice(0, 3);
-    const badgeSrc = getBadgeImage(bestRound.roundName);
 
     return (
         <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
@@ -130,12 +105,43 @@ export function FurthestRoundSlide({ slide }) {
             {/* --- BADGE SECTION --- */}
             <div className="roll-mask" style={{ marginBottom: '2rem' }}>
                 <div className="badge-container roll-text delay-1">
-                    <img
-                        src={badgeSrc}
-                        alt={bestRound.roundName}
-                        className="achievement-badge"
-                    />
+                    {badgeInfo.badge ? (
+                        <img
+                            src={badgeInfo.badge}
+                            alt={badgeInfo.text}
+                            className="achievement-badge"
+                        />
+                    ) : (
+                        <svg 
+                            width="60" 
+                            height="60" 
+                            viewBox="0 0 60 60" 
+                            fill="none" 
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="achievement-badge"
+                        >
+                            <path 
+                                d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
+                                stroke="currentColor" 
+                                strokeWidth="2" 
+                                strokeLinecap="round" 
+                                strokeLinejoin="round"
+                                fill="none"
+                            />
+                            <circle 
+                                cx="30" 
+                                cy="28" 
+                                r="8" 
+                                stroke="currentColor" 
+                                strokeWidth="2"
+                                fill="none"
+                            />
+                        </svg>
+                    )}
                     <div className="badge-glow" />
+                </div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#FFD700', marginTop: '1rem' }}>
+                    {badgeInfo.text}
                 </div>
             </div>
 

@@ -1,13 +1,6 @@
 import React from 'react';
 import dcLogo from '../assets/dc-logo.svg';
-import champions from '../assets/badges/champions.png';
-import finalists from '../assets/badges/finalists.png';
-import semifinalists from '../assets/badges/semi-finalists.png';
-import quarterfinalists from '../assets/badges/quarter-finalists.png';
-import partialoctofinalists from '../assets/badges/partial-octo-finalists.png';
-import octofinalists from '../assets/badges/octo-finalists.png';
-import noviceChampions from '../assets/badges/novice-champions.png';
-import noviceSemifinalists from '../assets/badges/novice-semi-finalists.png';
+import { getBadgeInfo } from '../utils/badgeUtils';
 
 // Helper function to calculate overall win rate
 function calculateOverallWinRate(prelimsDebated, breaksDebated, winPercentagePrelims, winPercentageBreaks) {
@@ -41,77 +34,6 @@ function getTopThreePerformances(speakerPerformances) {
   }));
 }
 
-// Helper function to generate badge information
-function getBadgeInfo(furthestRounds, tournamentsDebated) {
-  // Define round priority (lower number = higher priority)
-  const OUTROUND_PRIORITY = {
-    "Grand Final": 1,  // FINALS
-    "Semifinals": 2,
-    "Quarterfinals": 3,
-    "Partial Octofinals": 4,
-    "Octofinals": 5,
-    "Novice Finals": 6,
-    "Novice Semifinals": 7
-  };
-
-  // Map round names to badge images
-  const BADGE_IMAGES = {
-    "Grand Final": champions,
-    "Semifinals": semifinalists,
-    "Quarterfinals": quarterfinalists,
-    "Partial Octofinals": partialoctofinalists,
-    "Octofinals": octofinalists,
-    "Novice Finals": noviceChampions,
-    "Novice Semifinals": noviceSemifinalists
-  };
-
-  // Find the best round reached
-  let bestRound = null;
-  let bestPriority = Infinity;
-
-  for (const round of furthestRounds) {
-    const priority = OUTROUND_PRIORITY[round.roundName];
-    if (priority !== undefined && priority < bestPriority) {
-      bestPriority = priority;
-      bestRound = round;
-    }
-  }
-
-  // Count championships won (Grand Final wins)
-  const championshipsWon = furthestRounds.filter(
-    round => round.roundName === "Grand Final" && round.won === true
-  ).length;
-  
-  // Count total finals reached (both won and lost)
-  const finalsReached = furthestRounds.filter(
-    round => round.roundName === "Grand Final"
-  ).length;
-
-  if (championshipsWon > 0) {
-    const text = championshipsWon === 1 ? "CHAMPION" : `${championshipsWon}X CHAMPION`;
-    const subtext = "tournament champion this season";
-    return { text, subtext, badge: champions };
-  } else if (finalsReached > 0) {
-    const text = finalsReached === 1 ? "FINALIST" : `${finalsReached}X FINALIST`;
-    const subtext = "tournament finalist this season";
-    return { text, subtext, badge: finalists };
-  } else if (bestRound) {
-    // Badge for best outround reached
-    const roundName = bestRound.roundName;
-    const count = furthestRounds.filter(r => r.roundName === roundName).length;
-    const text = count === 1 ? roundName : `${count}X ${roundName}`;
-    const subtext = `reached ${roundName} this season`;
-    const badgeImage = BADGE_IMAGES[roundName] || null;
-    return { text, subtext, badge: badgeImage };
-  } else {
-    // Default badge for debaters
-    return {
-      text: "DEBATER",
-      subtext: `${tournamentsDebated} tournament${tournamentsDebated !== 1 ? 's' : ''} this season`,
-      badge: null
-    };
-  }
-}
 export function FinalSummarySlide({ slide }) {
   const { data } = slide;
   const {
