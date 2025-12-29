@@ -137,6 +137,24 @@ export const mapDebaterToWrapped = (backendData) => {
             },
 
 
+            // Slide: Final Summary
+            {
+                id: "final-summary",
+                type: "final-summary",
+                data: {
+                    firstName: backendData.first_name || "Debater",
+                    lastName: backendData.last_name || "",
+                    prelimsDebated: backendData.prelims_debated || 0,
+                    breaksDebated: backendData.breaks_debated || 0,
+                    winPercentagePrelims: backendData.win_percentage_prelims || 0,
+                    winPercentageBreaks: backendData.win_percentage_breaks || 0,
+                    averageSpeakerScore: backendData.average_speaker_score || 0,
+                    speakerPerformances: backendData.speaker_performances || [],
+                    furthestRounds: backendData.furthest_rounds || [],
+                    tournamentsDebated: backendData.tournaments_debated || 0
+                }
+            },
+
             // Slide 4: Closing
             {
                 id: "closing",

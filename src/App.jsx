@@ -43,7 +43,9 @@ import {
   FurthestOutroundTeaser,
   FurthestOutroundTeaserBackground,
   RoundsCountSlide,
-  RoundsCountSlideBackground
+  RoundsCountSlideBackground,
+  FinalSummarySlide,
+  FinalSummarySlideBackground
 } from "./slides";
 
 import { 
@@ -57,6 +59,8 @@ import {
   RoundsRevealSlideBackground,
   ActivityPercentileSlide,
   ActivityPercentileSlideBackground,
+  ActivityRankSlide,
+  ActivityRankSlideBackground,
   ScoringPatternIntroSlide,
   ScoringPatternIntroSlideBackground,
   ScoringBreakdownSlide,
@@ -67,8 +71,20 @@ import {
   InterestingStatsIntroSlideBackground,
   HarshnessLeniencyExplainerSlide,
   HarshnessLeniencyExplainerSlideBackground,
+  HarshnessLeniencyQuizSlide,
+  HarshnessLeniencyQuizSlideBackground,
+  HarshnessStatsSlide,
+  HarshnessStatsSlideBackground,
+  LeniencyStatsSlide,
+  LeniencyStatsSlideBackground,
+  OverallSentimentSlide,
+  OverallSentimentSlideBackground,
+  FavoriteRoundSlide,
+  FavoriteRoundSlideBackground,
   JudgeClosingSlide,
-  JudgeClosingSlideBackground
+  JudgeClosingSlideBackground,
+  JudgeFinalSummarySlide,
+  JudgeFinalSummarySlideBackground
 } from "./judgeSlides";
 
 // ---- Main Controller -------------------------------------
@@ -295,20 +311,22 @@ function App() {
 
           {/* Header */}
             {/* Header */}
-            <header className="slideshow-header">
-                <img 
-                  src={dcLogo} 
-                  alt="Debate Council Logo" 
-                  className="header-logo" 
-                  onClick={handleRestart}
-                  title="Return to Home"
-                />
-                <div className="header-title-section">
-                    <h1 className="logo-text">DC Wrapped</h1>
-                    <p className="logo-subtext">{wrappedData.userName}'s year</p>
-                </div>
+            {currentSlide.type !== 'final-summary' && currentSlide.type !== 'judge-final-summary' && (
+              <header className="slideshow-header">
+                  <img 
+                    src={dcLogo} 
+                    alt="Debate Council Logo" 
+                    className="header-logo" 
+                    onClick={handleRestart}
+                    title="Return to Home"
+                  />
+                  <div className="header-title-section">
+                      <h1 className="logo-text">DC Wrapped</h1>
+                      <p className="logo-subtext">{wrappedData.userName}'s year</p>
+                  </div>
 
-            </header>
+              </header>
+            )}
 
           {/* Main Slide Card */}
           <div className="slideshow-main">
@@ -431,7 +449,7 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                         id="email"
                         className="email-input"
                         type={isJudge ? "text" : "email"}
-                        placeholder={isJudge ? "0755071f-e1cb-43dd-ba13-614b47ce73d0" : "you@example.com"}
+                        placeholder={isJudge ? "XXXXXXXX" : "you@example.com"}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         disabled={isLoading}
@@ -479,6 +497,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
     case "score-progress": return <SpeakerScoreProgressSlideBackground key={`bg-${slideId}`} />;
     case "rounds-count": return <RoundsCountSlideBackground key={`bg-${slideId}`} />;
+    case "final-summary": return <FinalSummarySlideBackground key={`bg-${slideId}`} />;
     case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
     case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
     case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
@@ -488,12 +507,19 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "judge-rounds-intro": return <RoundsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-rounds-reveal": return <RoundsRevealSlideBackground key={`bg-${slideId}`} />;
     case "judge-activity-percentile": return <ActivityPercentileSlideBackground key={`bg-${slideId}`} />;
+    case "judge-activity-rank": return <ActivityRankSlideBackground key={`bg-${slideId}`} />;
     case "judge-scoring-intro": return <ScoringPatternIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-scoring-breakdown": return <ScoringBreakdownSlideBackground key={`bg-${slideId}`} />;
     case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
+    case "judge-harshness-leniency-quiz": return <HarshnessLeniencyQuizSlideBackground key={`bg-${slideId}`} />;
+    case "judge-harshness-stats": return <HarshnessStatsSlideBackground key={`bg-${slideId}`} />;
+    case "judge-leniency-stats": return <LeniencyStatsSlideBackground key={`bg-${slideId}`} />;
+    case "judge-overall-sentiment": return <OverallSentimentSlideBackground key={`bg-${slideId}`} />;
+    case "judge-favorite-round": return <FavoriteRoundSlideBackground key={`bg-${slideId}`} />;
     case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
+    case "judge-final-summary": return <JudgeFinalSummarySlideBackground key={`bg-${slideId}`} />;
     case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
     default: return null;
   }
@@ -517,6 +543,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
     case "score-progress": return <SpeakerScoreProgressSlide slide={slide} />;
     case "rounds-count": return <RoundsCountSlide slide={slide} />;
+    case "final-summary": return <FinalSummarySlide slide={slide} />;
     case "intro": return <IntroSlide slide={slide} />;
     case "stat": return <StatSlide slide={slide} />;
     case "themes": return <ThemesSlide slide={slide} />;
@@ -527,11 +554,18 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "judge-rounds-intro": return <RoundsIntroSlide slide={slide} />;
     case "judge-rounds-reveal": return <RoundsRevealSlide slide={slide} />;
     case "judge-activity-percentile": return <ActivityPercentileSlide slide={slide} />;
+    case "judge-activity-rank": return <ActivityRankSlide slide={slide} />;
     case "judge-scoring-intro": return <ScoringPatternIntroSlide slide={slide} />;
     case "judge-scoring-breakdown": return <ScoringBreakdownSlide slide={slide} />;
     case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
+    case "judge-harshness-leniency-quiz": return <HarshnessLeniencyQuizSlide slide={slide} />;
+    case "judge-harshness-stats": return <HarshnessStatsSlide slide={slide} />;
+    case "judge-leniency-stats": return <LeniencyStatsSlide slide={slide} />;
+    case "judge-overall-sentiment": return <OverallSentimentSlide slide={slide} />;
+    case "judge-favorite-round": return <FavoriteRoundSlide slide={slide} />;
+    case "judge-final-summary": return <JudgeFinalSummarySlide slide={slide} />;
     case "judge-closing": return <JudgeClosingSlide slide={slide} />;
     case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
     default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;

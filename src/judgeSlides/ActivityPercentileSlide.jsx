@@ -1,5 +1,12 @@
 import React from 'react';
 
+const superscriptMap = (num) => {
+  if (num % 10 === 1 && num % 100 !== 11) return 'ST';
+  if (num % 10 === 2 && num % 100 !== 12) return 'ND';
+  if (num % 10 === 3 && num % 100 !== 13) return 'RD';
+  return 'TH';
+} 
+
 export function ActivityPercentileSlide({ slide }) {
   const { prelims = 0, breaks = 0, percentile = 0 } = slide.data;
 
@@ -21,7 +28,7 @@ export function ActivityPercentileSlide({ slide }) {
           fontSize: '2rem',
           verticalAlign: 'super'
         }}>
-          TH
+          {superscriptMap(percentile)}
         </sup> PERCENTILE
       </h2>
       

@@ -72,8 +72,8 @@ export function FurthestRoundSlide({ slide }) {
                 </div>
 
                 {/* 2. The Broken Heart Graphic (SVG) */}
-                <div className="roll-mask" style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'center' }}>
-                    <div className="roll-text delay-2 floating-graphic">
+                <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'center' }}>
+                    <div className="broken-heart-container">
                         <svg
                             width="140"
                             height="140"

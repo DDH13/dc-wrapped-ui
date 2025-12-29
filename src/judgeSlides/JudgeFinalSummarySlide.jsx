@@ -1,0 +1,241 @@
+import React from 'react';
+import dcLogo from '../assets/dc-logo.svg';
+
+// Helper function to generate badge information for judges
+function getJudgeBadgeInfo(prelimsJudged, breaksJudged, tournamentsJudged) {
+  const totalRounds = prelimsJudged + breaksJudged;
+  
+  if (totalRounds >= 50) {
+    return {
+      text: "VETERAN JUDGE",
+      subtext: `${totalRounds} rounds judged this season`
+    };
+  } else if (totalRounds >= 30) {
+    return {
+      text: "EXPERIENCED JUDGE",
+      subtext: `${totalRounds} rounds judged this season`
+    };
+  } else if (tournamentsJudged >= 10) {
+    return {
+      text: `${tournamentsJudged}X JUDGE`,
+      subtext: "tournament judge this season"
+    };
+  } else {
+    return {
+      text: "JUDGE",
+      subtext: `${tournamentsJudged} tournament${tournamentsJudged !== 1 ? 's' : ''} this season`
+    };
+  }
+}
+
+export function JudgeFinalSummarySlide({ slide }) {
+  const { data } = slide;
+  const {
+    firstName = "Judge",
+    lastName = "",
+    prelimsJudged = 0,
+    breaksJudged = 0,
+    activityPercentile = 0,
+    averageSubstantive = 0,
+    harshness = 0,
+    leniency = 0,
+    overallSentiment = 0,
+    tournamentsJudged = 0
+  } = data;
+
+  // Calculate derived values
+  const name = firstName !== "" ? `${firstName}`.trim() : lastName !== "" ? `${lastName}`.trim() : "Judge";
+  const totalRounds = prelimsJudged + breaksJudged;
+  const badgeInfo = getJudgeBadgeInfo(prelimsJudged, breaksJudged, tournamentsJudged);
+  
+  const badgeText = badgeInfo.text;
+  const badgeSubtext = badgeInfo.subtext;
+
+  // Share handler
+  const handleShare = async () => {
+    const url = window.location.href;
+    const shareData = {
+      title: `${name}'s DC Wrapped 2025`,
+      text: `Check out ${name}'s Debate Council Wrapped 2025!`,
+      url: url
+    };
+
+    try {
+      // First, copy to clipboard
+      await navigator.clipboard.writeText(url);
+      
+      // Check if Web Share API is supported
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        // Use native share sheet
+        await navigator.share(shareData);
+      } else {
+        // Fallback: just show a notification that URL was copied
+        alert('Link copied to clipboard!');
+      }
+    } catch (err) {
+      // If clipboard fails or user cancels share
+      console.error('Share failed:', err);
+      // Try to copy anyway if it failed
+      try {
+        await navigator.clipboard.writeText(url);
+        alert('Link copied to clipboard!');
+      } catch (clipErr) {
+        console.error('Clipboard failed:', clipErr);
+      }
+    }
+  };
+
+  return (
+    <div className="final-summary-slide">
+      <div className="final-summary-container">
+        {/* Left Column */}
+        <div className="final-summary-left">
+          {/* Logo */}
+          <div className="final-summary-logo-wrapper">
+            <img src={dcLogo} alt="DC Logo" className="final-summary-logo" />
+          </div>
+
+          {/* Mobile: Title + Badge Row, Desktop: Logo + Title + Badge Row */}
+          <div className="final-summary-title-row-mobile">
+            {/* Logo - Only shown on desktop */}
+            <img src={dcLogo} alt="DC Logo" className="final-summary-logo-in-row" />
+
+            {/* Title Block */}
+            <div className="final-summary-title-block">
+              <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
+              <div className="final-summary-title-line final-summary-title-year">2025</div>
+              <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+            </div>
+
+            {/* Badge Placeholder Mobile */}
+            <div className="final-summary-badge-mobile">
+              <div className="final-summary-badge-placeholder">
+                <svg 
+                  width="60" 
+                  height="60" 
+                  viewBox="0 0 60 60" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="final-summary-badge-icon"
+                >
+                  <path 
+                    d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                  <circle 
+                    cx="30" 
+                    cy="28" 
+                    r="8" 
+                    stroke="currentColor" 
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                </svg>
+                <div className="final-summary-badge-text">{badgeText}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: Title Only */}
+          <div className="final-summary-title-block-desktop">
+            <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
+            <div className="final-summary-title-line final-summary-title-year">2025</div>
+            <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+          </div>
+
+          {/* Stats and Top 3 Row */}
+          <div className="final-summary-stats-top3-row">
+            {/* Stats Section */}
+            <div className="final-summary-stats">
+              <div className="final-summary-stat-row">
+                <span className="final-summary-stat-label">activity percentile</span>
+                <span className="final-summary-stat-value">{activityPercentile.toFixed(1)}%</span>
+              </div>
+              <div className="final-summary-stat-row">
+                <span className="final-summary-stat-label">average substantive score</span>
+                <span className="final-summary-stat-value">{averageSubstantive.toFixed(2)}</span>
+              </div>
+              <div className="final-summary-stat-row">
+                <span className="final-summary-stat-label">total rounds judged</span>
+                <span className="final-summary-stat-value">{totalRounds}</span>
+              </div>
+            </div>
+
+            {/* Judging Metrics */}
+            <div className="final-summary-top3">
+              <div className="final-summary-top3-list">
+                <div className="final-summary-stat-row">
+                  <span className="final-summary-stat-label final-summary-stat-harshness">harshness</span>
+                  <span className="final-summary-stat-value final-summary-stat-harshness">{harshness.toFixed(2)}</span>
+                </div>
+                <div className="final-summary-stat-row">
+                  <span className="final-summary-stat-label final-summary-stat-leniency">leniency</span>
+                  <span className="final-summary-stat-value final-summary-stat-leniency">{leniency.toFixed(2)}</span>
+                </div>
+                <div className="final-summary-stat-row">
+                  <span className="final-summary-stat-label final-summary-stat-sentiment">overall sentiment</span>
+                  <span className="final-summary-stat-value final-summary-stat-sentiment">{overallSentiment.toFixed(2)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Share Button */}
+          <button 
+            className="final-summary-share-button primary-button"
+            onClick={handleShare}
+          >
+            Share
+          </button>
+        </div>
+
+        {/* Right Column - Badge Placeholder Desktop */}
+        <div className="final-summary-right">
+          <div className="final-summary-badge-desktop">
+            <div className="final-summary-badge-placeholder-large">
+              <svg 
+                width="120" 
+                height="120" 
+                viewBox="0 0 60 60" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+                className="final-summary-badge-icon-large"
+              >
+                <path 
+                  d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+                <circle 
+                  cx="30" 
+                  cy="28" 
+                  r="8" 
+                  stroke="currentColor" 
+                  strokeWidth="2"
+                  fill="none"
+                />
+              </svg>
+              <div className="final-summary-badge-text-large">{badgeText}</div>
+              <div className="final-summary-badge-subtext">{badgeSubtext}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function JudgeFinalSummarySlideBackground() {
+  return (
+    <div className="slide-bg-decorations final-summary-bg">
+      {/* Optional: Add subtle background decorations */}
+    </div>
+  );
+}
