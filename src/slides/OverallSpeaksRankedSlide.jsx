@@ -37,11 +37,13 @@ export function OverallSpeaksRankedSlide({ slide }) {
 
     const rankForCheck = rawRank || 999;
     const isTop50 = rankForCheck <= 50;
+    const isRankOne = rankForCheck === 1;
 
 // Determine the text:
+// If Rank 1: "You Already Won."
 // If Top 50: "Congratulations."
 // If Not: "The Results." (This flows well into "WITH 76.xxx...")
-    const headerText = isTop50 ? "Congratulations." : "The Results.";
+    const headerText = isRankOne ? "You Already Won." : isTop50 ? "Congratulations." : "The Results.";
 
     // Check if rank exists and is greater than 0
     const hasRank = rawRank && rawRank > 0;
@@ -112,8 +114,12 @@ export function OverallSpeaksRankedSlide({ slide }) {
             {/* 5. FOOTER */}
             <div className="rise-up delay-6" style={{ marginTop: '3rem' }}>
                 <p className="slide-footnote" style={{ opacity: 0.6 }}>
-                    {hasRank
+                    {isRankOne
+                        ? "There's nowhere to go but down from here."
+                        : hasRank && isTop50
                         ? "New Year's Resolution: bump up at least one place in 2026."
+                        : hasRank
+                        ? "New Year's Resolution: Break into the Top 50 in 2026!"
                         : "New Year's Resolution: Go to more tournaments. We want to see you on the board."
                     }
                 </p>

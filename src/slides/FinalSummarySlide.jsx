@@ -1,5 +1,13 @@
 import React from 'react';
 import dcLogo from '../assets/dc-logo.svg';
+import champions from '../assets/badges/champions.png';
+import finalists from '../assets/badges/finalists.png';
+import semifinalists from '../assets/badges/semi-finalists.png';
+import quarterfinalists from '../assets/badges/quarter-finalists.png';
+import partialoctofinalists from '../assets/badges/partial-octo-finalists.png';
+import octofinalists from '../assets/badges/octo-finalists.png';
+import noviceChampions from '../assets/badges/novice-champions.png';
+import noviceSemifinalists from '../assets/badges/novice-semi-finalists.png';
 
 // Helper function to calculate overall win rate
 function calculateOverallWinRate(prelimsDebated, breaksDebated, winPercentagePrelims, winPercentageBreaks) {
@@ -35,6 +43,40 @@ function getTopThreePerformances(speakerPerformances) {
 
 // Helper function to generate badge information
 function getBadgeInfo(furthestRounds, tournamentsDebated) {
+  // Define round priority (lower number = higher priority)
+  const OUTROUND_PRIORITY = {
+    "Grand Final": 1,  // FINALS
+    "Semifinals": 2,
+    "Quarterfinals": 3,
+    "Partial Octofinals": 4,
+    "Octofinals": 5,
+    "Novice Finals": 6,
+    "Novice Semifinals": 7
+  };
+
+  // Map round names to badge images
+  const BADGE_IMAGES = {
+    "Grand Final": champions,
+    "Semifinals": semifinalists,
+    "Quarterfinals": quarterfinalists,
+    "Partial Octofinals": partialoctofinalists,
+    "Octofinals": octofinalists,
+    "Novice Finals": noviceChampions,
+    "Novice Semifinals": noviceSemifinalists
+  };
+
+  // Find the best round reached
+  let bestRound = null;
+  let bestPriority = Infinity;
+
+  for (const round of furthestRounds) {
+    const priority = OUTROUND_PRIORITY[round.roundName];
+    if (priority !== undefined && priority < bestPriority) {
+      bestPriority = priority;
+      bestRound = round;
+    }
+  }
+
   // Count championships won (Grand Final wins)
   const championshipsWon = furthestRounds.filter(
     round => round.roundName === "Grand Final" && round.won === true
@@ -44,24 +86,32 @@ function getBadgeInfo(furthestRounds, tournamentsDebated) {
   const finalsReached = furthestRounds.filter(
     round => round.roundName === "Grand Final"
   ).length;
-  
+
   if (championshipsWon > 0) {
     const text = championshipsWon === 1 ? "CHAMPION" : `${championshipsWon}X CHAMPION`;
     const subtext = "tournament champion this season";
-    return { text, subtext };
+    return { text, subtext, badge: champions };
   } else if (finalsReached > 0) {
     const text = finalsReached === 1 ? "FINALIST" : `${finalsReached}X FINALIST`;
     const subtext = "tournament finalist this season";
-    return { text, subtext };
+    return { text, subtext, badge: finalists };
+  } else if (bestRound) {
+    // Badge for best outround reached
+    const roundName = bestRound.roundName;
+    const count = furthestRounds.filter(r => r.roundName === roundName).length;
+    const text = count === 1 ? roundName : `${count}X ${roundName}`;
+    const subtext = `reached ${roundName} this season`;
+    const badgeImage = BADGE_IMAGES[roundName] || null;
+    return { text, subtext, badge: badgeImage };
   } else {
     // Default badge for debaters
     return {
       text: "DEBATER",
-      subtext: `${tournamentsDebated} tournament${tournamentsDebated !== 1 ? 's' : ''} this season`
+      subtext: `${tournamentsDebated} tournament${tournamentsDebated !== 1 ? 's' : ''} this season`,
+      badge: null
     };
   }
 }
-
 export function FinalSummarySlide({ slide }) {
   const { data } = slide;
   const {
@@ -86,6 +136,7 @@ export function FinalSummarySlide({ slide }) {
   
   const badgeText = badgeInfo.text;
   const badgeSubtext = badgeInfo.subtext;
+  const badgeImage = badgeInfo.badge;
 
   // Share handler
   const handleShare = async () => {
@@ -146,31 +197,35 @@ export function FinalSummarySlide({ slide }) {
             {/* Badge Placeholder Mobile */}
             <div className="final-summary-badge-mobile">
               <div className="final-summary-badge-placeholder">
-                <svg 
-                  width="60" 
-                  height="60" 
-                  viewBox="0 0 60 60" 
-                  fill="none" 
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="final-summary-badge-icon"
-                >
-                  <path 
-                    d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
-                    stroke="currentColor" 
-                    strokeWidth="2" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                  <circle 
-                    cx="30" 
-                    cy="28" 
-                    r="8" 
-                    stroke="currentColor" 
-                    strokeWidth="2"
-                    fill="none"
-                  />
-                </svg>
+                {badgeImage ? (
+                  <img src={badgeImage} alt={badgeText} className="final-summary-badge-image" width="100" height="100" />
+                ) : (
+                  <svg 
+                    width="60" 
+                    height="60" 
+                    viewBox="0 0 60 60" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="final-summary-badge-icon"
+                  >
+                    <path 
+                      d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                    <circle 
+                      cx="30" 
+                      cy="28" 
+                      r="8" 
+                      stroke="currentColor" 
+                      strokeWidth="2"
+                      fill="none"
+                    />
+                  </svg>
+                )}
                 <div className="final-summary-badge-text">{badgeText}</div>
               </div>
             </div>
@@ -197,7 +252,7 @@ export function FinalSummarySlide({ slide }) {
               </div>
               <div className="final-summary-stat-row">
                 <span className="final-summary-stat-label">number of prelims debated</span>
-                <span className="final-summary-stat-value">{prelimsDebated}/{prelimsDebated}</span>
+                <span className="final-summary-stat-value">{prelimsDebated}/71</span>
               </div>
             </div>
 
@@ -240,31 +295,35 @@ export function FinalSummarySlide({ slide }) {
         <div className="final-summary-right">
           <div className="final-summary-badge-desktop">
             <div className="final-summary-badge-placeholder-large">
-              <svg 
-                width="120" 
-                height="120" 
-                viewBox="0 0 60 60" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-                className="final-summary-badge-icon-large"
-              >
-                <path 
-                  d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
-                  stroke="currentColor" 
-                  strokeWidth="2" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <circle 
-                  cx="30" 
-                  cy="28" 
-                  r="8" 
-                  stroke="currentColor" 
-                  strokeWidth="2"
-                  fill="none"
-                />
-              </svg>
+              {badgeImage ? (
+                <img src={badgeImage} alt={badgeText} className="final-summary-badge-image-large" width="100" height="100" />
+              ) : (
+                <svg 
+                  width="120" 
+                  height="120" 
+                  viewBox="0 0 60 60" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="final-summary-badge-icon-large"
+                >
+                  <path 
+                    d="M30 5L35.5 20.5L52 22L40 32.5L44 49L30 40L16 49L20 32.5L8 22L24.5 20.5L30 5Z" 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                  <circle 
+                    cx="30" 
+                    cy="28" 
+                    r="8" 
+                    stroke="currentColor" 
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                </svg>
+              )}
               <div className="final-summary-badge-text-large">{badgeText}</div>
               <div className="final-summary-badge-subtext">{badgeSubtext}</div>
             </div>

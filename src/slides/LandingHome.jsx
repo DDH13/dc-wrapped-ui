@@ -13,6 +13,13 @@ export default function LandingHome({ onSelectRole, onStartQuiz }) {
 
   return (
     <div className="app-root app-gradient">
+      <header className="quiz-screen-header">
+        <img src={logo} alt="Debaters' Council Logo" className="quiz-screen-logo" />
+        <div className="quiz-screen-year">
+          <div className="year-label">DC WRAPPED</div>
+          <div className="year-number">2025</div>
+        </div>
+      </header>
       <div className="landing-card slide-center">
         
         {/* Logo Section */}

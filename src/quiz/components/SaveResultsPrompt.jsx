@@ -18,7 +18,7 @@ export function SaveResultsPrompt({ onSave, onSkip, isLoading, error }) {
         <div className="save-prompt-header">
           <h2 className="save-prompt-title">Save Your Results?</h2>
           <p className="save-prompt-description">
-            Enter your email or judge code to save your personality results.
+            Enter your email (for debaters) or judge code to save your personality results.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export function SaveResultsPrompt({ onSave, onSkip, isLoading, error }) {
             className={`toggle-button ${inputType === 'email' ? 'active' : ''}`}
             onClick={() => setInputType('email')}
           >
-            Email
+            Debater Email
           </button>
           <button
             className={`toggle-button ${inputType === 'code' ? 'active' : ''}`}
@@ -47,7 +47,18 @@ export function SaveResultsPrompt({ onSave, onSkip, isLoading, error }) {
             disabled={isLoading}
           />
 
-          {error && <p className="save-prompt-error">{error}</p>}
+          {error && (
+            <div className="save-prompt-error-container">
+              <p className="save-prompt-error">{error}</p>
+              <p className="save-prompt-error-help">
+               Please fill out this{' '}
+                <a href="https://forms.gle/6kFCMBtMMQVFjfch7" target="_blank" rel="noopener noreferrer">
+                  technical issues form
+                </a>
+                .
+              </p>
+            </div>
+          )}
 
           <div className="save-prompt-actions">
             <button

@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { useQuiz } from '../QuizContext';
 import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizData';
 import { PersonalityMatches } from './PersonalityMatches';
+import dcLogo from '../../assets/dc-logo.svg';
 import './QuizResults.css';
 
-export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
+export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved }) {
   const { result } = useQuiz();
   const [showMatches, setShowMatches] = useState(false);
 
@@ -16,17 +17,31 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
 
   return (
     <div className="quiz-results">
+      <header className="quiz-screen-header">
+        <img 
+          src={dcLogo} 
+          alt="Debate Council Logo" 
+          className="quiz-screen-logo" 
+        />
+        <div className="quiz-screen-year">
+          <div className="year-label">DC WRAPPED</div>
+          <div className="year-number">2025</div>
+        </div>
+      </header>
       <div className="results-card">
         <div className="results-header">
           <div className="results-icon"></div>
           {personalityType.id && (
             <img 
-              src={new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.png`, import.meta.url).href}
+              src={new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.svg`, import.meta.url).href}
               alt={personalityType.name}
               className="results-image"
               onError={(e) => {
-                // Fallback if image doesn't exist
-                e.target.style.display = 'none';
+                // Fallback to .png if .svg doesn't exist
+                e.target.src = new URL(`../../assets/personalities/${personalityType.id.charAt(0).toUpperCase() + personalityType.id.slice(1)}.png`, import.meta.url).href;
+                e.target.onerror = () => {
+                  e.target.style.display = 'none';
+                };
               }}
             />
           )}
@@ -60,9 +75,20 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth }) {
           <button className="results-button secondary" onClick={onRetake}>
             Retake Quiz
           </button>
-          <button className="results-button secondary" onClick={() => setShowMatches(true)}>
-            Find Matches
-          </button>
+          <div className="button-wrapper">
+            <button 
+              className="results-button primary" 
+              onClick={() => setShowMatches(true)}
+              disabled={!resultsSaved}
+            >
+              Find Matches
+            </button>
+            {!resultsSaved && (
+              <div className="button-tooltip">
+                Save your results first to find matches
+              </div>
+            )}
+          </div>
           {!hasAuth && (
             <button className="results-button primary" onClick={onSavePrompt}>
               Save My Results

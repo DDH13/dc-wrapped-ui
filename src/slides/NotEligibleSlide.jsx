@@ -1,6 +1,7 @@
 import React from "react";
 
-export function NotEligibleSlide({ reason }) {
+export function NotEligibleSlide({ reason, userType }) {
+    const isJudge = userType === 'judge';
     // Define content based on the error reason
     let content = {
         title: "UH OH.",
@@ -11,7 +12,9 @@ export function NotEligibleSlide({ reason }) {
         case "not-found":
             content = {
                 title: "GHOSTED?",
-                subtitle: "We couldn't find that email in our records. Double-check your spelling or try another one."
+                subtitle: isJudge
+                    ? "We couldn't find that judge code in our records. Double-check your spelling or try another one."
+                    : "We couldn't find that email in our records. Double-check your spelling or try another one."
             };
             break;
         case "not-enough-tournaments":
@@ -77,8 +80,27 @@ export function NotEligibleSlide({ reason }) {
                         className="secondary-button"
                         onClick={() => window.location.reload()}
                     >
-                        Try Another Email
+                        Try Another {isJudge ? 'Code' : 'Email'}
                     </button>
+                </div>
+
+                {/* 4. CONTACT US LINK */}
+                <div className="rise-up delay-4" style={{ marginTop: '2rem', textAlign: 'center', width: '100%' }}>
+                    <p style={{ fontSize: 'clamp(0.9rem, 3vw, 1.1rem)', opacity: 0.7, margin: 0 }}>
+                        If you believe there is a mistake,{' '}
+                        <a 
+                            href="https://forms.gle/6kFCMBtMMQVFjfch7"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ 
+                                color: 'inherit', 
+                                textDecoration: 'underline',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            contact us
+                        </a>
+                    </p>
                 </div>
 
             </div>

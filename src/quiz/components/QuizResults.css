@@ -7,6 +7,58 @@
   background: radial-gradient(circle at top, #7f1d1d 0, #0a0a0a 60%);
 }
 
+.quiz-screen-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  z-index: 100;
+}
+
+.quiz-screen-logo {
+  height: 50px;
+  width: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-screen-logo:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.quiz-screen-year {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.year-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 0.05em;
+}
+
+.year-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .quiz-screen-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .quiz-screen-logo {
+    height: 40px;
+  }
+}
+
 .results-card {
   max-width: 800px;
   width: 100%;
@@ -14,6 +66,7 @@
   border-radius: 24px;
   padding: 3rem;
   animation: fadeInUp 0.5s ease-out;
+  margin-top: 80px;
 }
 
 @keyframes fadeInUp {
@@ -253,6 +306,11 @@
   gap: 1rem;
 }
 
+.button-wrapper {
+  flex: 1;
+  position: relative;
+}
+
 .results-button {
   flex: 1;
   padding: 0.75rem 1.5rem;
@@ -262,6 +320,45 @@
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
+  width: 100%;
+}
+
+.results-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #dc2626;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.button-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #dc2626;
+}
+
+.button-wrapper:hover .button-tooltip {
+  opacity: 1;
 }
 
 .results-button.primary {
@@ -270,7 +367,7 @@
   box-shadow: 0 12px 30px rgba(220, 38, 38, 0.5);
 }
 
-.results-button.primary:hover {
+.results-button.primary:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 18px 40px rgba(220, 38, 38, 0.6);
 }
@@ -284,6 +381,10 @@
 .results-button.secondary:hover {
   background: rgba(15, 23, 42, 1);
   transform: translateY(-2px);
+}
+
+.results-button.secondary:hover:disabled {
+  transform: none;
 }
 
 .results-saved-badge {
