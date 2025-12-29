@@ -120,11 +120,36 @@
   color: #6b7280;
 }
 
+.save-prompt-error-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .save-prompt-error {
   color: #fecaca;
   font-size: 0.875rem;
   margin: 0;
   text-align: center;
+}
+
+.save-prompt-error-help {
+  color: #94a3b8;
+  font-size: 0.825rem;
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.save-prompt-error-help a {
+  color: #fbbf24;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.save-prompt-error-help a:hover {
+  color: #fcd34d;
 }
 
 .save-prompt-actions {
