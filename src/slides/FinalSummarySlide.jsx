@@ -197,7 +197,7 @@ export function FinalSummarySlide({ slide }) {
               </div>
               <div className="final-summary-stat-row">
                 <span className="final-summary-stat-label">number of prelims debated</span>
-                <span className="final-summary-stat-value">{prelimsDebated}/{prelimsDebated}</span>
+                <span className="final-summary-stat-value">{prelimsDebated}/71</span>
               </div>
             </div>
 
