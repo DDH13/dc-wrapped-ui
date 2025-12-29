@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useQuiz } from '../QuizContext';
 import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizData';
 import { PersonalityMatches } from './PersonalityMatches';
+import dcLogo from '../../assets/dc-logo.svg';
 import './QuizResults.css';
 
 export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved }) {
@@ -16,6 +17,17 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
 
   return (
     <div className="quiz-results">
+      <header className="quiz-screen-header">
+        <img 
+          src={dcLogo} 
+          alt="Debate Council Logo" 
+          className="quiz-screen-logo" 
+        />
+        <div className="quiz-screen-year">
+          <div className="year-label">DC WRAPPED</div>
+          <div className="year-number">2025</div>
+        </div>
+      </header>
       <div className="results-card">
         <div className="results-header">
           <div className="results-icon"></div>

@@ -1,9 +1,21 @@
 import React from 'react';
+import dcLogo from '../../assets/dc-logo.svg';
 import './QuizLanding.css';
 
 export function QuizLanding({ onStart, hasAuth }) {
   return (
     <div className="quiz-landing">
+      <header className="quiz-screen-header">
+        <img 
+          src={dcLogo} 
+          alt="Debate Council Logo" 
+          className="quiz-screen-logo" 
+        />
+        <div className="quiz-screen-year">
+          <div className="year-label">DC WRAPPED</div>
+          <div className="year-number">2025</div>
+        </div>
+      </header>
       <div className="quiz-landing-content">
         <h1 className="quiz-landing-title">Find Out Which Debate Box You Fit Into</h1>
         <p className="quiz-landing-description">
