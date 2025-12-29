@@ -5,7 +5,7 @@ export function HarshnessLeniencyExplainerSlide({ slide }) {
     <div className="slide-inner slide-center">
       <p className="slide-title" style={{ marginBottom: '2rem' }}>
         This section needs a little explanation.<br/>
-        Bare with us.
+        Bear with us.
       </p>
       
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
