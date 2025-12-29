@@ -16,7 +16,7 @@ export function SpeakerScoreProgressSlide({ slide }) {
     const sortedPerformances = [...performances].sort((a, b) => (a.date || 0) - (b.date || 0));
 
     // B. LIMIT TO LAST 8
-    const graphData = sortedPerformances.length > 8 ? sortedPerformances.slice(-8) : sortedPerformances;
+    const graphData = sortedPerformances.length > 15 ? sortedPerformances.slice(-15) : sortedPerformances;
 
     // --- 2. CALCULATE SCALES ---
     const width = 300;
@@ -24,8 +24,12 @@ export function SpeakerScoreProgressSlide({ slide }) {
     // Padding bottom: 70px to fit vertical text
     const padding = { top: 20, bottom: 70, left: 30, right: 20 };
 
-    const MIN_SCORE = 69;
-    const MAX_SCORE = 81;
+    // Calculate min and max from actual data
+    const lowestScore = Math.min(...graphData.map(d => d.average || 69));
+    const highestScore = Math.max(...graphData.map(d => d.average || 81));
+    
+    const MIN_SCORE = Math.floor((lowestScore - 1) * 2) / 2;
+    const MAX_SCORE = Math.ceil((highestScore + 1) * 2) / 2;
     const SCORE_RANGE = MAX_SCORE - MIN_SCORE;
 
     const getY = (score) => {
@@ -44,14 +48,18 @@ export function SpeakerScoreProgressSlide({ slide }) {
     // --- 3. ANIMATION TIMING ---
     const AXIS_DELAY = 0.2;
     const START_DELAY = 0.8;
-    const DOT_INTERVAL = 0.25;
+    const DOT_INTERVAL = 0.15;
 
     // Timing calculation for lines
     const TOTAL_DOTS_TIME = START_DELAY + (graphData.length * DOT_INTERVAL);
     const LINE_START_TIME = TOTAL_DOTS_TIME + 0.3;
-    const LINE_DRAW_SPEED = 0.4;
+    const LINE_DRAW_SPEED = 0.2;
 
-    const yBenchmarks = [70, 72, 74, 76, 78, 80];
+    // Generate benchmarks with 0.5 intervals
+    const yBenchmarks = [];
+    for (let i = MIN_SCORE; i <= MAX_SCORE; i += 0.5) {
+        yBenchmarks.push(Math.round(i * 10) / 10);
+    }
 
     return (
         <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>

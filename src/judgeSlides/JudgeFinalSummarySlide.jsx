@@ -18,7 +18,7 @@ function getJudgeBadgeInfo(prelimsJudged, breaksJudged, tournamentsJudged) {
   } else if (tournamentsJudged >= 10) {
     return {
       text: `${tournamentsJudged}X JUDGE`,
-      subtext: "tournament judge this season"
+      subtext: "tournament judged this season"
     };
   } else {
     return {
@@ -185,14 +185,7 @@ export function JudgeFinalSummarySlide({ slide }) {
             </div>
           </div>
 
-          {/* Share Button */}
-          <button 
-            className="final-summary-share-button primary-button"
-            onClick={handleShare}
-          >
-            Share
-          </button>
-        </div>
+          </div>
 
         {/* Right Column - Badge Placeholder Desktop */}
         <div className="final-summary-right">
@@ -229,6 +222,14 @@ export function JudgeFinalSummarySlide({ slide }) {
           </div>
         </div>
       </div>
+
+      {/* Share Button - Outside the card */}
+      <button 
+        className="final-summary-share-button primary-button"
+        onClick={handleShare}
+      >
+        Share
+      </button>
     </div>
   );
 }
