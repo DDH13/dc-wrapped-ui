@@ -2189,6 +2189,7 @@ body {
   width: 100%;
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 1rem;
@@ -2415,9 +2416,9 @@ body {
 
 /* Share Button */
 .final-summary-share-button {
-  width: 100%;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
   margin-bottom: 1rem;
+  align-self: center;
 }
 
 /* ==================== DESKTOP LAYOUT (768px+) ==================== */
