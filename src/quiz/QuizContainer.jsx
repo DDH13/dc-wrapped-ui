@@ -12,10 +12,12 @@ export function QuizContainer({
   userType, 
   existingQuizData,
   onReturnToWrapped,
-  onReturnToHome 
+  onReturnToHome,
+  onViewPersonalities
 }) {
   const [quizState, setQuizState] = useState('check'); // 'check' | 'landing' | 'quiz' | 'results' | 'existing-results'
   const [showSavePrompt, setShowSavePrompt] = useState(false);
+  const [showRetakeConfirm, setShowRetakeConfirm] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -26,6 +28,7 @@ export function QuizContainer({
 
   useEffect(() => {
     // Check if user has existing quiz data
+    // Only show existing-results if we have data AND we're not forcing a retake
     if (existingQuizData && !forceRetake) {
       setQuizState('existing-results');
     } else {
@@ -39,15 +42,22 @@ export function QuizContainer({
 
   const handleRetake = () => {
     if (existingQuizData) {
-      // Confirm retake if they have existing results
-      if (window.confirm('This will replace your saved results. Continue?')) {
-        setForceRetake(true);
-        setQuizState('landing');
-      }
+      // Show confirmation modal if they have existing results
+      setShowRetakeConfirm(true);
     } else {
       setForceRetake(true);
       setQuizState('landing');
     }
+  };
+
+  const handleConfirmRetake = () => {
+    setShowRetakeConfirm(false);
+    setQuizState('landing');
+    setForceRetake(false);
+  };
+
+  const handleCancelRetake = () => {
+    setShowRetakeConfirm(false);
   };
 
   const handleSaveResults = async (identifier, type) => {
@@ -64,6 +74,17 @@ export function QuizContainer({
         rawScores: quizResult.rawScores,
         completedAt: new Date().toISOString()
       });
+
+      // Save to localStorage
+      const localStorageData = {
+        identifier: identifier,
+        type: type,
+        personalityType: quizResult.personalityType,
+        dimensionScores: quizResult.dimensionScores,
+        personalityCode: quizResult.personalityType.code,
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem('quizResults', JSON.stringify(localStorageData));
 
       setShowSavePrompt(false);
       setSaveSuccess(true);
@@ -96,12 +117,44 @@ export function QuizContainer({
 
   if (quizState === 'existing-results' && existingQuizData) {
     return (
-      <ExistingResultsView 
-        quizData={existingQuizData}
-        onRetake={handleRetake}
-        onReturn={hasAuth ? (onReturnToWrapped || onReturnToHome) : onReturnToHome}
-        hasAuth={hasAuth}
-      />
+      <QuizProvider>
+        <QuizResults 
+          onRetake={handleRetake}
+          onReturn={hasAuth ? (onReturnToWrapped || onReturnToHome) : onReturnToHome}
+          hasAuth={hasAuth}
+          resultsSaved={true}
+          onViewPersonalities={onViewPersonalities}
+          savedResult={existingQuizData}
+        />
+        {showRetakeConfirm && (
+          <div className="save-prompt-overlay">
+            <div className="save-prompt-card">
+              <div className="save-prompt-header">
+                <h2 className="save-prompt-title">Retake Quiz?</h2>
+                <p className="save-prompt-description">
+                  This will replace your saved results. Are you sure you want to continue?
+                </p>
+              </div>
+              <div className="save-prompt-actions">
+                <button
+                  type="button"
+                  className="save-prompt-button secondary"
+                  onClick={handleCancelRetake}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="save-prompt-button primary"
+                  onClick={handleConfirmRetake}
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </QuizProvider>
     );
   }
 
@@ -126,6 +179,10 @@ export function QuizContainer({
         saveSuccess={saveSuccess}
         resultsSaved={resultsSaved}
         setResultsSaved={setResultsSaved}
+        onViewPersonalities={onViewPersonalities}
+        showRetakeConfirm={showRetakeConfirm}
+        handleConfirmRetake={handleConfirmRetake}
+        handleCancelRetake={handleCancelRetake}
       />
     </QuizProvider>
   );
@@ -149,7 +206,11 @@ function QuizContent({
   saveError,
   saveSuccess,
   resultsSaved,
-  setResultsSaved
+  setResultsSaved,
+  onViewPersonalities,
+  showRetakeConfirm,
+  handleConfirmRetake,
+  handleCancelRetake
 }) {
   const { isComplete, result, resetQuiz } = useQuiz();
 
@@ -201,6 +262,7 @@ function QuizContent({
           onSavePrompt={() => setShowSavePrompt(true)}
           hasAuth={hasAuth}
           resultsSaved={resultsSaved || hasAuth}
+          onViewPersonalities={onViewPersonalities}
         />
         {showSavePrompt && (
           <SaveResultsPrompt 
@@ -210,38 +272,37 @@ function QuizContent({
             error={saveError}
           />
         )}
+        {showRetakeConfirm && (
+          <div className="save-prompt-overlay">
+            <div className="save-prompt-card">
+              <div className="save-prompt-header">
+                <h2 className="save-prompt-title">Retake Quiz?</h2>
+                <p className="save-prompt-description">
+                  This will replace your saved results. Are you sure you want to continue?
+                </p>
+              </div>
+              <div className="save-prompt-actions">
+                <button
+                  type="button"
+                  className="save-prompt-button secondary"
+                  onClick={handleCancelRetake}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="save-prompt-button primary"
+                  onClick={handleConfirmRetake}
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </>
     );
   }
 
   return null;
-}
-
-function ExistingResultsView({ quizData, onRetake, onReturn, hasAuth }) {
-  return (
-    <div className="quiz-results">
-      <div className="results-card">
-        <div className="results-header">
-          <div className="results-icon">{quizData.personalityType.icon}</div>
-          <h1 className="results-title">{quizData.personalityType.name}</h1>
-          <p className="results-description">{quizData.personalityType.description}</p>
-        </div>
-
-        <div className="results-saved-badge">
-          <span>✓ Previously Saved Results</span>
-        </div>
-
-        <div className="results-actions">
-          <button className="results-button secondary" onClick={onRetake}>
-            Retake Quiz
-          </button>
-          {onReturn && (
-            <button className="results-button primary" onClick={onReturn}>
-              {hasAuth ? 'Return to Wrapped' : 'Back to Home'}
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
 }

@@ -4,6 +4,7 @@ import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
 import { mapDebaterToWrapped } from './DebaterMapper.js';
 import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
+import { PersonalitiesGallery } from './PersonalitiesGallery';
 import dcLogo from './assets/dc-logo.svg';
 import {
   LandingHome,
@@ -91,13 +92,14 @@ import {
 
 function App() {
   // Navigation State
-  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow" | "quiz"
+  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow" | "quiz" | "personalities"
   const [userType, setUserType] = useState(null); // "debater" | "judge"
   
   // Data State
   const [email, setEmail] = useState("");
   const [wrappedData, setWrappedData] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [savedQuizData, setSavedQuizData] = useState(null); // For viewing saved quiz results
   
   // Interaction State
   const [touchStart, setTouchStart] = useState(null);
@@ -123,6 +125,8 @@ function App() {
       window.location.hash = "quiz";
     } else if (viewMode === "not-eligible") {
       window.location.hash = "not-eligible";
+    } else if (viewMode === "personalities") {
+      window.location.hash = "personalities";
     }
   }, [viewMode]);
 
@@ -192,11 +196,25 @@ function App() {
     setEmail("");
     setCurrentIndex(0);
     setUserType(null);
+    setSavedQuizData(null);
     setViewMode("home"); // Go back to the very start (LandingHome)
   };
 
   const handleQuizStart = () => {
     setViewMode("quiz");
+  };
+
+  const handleViewPersonalities = () => {
+    setViewMode("personalities");
+  };
+
+  const handleViewSavedResults = () => {
+    const savedResults = localStorage.getItem('quizResults');
+    if (savedResults) {
+      const parsed = JSON.parse(savedResults);
+      setSavedQuizData(parsed);
+      setViewMode("quiz");
+    }
   };
 
   const handleQuizReturn = () => {
@@ -246,7 +264,12 @@ function App() {
 
   // 1. Show Home (Role Selection) - Uses the imported component
   if (viewMode === "home") {
-    return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} />;
+    return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} onViewSavedResults={handleViewSavedResults} />;
+  }
+
+  // 1.5 Show Personalities Gallery
+  if (viewMode === "personalities") {
+    return <PersonalitiesGallery onBack={handleRestart} />;
   }
 
   // 2. Show Email Input Form
@@ -269,9 +292,10 @@ function App() {
       <QuizContainer 
         email={email}
         userType={userType}
-        existingQuizData={wrappedData?.quizResults || null}
+        existingQuizData={savedQuizData || (wrappedData?.quizResults || null)}
         onReturnToWrapped={wrappedData ? handleQuizReturn : null}
         onReturnToHome={handleRestart}
+        onViewPersonalities={handleViewPersonalities}
       />
     );
   }
