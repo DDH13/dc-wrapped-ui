@@ -361,6 +361,7 @@ function App() {
             <div 
               key={currentSlide.id} 
               className="slide-card slide-animate"
+              style={{ userSelect: 'none' }}
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
