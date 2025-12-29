@@ -332,7 +332,7 @@
   }
 
   .question-navigation {
-    flex-direction: column;
+    flex-direction: column-reverse;
   }
 
   .question-nav-button {
