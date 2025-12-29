@@ -2,14 +2,16 @@ import React from 'react';
 import dcLogo from '../../assets/dc-logo.svg';
 import './QuizLanding.css';
 
-export function QuizLanding({ onStart }) {
+export function QuizLanding({ onStart, onReturnToHome }) {
   return (
     <div className="quiz-landing">
       <header className="quiz-screen-header">
         <img 
           src={dcLogo} 
           alt="Debate Council Logo" 
-          className="quiz-screen-logo" 
+          className="quiz-screen-logo"
+          onClick={onReturnToHome}
+          style={{ cursor: 'pointer' }}
         />
         <div className="quiz-screen-year">
           <div className="year-label">DC WRAPPED</div>
