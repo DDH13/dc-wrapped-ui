@@ -37,10 +37,11 @@ export function JudgeFinalSummarySlide({ slide }) {
     breaksJudged = 0,
     activityPercentile = 0,
     averageSubstantive = 0,
-    harshness = 0,
-    leniency = 0,
     overallSentiment = 0,
-    tournamentsJudged = 0
+    tournamentsJudged = 0,
+    totalSpeeches = 0,
+    harshnessCount = 0,
+    leniencyCount = 0
   } = data;
 
   // Calculate derived values
@@ -156,7 +157,7 @@ export function JudgeFinalSummarySlide({ slide }) {
                 <span className="final-summary-stat-value">{activityPercentile.toFixed(1)}%</span>
               </div>
               <div className="final-summary-stat-row">
-                <span className="final-summary-stat-label">average substantive score</span>
+                <span className="final-summary-stat-label">average score given</span>
                 <span className="final-summary-stat-value">{averageSubstantive.toFixed(2)}</span>
               </div>
               <div className="final-summary-stat-row">
@@ -170,11 +171,11 @@ export function JudgeFinalSummarySlide({ slide }) {
               <div className="final-summary-top3-list">
                 <div className="final-summary-stat-row">
                   <span className="final-summary-stat-label final-summary-stat-harshness">harshness</span>
-                  <span className="final-summary-stat-value final-summary-stat-harshness">{harshness.toFixed(2)}</span>
+                  <span className="final-summary-stat-value final-summary-stat-harshness">{(harshnessCount/totalSpeeches * 100).toFixed(0)}%</span>
                 </div>
                 <div className="final-summary-stat-row">
                   <span className="final-summary-stat-label final-summary-stat-leniency">leniency</span>
-                  <span className="final-summary-stat-value final-summary-stat-leniency">{leniency.toFixed(2)}</span>
+                  <span className="final-summary-stat-value final-summary-stat-leniency">{(leniencyCount/totalSpeeches * 100).toFixed(0)}%</span>
                 </div>
                 <div className="final-summary-stat-row">
                   <span className="final-summary-stat-label final-summary-stat-sentiment">overall sentiment</span>

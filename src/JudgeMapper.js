@@ -183,10 +183,11 @@ export const mapJudgeToWrapped = (backendData) => {
                     breaksJudged: backendData.breaks_judged || 0,
                     activityPercentile: backendData.activity_percentile || 0,
                     averageSubstantive: backendData.average_substantive || 0,
-                    harshness: backendData.harshness || 0,
-                    leniency: backendData.leniency || 0,
                     overallSentiment: backendData.overall_sentiment || 0,
-                    tournamentsJudged: backendData.tournaments_judged || 0
+                    tournamentsJudged: backendData.tournaments_judged || 0,
+                    totalSpeeches: backendData.speech_count_for_metrics || 0,
+                    harshnessCount: backendData.harshness_count || 0,
+                    leniencyCount: backendData.leniency_count || 0,
                 }
             },
             
