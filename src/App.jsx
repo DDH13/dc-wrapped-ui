@@ -241,7 +241,7 @@ function App() {
 
   //if data is insufficient
   if (viewMode === "not-eligible") {
-    return <NotEligibleSlide reason={ineligibilityReason} />;
+    return <NotEligibleSlide reason={ineligibilityReason} userType={userType} />;
   }
 
   // 1. Show Home (Role Selection) - Uses the imported component
