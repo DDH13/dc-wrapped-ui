@@ -11,6 +11,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
   const [showMatches, setShowMatches] = useState(false);
   const [showExploreWarning, setShowExploreWarning] = useState(false);
   const [showRetakeWarning, setShowRetakeWarning] = useState(false);
+  const [showReturnWarning, setShowReturnWarning] = useState(false);
 
   if (!result) {
     return <div>Loading results...</div>;
@@ -76,7 +77,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
 
         <div className="results-actions">
           <button className="results-button secondary" onClick={() => {
-            if (resultsSaved) {
+            if (!resultsSaved) {
               setShowRetakeWarning(true);
             } else {
               onRetake();
@@ -115,7 +116,13 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
             </button>
           )}
           {onReturn && (
-            <button className="results-button secondary" onClick={onReturn}>
+            <button className="results-button secondary" onClick={() => {
+              if (!resultsSaved) {
+                setShowReturnWarning(true);
+              } else {
+                onReturn();
+              }
+            }}>
               {hasAuth ? 'Return to Wrapped' : 'Return to Home'}
             </button>
           )}
@@ -167,10 +174,36 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
               </button>
               <button className="modal-button primary" onClick={() => {
                 setShowRetakeWarning(false);
-                localStorage.removeItem('quizResults');
+                localStorage.clear();
                 onRetake();
               }}>
                 Yes, Retake Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showReturnWarning && (
+        <div className="modal-overlay" onClick={() => setShowReturnWarning(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>Unsaved Results</h2>
+            <p>Your results will be lost if you leave without saving. Do you want to save your results first?</p>
+            <div className="modal-actions">
+              <button className="modal-button secondary" onClick={() => setShowReturnWarning(false)}>
+                Cancel
+              </button>
+              <button className="modal-button secondary" onClick={() => {
+                setShowReturnWarning(false);
+                onReturn();
+              }}>
+                Leave Anyway
+              </button>
+              <button className="modal-button primary" onClick={() => {
+                setShowReturnWarning(false);
+                onSavePrompt();
+              }}>
+                Save Results
               </button>
             </div>
           </div>
