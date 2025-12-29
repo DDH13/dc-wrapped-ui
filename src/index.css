@@ -2266,6 +2266,18 @@ body {
   color: #f9fafb;
 }
 
+.final-summary-stat-harshness {
+  color: #ef4444 !important; /* red */
+}
+
+.final-summary-stat-leniency {
+  color: #22c55e !important; /* green */
+}
+
+.final-summary-stat-sentiment {
+  color: #fbbf24 !important; /* gold */
+}
+
 /* Top 3 Performances */
 .final-summary-top3 {
   margin-bottom: 1.5rem;

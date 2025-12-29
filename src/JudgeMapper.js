@@ -172,7 +172,25 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 16: Closing
+            // Slide 16: Final Summary
+            {
+                id: "judge-final-summary",
+                type: "judge-final-summary",
+                data: {
+                    firstName: backendData.first_name || "Judge",
+                    lastName: backendData.last_name || "",
+                    prelimsJudged: backendData.prelims_judged || 0,
+                    breaksJudged: backendData.breaks_judged || 0,
+                    activityPercentile: backendData.activity_percentile || 0,
+                    averageSubstantive: backendData.average_substantive || 0,
+                    harshness: backendData.harshness || 0,
+                    leniency: backendData.leniency || 0,
+                    overallSentiment: backendData.overall_sentiment || 0,
+                    tournamentsJudged: backendData.tournaments_judged || 0
+                }
+            },
+            
+            // Slide 17: Closing
             {
                 id: "judge-closing",
                 type: "judge-closing",

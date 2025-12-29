@@ -82,7 +82,9 @@ import {
   FavoriteRoundSlide,
   FavoriteRoundSlideBackground,
   JudgeClosingSlide,
-  JudgeClosingSlideBackground
+  JudgeClosingSlideBackground,
+  JudgeFinalSummarySlide,
+  JudgeFinalSummarySlideBackground
 } from "./judgeSlides";
 
 // ---- Main Controller -------------------------------------
@@ -309,7 +311,7 @@ function App() {
 
           {/* Header */}
             {/* Header */}
-            {currentSlide.type !== 'final-summary' && (
+            {currentSlide.type !== 'final-summary' && currentSlide.type !== 'judge-final-summary' && (
               <header className="slideshow-header">
                   <img 
                     src={dcLogo} 
@@ -517,6 +519,7 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "judge-overall-sentiment": return <OverallSentimentSlideBackground key={`bg-${slideId}`} />;
     case "judge-favorite-round": return <FavoriteRoundSlideBackground key={`bg-${slideId}`} />;
     case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
+    case "judge-final-summary": return <JudgeFinalSummarySlideBackground key={`bg-${slideId}`} />;
     case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
     default: return null;
   }
@@ -562,6 +565,7 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "judge-leniency-stats": return <LeniencyStatsSlide slide={slide} />;
     case "judge-overall-sentiment": return <OverallSentimentSlide slide={slide} />;
     case "judge-favorite-round": return <FavoriteRoundSlide slide={slide} />;
+    case "judge-final-summary": return <JudgeFinalSummarySlide slide={slide} />;
     case "judge-closing": return <JudgeClosingSlide slide={slide} />;
     case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
     default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;

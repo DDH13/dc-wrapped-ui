@@ -16,3 +16,4 @@ export { LeniencyStatsSlide, LeniencyStatsSlideBackground } from './LeniencyStat
 export { OverallSentimentSlide, OverallSentimentSlideBackground } from './OverallSentimentSlide';
 export { FavoriteRoundSlide, FavoriteRoundSlideBackground } from './FavoriteRoundSlide';
 export { JudgeClosingSlide, JudgeClosingSlideBackground } from './JudgeClosingSlide';
+export { JudgeFinalSummarySlide, JudgeFinalSummarySlideBackground } from './JudgeFinalSummarySlide';
