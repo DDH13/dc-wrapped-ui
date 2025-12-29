@@ -9,6 +9,8 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
   const quizContext = useQuiz();
   const result = savedResult || quizContext.result;
   const [showMatches, setShowMatches] = useState(false);
+  const [showExploreWarning, setShowExploreWarning] = useState(false);
+  const [showRetakeWarning, setShowRetakeWarning] = useState(false);
 
   if (!result) {
     return <div>Loading results...</div>;
@@ -73,11 +75,23 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
         </div>
 
         <div className="results-actions">
-          <button className="results-button secondary" onClick={onRetake}>
+          <button className="results-button secondary" onClick={() => {
+            if (resultsSaved) {
+              setShowRetakeWarning(true);
+            } else {
+              onRetake();
+            }
+          }}>
             Retake Quiz
           </button>
           {onViewPersonalities && (
-            <button className="results-button primary" onClick={onViewPersonalities}>
+            <button className="results-button primary" onClick={() => {
+              if (!resultsSaved) {
+                setShowExploreWarning(true);
+              } else {
+                onViewPersonalities();
+              }
+            }}>
               Explore All Personalities
             </button>
           )}
@@ -114,6 +128,53 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
           personalityName={personalityType.name}
           onClose={() => setShowMatches(false)}
         />
+      )}
+
+      {showExploreWarning && (
+        <div className="modal-overlay" onClick={() => setShowExploreWarning(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>Unsaved Results</h2>
+            <p>Your results will be lost if you navigate away without saving. Do you want to save your results first?</p>
+            <div className="modal-actions">
+              <button className="modal-button secondary" onClick={() => setShowExploreWarning(false)}>
+                Cancel
+              </button>
+              <button className="modal-button secondary" onClick={() => {
+                setShowExploreWarning(false);
+                onViewPersonalities();
+              }}>
+                Explore Anyway
+              </button>
+              <button className="modal-button primary" onClick={() => {
+                setShowExploreWarning(false);
+                onSavePrompt();
+              }}>
+                Save Results
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showRetakeWarning && (
+        <div className="modal-overlay" onClick={() => setShowRetakeWarning(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>Retake Quiz</h2>
+            <p>Your saved results will be lost if you retake the quiz. Are you sure?</p>
+            <div className="modal-actions">
+              <button className="modal-button secondary" onClick={() => setShowRetakeWarning(false)}>
+                Cancel
+              </button>
+              <button className="modal-button primary" onClick={() => {
+                setShowRetakeWarning(false);
+                localStorage.removeItem('quizResults');
+                onRetake();
+              }}>
+                Yes, Retake Quiz
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

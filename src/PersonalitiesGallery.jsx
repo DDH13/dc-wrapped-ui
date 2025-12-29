@@ -3,7 +3,7 @@ import { personalityTypes, PERSONALITY_TYPE_TITLES } from './quiz/quizData';
 import dcLogo from './assets/dc-logo.svg';
 import './PersonalitiesGallery.css';
 
-export function PersonalitiesGallery({ onBack }) {
+export function PersonalitiesGallery() {
   const [selectedPersonality, setSelectedPersonality] = useState(null);
 
   const personalities = Object.values(personalityTypes);
