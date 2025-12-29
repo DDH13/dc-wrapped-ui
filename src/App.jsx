@@ -59,6 +59,8 @@ import {
   RoundsRevealSlideBackground,
   ActivityPercentileSlide,
   ActivityPercentileSlideBackground,
+  ActivityRankSlide,
+  ActivityRankSlideBackground,
   ScoringPatternIntroSlide,
   ScoringPatternIntroSlideBackground,
   ScoringBreakdownSlide,
@@ -69,6 +71,14 @@ import {
   InterestingStatsIntroSlideBackground,
   HarshnessLeniencyExplainerSlide,
   HarshnessLeniencyExplainerSlideBackground,
+  HarshnessLeniencyQuizSlide,
+  HarshnessLeniencyQuizSlideBackground,
+  HarshnessStatsSlide,
+  HarshnessStatsSlideBackground,
+  LeniencyStatsSlide,
+  LeniencyStatsSlideBackground,
+  OverallSentimentSlide,
+  OverallSentimentSlideBackground,
   FavoriteRoundSlide,
   FavoriteRoundSlideBackground,
   JudgeClosingSlide,
@@ -495,11 +505,16 @@ function BackgroundSwitcher({ slideType, slideId }) {
     case "judge-rounds-intro": return <RoundsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-rounds-reveal": return <RoundsRevealSlideBackground key={`bg-${slideId}`} />;
     case "judge-activity-percentile": return <ActivityPercentileSlideBackground key={`bg-${slideId}`} />;
+    case "judge-activity-rank": return <ActivityRankSlideBackground key={`bg-${slideId}`} />;
     case "judge-scoring-intro": return <ScoringPatternIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-scoring-breakdown": return <ScoringBreakdownSlideBackground key={`bg-${slideId}`} />;
     case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
+    case "judge-harshness-leniency-quiz": return <HarshnessLeniencyQuizSlideBackground key={`bg-${slideId}`} />;
+    case "judge-harshness-stats": return <HarshnessStatsSlideBackground key={`bg-${slideId}`} />;
+    case "judge-leniency-stats": return <LeniencyStatsSlideBackground key={`bg-${slideId}`} />;
+    case "judge-overall-sentiment": return <OverallSentimentSlideBackground key={`bg-${slideId}`} />;
     case "judge-favorite-round": return <FavoriteRoundSlideBackground key={`bg-${slideId}`} />;
     case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
     case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
@@ -536,11 +551,16 @@ function SlideContent({ slide, onNext, onStartQuiz }) {
     case "judge-rounds-intro": return <RoundsIntroSlide slide={slide} />;
     case "judge-rounds-reveal": return <RoundsRevealSlide slide={slide} />;
     case "judge-activity-percentile": return <ActivityPercentileSlide slide={slide} />;
+    case "judge-activity-rank": return <ActivityRankSlide slide={slide} />;
     case "judge-scoring-intro": return <ScoringPatternIntroSlide slide={slide} />;
     case "judge-scoring-breakdown": return <ScoringBreakdownSlide slide={slide} />;
     case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
     case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
     case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
+    case "judge-harshness-leniency-quiz": return <HarshnessLeniencyQuizSlide slide={slide} />;
+    case "judge-harshness-stats": return <HarshnessStatsSlide slide={slide} />;
+    case "judge-leniency-stats": return <LeniencyStatsSlide slide={slide} />;
+    case "judge-overall-sentiment": return <OverallSentimentSlide slide={slide} />;
     case "judge-favorite-round": return <FavoriteRoundSlide slide={slide} />;
     case "judge-closing": return <JudgeClosingSlide slide={slide} />;
     case "judge-placeholder": return <PlaceholderSlide slide={slide} />;

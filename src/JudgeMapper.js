@@ -75,7 +75,18 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 5: Scoring Pattern Intro
+            // Slide 6: Activity Rank
+            {
+                id: "judge-activity-rank",
+                type: "judge-activity-rank",
+                data: {
+                    prelimsRank: backendData.prelims_activity_rank || 0,
+                    breaksRank: backendData.breaks_activity_rank || 0,
+                    overallRank: backendData.overall_activity_rank || 0
+                }
+            },
+            
+            // Slide 7: Scoring Pattern Intro
             {
                 id: "judge-scoring-intro",
                 type: "judge-scoring-intro",
@@ -87,7 +98,7 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 7: Scoring Breakdown
+            // Slide 8: Scoring Breakdown
             {
                 id: "judge-scoring-breakdown",
                 type: "judge-scoring-breakdown",
@@ -98,7 +109,7 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 8: Average Speech Score
+            // Slide 9: Average Speech Score
             {
                 id: "judge-average-score",
                 type: "judge-average-score",
@@ -107,21 +118,61 @@ export const mapJudgeToWrapped = (backendData) => {
                 }
             },
             
-            // Slide 9: Interesting Stats Intro
+            // Slide 10: Interesting Stats Intro
             {
                 id: "judge-interesting-intro",
                 type: "judge-interesting-intro",
                 data: {}
             },
             
-            // Slide 10: Harshness/Leniency Explainer
+            // Slide 11: Harshness/Leniency Explainer
             {
                 id: "judge-harshness-leniency",
                 type: "judge-harshness-leniency",
                 data: {}
             },
             
-            // Slide 11: Closing
+            // Slide 12: Harshness/Leniency Quiz
+            {
+                id: "judge-harshness-leniency-quiz",
+                type: "judge-harshness-leniency-quiz",
+                data: {}
+            },
+            
+            // Slide 13: Harshness Stats
+            {
+                id: "judge-harshness-stats",
+                type: "judge-harshness-stats",
+                data: {
+                    harshnessCount: backendData.harshness_count || 0,
+                    totalSpeeches: backendData.speech_count_for_metrics || 0,
+                    harshnessPoints: backendData.harshness || 0
+                }
+            },
+            
+            // Slide 14: Leniency Stats
+            {
+                id: "judge-leniency-stats",
+                type: "judge-leniency-stats",
+                data: {
+                    leniencyCount: backendData.leniency_count || 0,
+                    totalSpeeches: backendData.speech_count_for_metrics || 0,
+                    leniencyPoints: backendData.leniency || 0
+                }
+            },
+            
+            // Slide 15: Overall Sentiment
+            {
+                id: "judge-overall-sentiment",
+                type: "judge-overall-sentiment",
+                data: {
+                    neutralCount: backendData.neutral_count || 0,
+                    totalSpeeches: backendData.speech_count_for_metrics || 0,
+                    overallSentiment: backendData.overall_sentiment || 0
+                }
+            },
+            
+            // Slide 16: Closing
             {
                 id: "judge-closing",
                 type: "judge-closing",
