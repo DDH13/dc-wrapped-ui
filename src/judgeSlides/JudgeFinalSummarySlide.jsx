@@ -1,5 +1,6 @@
 import React from 'react';
 import dcLogo from '../assets/dc-logo.svg';
+import wrappedLogo from '../assets/wrapped-logo.svg';
 
 // Helper function to generate badge information for judges
 function getJudgeBadgeInfo(prelimsJudged, breaksJudged, tournamentsJudged) {
@@ -127,8 +128,7 @@ export function JudgeFinalSummarySlide({ slide }) {
             {/* Title Block */}
             <div className="final-summary-title-block">
               <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
-              <div className="final-summary-title-line final-summary-title-year">2025</div>
-              <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+              <img src={wrappedLogo} alt="DC Wrapped 2025" className="final-summary-wrapped-logo" />
             </div>
 
             {/* Badge Placeholder Mobile */}
@@ -167,8 +167,7 @@ export function JudgeFinalSummarySlide({ slide }) {
           {/* Desktop: Title Only */}
           <div className="final-summary-title-block-desktop">
             <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
-            <div className="final-summary-title-line final-summary-title-year">2025</div>
-            <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+            <img src={wrappedLogo} alt="DC Wrapped 2025" className="final-summary-wrapped-logo" />
           </div>
 
           {/* Stats and Top 3 Row */}

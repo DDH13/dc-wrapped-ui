@@ -1,6 +1,7 @@
 import React from 'react';
 import dcLogo from '../assets/dc-logo.svg';
 import { getBadgeInfo } from '../utils/badgeUtils';
+import wrappedLogo from '../assets/wrapped-logo.svg';
 
 // Helper function to calculate overall win rate
 function calculateOverallWinRate(prelimsDebated, breaksDebated, winPercentagePrelims, winPercentageBreaks) {
@@ -135,8 +136,7 @@ export function FinalSummarySlide({ slide }) {
             {/* Title Block */}
             <div className="final-summary-title-block">
               <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
-              <div className="final-summary-title-line final-summary-title-year">2025</div>
-              <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+              <img src={wrappedLogo} alt="DC Wrapped 2025" className="final-summary-wrapped-logo" />
             </div>
 
             {/* Badge Placeholder Mobile */}
@@ -179,8 +179,7 @@ export function FinalSummarySlide({ slide }) {
           {/* Desktop: Title Only */}
           <div className="final-summary-title-block-desktop">
             <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
-            <div className="final-summary-title-line final-summary-title-year">2025</div>
-            <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+            <img src={wrappedLogo} alt="DC Wrapped 2025" className="final-summary-wrapped-logo" />
           </div>
 
           {/* Stats and Top 3 Row */}

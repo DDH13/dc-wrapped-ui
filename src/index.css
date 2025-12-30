@@ -2292,10 +2292,16 @@ body {
 }
 
 .final-summary-title-line {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: 0.15rem;
+}
+
+.final-summary-title-name {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  line-height: 1;
 }
 
 .final-summary-title-year {
@@ -2306,6 +2312,14 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   font-size: 1.5rem;
+}
+
+.final-summary-wrapped-logo {
+  height: 160px;
+  width: auto;
+  margin-top: -35px;
+  margin-bottom: -35px;
+  margin-left: -10px;
 }
 
 /* Badge Mobile */
@@ -2490,7 +2504,7 @@ body {
 
   .final-summary-logo-in-row {
     display: block;
-    height: 60px;
+    height: 80px;
     width: auto;
     flex-shrink: 0;
   }
@@ -2500,8 +2514,12 @@ body {
   }
 
   .final-summary-title-line {
-    font-size: 2.5rem;
+    font-size: 2rem;
     text-align: center;
+  }
+
+  .final-summary-title-name {
+    font-size: 1.5rem;
   }
 
   .final-summary-title-year {
@@ -2510,6 +2528,12 @@ body {
 
   .final-summary-title-wrapped {
     font-size: 2rem;
+  }
+
+  .final-summary-wrapped-logo {
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* Show badge on desktop in same row as title */
@@ -2607,11 +2631,15 @@ body {
   }
 
   .final-summary-logo-in-row {
-    height: 80px;
+    height: 100px;
   }
 
   .final-summary-title-line {
-    font-size: 3rem;
+    font-size: 2.5rem;
+  }
+
+  .final-summary-title-name {
+    font-size: 2rem;
   }
 
   .final-summary-title-year {
