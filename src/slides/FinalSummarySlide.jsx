@@ -214,8 +214,8 @@ export function FinalSummarySlide({ slide }) {
                 <img src={badgeImage} alt={badgeText} className="final-summary-badge-image-large" width="100" height="100" />
               ) : (
                 <svg 
-                  width="120" 
-                  height="120" 
+                  width="150" 
+                  height="150" 
                   viewBox="0 0 60 60" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg"
