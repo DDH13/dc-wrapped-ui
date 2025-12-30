@@ -39,7 +39,7 @@ export const questions = [
     id: 'q1',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'Sometimes simplifying analysis is worth it to make a speech feel memorable',
+    text: 'You would simplify analysis to make your speech feel memorable',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } }, // Very Technical
       { value: 2, label: 'Disagree', scores: { manner: -25 } },      // Technical
@@ -65,7 +65,7 @@ export const questions = [
     id: 'q3',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'Under time constraints you would rather use strong rhetoric to establish favourable framing than cover logical gaps in a speech.',
+    text: 'With limited time, it\'s more important to cover logical gaps than to craft strong rhetoric.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
@@ -117,7 +117,7 @@ export const questions = [
     id: 'q7',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'I would rather be remembered for my great speeches than the number of tournaments I won.',
+    text: 'I would rather be remembered for my great speeches than my major tournament wins',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
@@ -159,7 +159,7 @@ export const questions = [
     id: 'q9',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MATTER,
-    text: 'My best arguments usually come from sudden insights or intuitive leaps rather than step-by-step planning.',
+    text: 'My arguments usually come from sudden insights or intuitive leaps rather than step-by-step planning.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: -50 } }, // Very Methodical
       { value: 2, label: 'Disagree', scores: { matter: -25 } },      // Methodical
@@ -224,7 +224,7 @@ export const questions = [
     id: 'q14',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MATTER,
-    text: 'I heavily rely on established principles when constructing my arguments.',
+    text: 'I construct most of my arguments using established principles/models',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { matter: 50 } },
       { value: 2, label: 'Disagree', scores: { matter: 25 } },
