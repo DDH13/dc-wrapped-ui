@@ -213,7 +213,8 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
 }
 
 function DimensionBar({ label, description, score, dimension }) {
-  const percentage = (score / 10) * 100;
+  const percentageRight = (score / 10) * 100;
+  const percentageLeft = 100 - percentageRight;
   const { left, right } = getDimensionEndLabels(dimension);
   
   return (
@@ -226,13 +227,23 @@ function DimensionBar({ label, description, score, dimension }) {
         <span className="spectrum-label left">{left}</span>
         <div className="dimension-track">
           <div 
-            className="dimension-fill" 
+            className="dimension-fill left-fill" 
             style={{ 
-              width: `${percentage}%`,
-              background: getBarColor(score)
+              width: `${percentageLeft}%`,
+              background: 'linear-gradient(90deg, #f97316 0%, #ea580c 100%)'
             }}
           >
-            <span className="dimension-score">{(score * 10).toFixed(0) + '%'}</span>
+            <span className="dimension-score">{percentageLeft.toFixed(0) + '%'}</span>
+          </div>
+          <div className="center-indicator"></div>
+          <div 
+            className="dimension-fill right-fill" 
+            style={{ 
+              width: `${percentageRight}%`,
+              background: 'linear-gradient(90deg, #667eea 0%, #764ba2 100%)'
+            }}
+          >
+            <span className="dimension-score">{percentageRight.toFixed(0) + '%'}</span>
           </div>
         </div>
         <span className="spectrum-label right">{right}</span>
