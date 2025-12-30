@@ -315,13 +315,6 @@ export function FinalSummarySlide({ slide }) {
         </div>
       </div>
 
-      {/* Share Button - Outside the card */}
-      <button 
-        className="final-summary-share-button primary-button"
-        onClick={handleShare}
-      >
-        Share
-      </button>
     </div>
   );
 }
