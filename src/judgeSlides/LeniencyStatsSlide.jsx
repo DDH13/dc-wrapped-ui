@@ -37,8 +37,7 @@ export function LeniencyStatsSlide({ slide }) {
       </p>
       
       <h2 className="rank-big-number" style={{ 
-        fontSize: 'clamp(4rem, 12vw, 5.5rem)', 
-        color: '#22c55e',
+        fontSize: 'clamp(4rem, 12vw, 5.5rem)',
         margin: '1rem 0'
       }}>
         {leniencyPoints.toFixed(1)} POINTS!

@@ -38,8 +38,7 @@ export function HarshnessStatsSlide({ slide }) {
       </p>
       
       <h2 className="rank-big-number" style={{ 
-        fontSize: 'clamp(4rem, 12vw, 5.5rem)', 
-        color: '#ef4444',
+        fontSize: 'clamp(4rem, 12vw, 5.5rem)',
         margin: '1rem 0'
       }}>
         {Math.abs(harshnessPoints).toFixed(1)} POINTS!
