@@ -4,7 +4,7 @@ export function JudgeIntroSlide({ slide, onNext }) {
   const { firstName } = slide.data;
 
   return (
-    <div className="slide-inner welcome-layout" onClick={onNext}>
+    <div className="slide-inner welcome-layout">
       <div className="welcome-content">
         
         <h1 className="welcome-title">
