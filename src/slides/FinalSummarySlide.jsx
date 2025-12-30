@@ -64,10 +64,14 @@ export function FinalSummarySlide({ slide }) {
   // Share handler
   const handleShare = async () => {
     const url = window.location.href;
+    // remove anything after the hash
+    const hashIndex = url.indexOf('#');
+    const cleanUrl = hashIndex !== -1 ? url.substring(0, hashIndex) : url;
+
     const shareData = {
       title: `${name}'s DC Wrapped 2025`,
       text: `Check out ${name}'s DC Wrapped 2025!`,
-      url: url
+      url: cleanUrl
     };
 
     try {
@@ -78,12 +82,12 @@ export function FinalSummarySlide({ slide }) {
       } else {
         // Fallback: copy to clipboard
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(url);
+          await navigator.clipboard.writeText(cleanUrl);
           alert('Link copied to clipboard!');
         } else {
           // Fallback for older browsers - use a temporary textarea
           const textArea = document.createElement('textarea');
-          textArea.value = url;
+          textArea.value = cleanUrl;
           textArea.style.position = 'fixed';
           textArea.style.left = '-999999px';
           document.body.appendChild(textArea);
@@ -93,7 +97,7 @@ export function FinalSummarySlide({ slide }) {
             alert('Link copied to clipboard!');
           } catch (err) {
             console.error('Copy failed:', err);
-            alert('Unable to copy link. Please copy manually: ' + url);
+            alert('Unable to copy link. Please copy manually: ' + cleanUrl);
           }
           document.body.removeChild(textArea);
         }
@@ -105,14 +109,14 @@ export function FinalSummarySlide({ slide }) {
         // Try clipboard as fallback
         if (navigator.clipboard && navigator.clipboard.writeText) {
           try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(cleanUrl);
             alert('Link copied to clipboard!');
           } catch (clipErr) {
             console.error('Clipboard failed:', clipErr);
-            alert('Unable to share. Please copy manually: ' + url);
+            alert('Unable to share. Please copy manually: ' + cleanUrl);
           }
         } else {
-          alert('Unable to share. Please copy manually: ' + url);
+          alert('Unable to share. Please copy manually: ' + cleanUrl);
         }
       }
     }
