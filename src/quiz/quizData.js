@@ -52,7 +52,7 @@ export const questions = [
     id: 'q2',
     type: QUESTION_TYPES.LIKERT,
     dimension: DIMENSIONS.MANNER,
-    text: 'I make a conscious effort to include humour and analogies in my speeches.',
+    text: 'I make a conscious effort to include humour in my speeches.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
@@ -67,11 +67,11 @@ export const questions = [
     dimension: DIMENSIONS.MANNER,
     text: 'With limited time, it\'s more important to cover logical gaps than to craft strong rhetoric.',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { manner: -50 } },
+      { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
       { value: 2, label: 'Disagree', scores: { manner: -25 } },
       { value: 3, label: 'Neutral', scores: { manner: 0 } },
       { value: 4, label: 'Agree', scores: { manner: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { manner: 50 } }
+      { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }
     ]
   },
   {
@@ -226,7 +226,7 @@ export const questions = [
     dimension: DIMENSIONS.MATTER,
     text: 'I construct most of my arguments using established principles/models',
     options: [
-      { value: 1, label: 'Strongly Disagree', scores: { matter: 50 } },
+      { value: 1, label: 'Strongly Disagree', scores: { matter: 30 } },
       { value: 2, label: 'Disagree', scores: { matter: 25 } },
       { value: 3, label: 'Neutral', scores: { matter: 0 } },
       { value: 4, label: 'Agree', scores: { matter: -25 } },
@@ -256,7 +256,7 @@ export const questions = [
       { value: 2, label: 'Disagree', scores: { matter: -25 } },
       { value: 3, label: 'Neutral', scores: { matter: 0 } },
       { value: 4, label: 'Agree', scores: { matter: 25 } },
-      { value: 5, label: 'Strongly Agree', scores: { matter: 50 } }
+      { value: 5, label: 'Strongly Agree', scores: { matter: 30 } }
     ]
   },
   {
@@ -273,7 +273,7 @@ export const questions = [
       { 
         value: 'stakeholder', 
         label: 'Try and find a stakeholder uniquely affected by this motion', 
-        scores: { matter: 50 } // Very Creative
+        scores: { matter: 30 } // Very Creative
       }
     ]
   },
@@ -400,19 +400,7 @@ export const questions = [
       { value: 'general', label: 'Do some general response for the new content in opp 2 and address the rest in your clashes', scores: { method: -25 } } // Rigid
     ]
   },
-  {
-    id: 'q28',
-    type: QUESTION_TYPES.LIKERT,
-    dimension: DIMENSIONS.METHOD,
-    text: 'How the core of the argument is conveyed to the judge is more important than clearly defined levels of analysis.',
-    options: [
-      { value: 1, label: 'Strongly Disagree', scores: { method: 50 } },
-      { value: 2, label: 'Disagree', scores: { method: 25 } },
-      { value: 3, label: 'Neutral', scores: { method: 0 } },
-      { value: 4, label: 'Agree', scores: { method: -25 } },
-      { value: 5, label: 'Strongly Agree', scores: { method: -50 } }
-    ]
-  },
+
   // --- ATTITUDE DIMENSION (Offense vs Defense) ---
   {
     id: 'q29',
