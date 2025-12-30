@@ -20,12 +20,12 @@ export function OverallSentimentSlide({ slide }) {
 
   return (
     <div className="slide-inner slide-center">
-      <p className="slide-subtitle" style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>
+      <p className="slide-subtitle" style={{ marginTop: '0.5rem', marginBottom: '0.5rem', fontSize: '1.1rem' }}>
         Out of all the speeches you've judged, you've judged the kids
       </p>
       
       <h2 style={{ 
-        fontSize: '3.5rem', 
+        fontSize: '3rem', 
         fontWeight: '900',
         color: '#9ca3af',
         margin: '0.5rem 0',
@@ -34,14 +34,14 @@ export function OverallSentimentSlide({ slide }) {
         NEUTRALLY
       </h2>
       
-      <div style={{ marginBottom: '0.5rem' }}>
-        <h3 className="rank-big-number" style={{ fontSize: '2.5rem', margin: '0.5rem 0' }}>
+      <div>
+        <h3 className="rank-big-number" style={{ fontSize: '1.5rem', margin: '0.5rem 0' }}>
           {totalSpeeches > 0 ? ((neutralCount / totalSpeeches) * 100).toFixed(0) : 0}%
           OF THE TIME
         </h3>
       </div>
       
-      <p className="slide-footnote" style={{ marginBottom: '1rem' }}>
+      <p className="slide-footnote" style={{ marginBottom: '0.5rem' }}>
         Great ratio.
       </p>
       
@@ -50,7 +50,7 @@ export function OverallSentimentSlide({ slide }) {
       </p>
       
       <h2 className="rank-big-number" style={{ 
-        fontSize: 'clamp(4.5rem, 15vw, 6rem)', 
+        fontSize: 'clamp(4.5rem, 12vw, 5rem)', 
         margin: '0.5rem 0'
       }}>
         {overallSentiment.toFixed(2)}
