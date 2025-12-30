@@ -825,3 +825,15 @@ export function getDimensionDescription(dimension, score) {
   const level = score < 4.5 ? 'low' : score > 5.5 ? 'high' : 'mid';
   return descriptions[dimension]?.[level] || '';
 }
+
+// Get spectrum end labels for dimensions
+export function getDimensionEndLabels(dimension) {
+  const endLabels = {
+    attitude: { left: 'Defensive', right: 'Offensive' },
+    matter: { left: 'Methodical', right: 'Creative' },
+    method: { left: 'Rigid', right: 'Adaptive' },
+    manner: { left: 'Technical', right: 'Flashy' }
+  };
+  
+  return endLabels[dimension] || { left: '', right: '' };
+}
