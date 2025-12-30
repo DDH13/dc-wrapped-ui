@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuiz } from '../QuizContext';
-import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizData';
+import { getDimensionLabel, getDimensionDescription, DIMENSIONS, getDimensionEndLabels } from '../quizData';
 import { PersonalityMatches } from './PersonalityMatches';
 import dcLogo from '../../assets/dc-logo.svg';
 import wrappedLogo from '../../assets/wrapped-logo.svg';
@@ -69,6 +69,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
               label={getDimensionLabel(dimension)}
               description={getDimensionDescription(dimension, score)}
               score={score}
+              dimension={dimension}
             />
           ))}
         </div>
@@ -211,8 +212,9 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
   );
 }
 
-function DimensionBar({ label, description, score }) {
+function DimensionBar({ label, description, score, dimension }) {
   const percentage = (score / 10) * 100;
+  const { left, right } = getDimensionEndLabels(dimension);
   
   return (
     <div className="dimension-bar">
@@ -220,16 +222,20 @@ function DimensionBar({ label, description, score }) {
         <span className="dimension-label">{label}</span>
         <span className="dimension-description">{description}</span>
       </div>
-      <div className="dimension-track">
-        <div 
-          className="dimension-fill" 
-          style={{ 
-            width: `${percentage}%`,
-            background: getBarColor(score)
-          }}
-        >
-          <span className="dimension-score">{(score * 10).toFixed(0) + '%'}</span>
+      <div className="dimension-spectrum">
+        <span className="spectrum-label left">{left}</span>
+        <div className="dimension-track">
+          <div 
+            className="dimension-fill" 
+            style={{ 
+              width: `${percentage}%`,
+              background: getBarColor(score)
+            }}
+          >
+            <span className="dimension-score">{(score * 10).toFixed(0) + '%'}</span>
+          </div>
         </div>
+        <span className="spectrum-label right">{right}</span>
       </div>
     </div>
   );

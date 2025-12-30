@@ -43,6 +43,9 @@ export function QuizLanding({ onStart, onReturnToHome }) {
         <p className="quiz-landing-note">
           Don't overthink it. It's not like there are wrong answers.
         </p>
+        <p className="quiz-landing-note">
+          Ps. To get the best results, answer honestly and avoid defaulting to "neutral" responses.
+        </p>
       </div>
     </div>
   );
