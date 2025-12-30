@@ -7,7 +7,7 @@ export function WelcomeSlide({ slide, onNext }) {
     const firstName = slide.data?.firstName || "Debater";
 
     return (
-        <div className="slide-inner welcome-layout" onClick={onNext}>
+        <div className="slide-inner welcome-layout">
 
             <div className="welcome-content">
                 {/* 1. Typewriter Effect */}
