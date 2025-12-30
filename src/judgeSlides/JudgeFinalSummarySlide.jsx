@@ -227,6 +227,7 @@ export function JudgeFinalSummarySlide({ slide }) {
       <button 
         className="final-summary-share-button primary-button"
         onClick={handleShare}
+        style={{zIndex: 10}}
       >
         Share
       </button>
