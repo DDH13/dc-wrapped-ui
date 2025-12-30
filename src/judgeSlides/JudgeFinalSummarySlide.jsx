@@ -1,4 +1,5 @@
 import React from 'react';
+import { toPng } from 'html-to-image';
 import dcLogo from '../assets/dc-logo.svg';
 import wrappedLogo from '../assets/wrapped-logo.svg';
 
@@ -53,6 +54,30 @@ export function JudgeFinalSummarySlide({ slide }) {
   const badgeText = badgeInfo.text;
   const badgeSubtext = badgeInfo.subtext;
 
+  // Capture card as image
+  const captureCard = async () => {
+    const card = document.querySelector('.final-summary-container');
+    
+    if (!card) {
+      throw new Error('Could not find element with class "final-summary-container"');
+    }
+
+    try {
+      const dataUrl = await toPng(card, {
+        cacheBust: true,
+        pixelRatio: 2,
+        backgroundColor: "#4c1414",
+        style: {
+          background: "rgba(15, 23, 42, 0.35)"
+        }
+      });
+      return dataUrl;
+    } catch (err) {
+      console.error('Failed to capture card:', err);
+      throw err;
+    }
+  };
+
   // Share handler
   const handleShare = async () => {
     const url = window.location.href;
@@ -60,22 +85,40 @@ export function JudgeFinalSummarySlide({ slide }) {
     const hashIndex = url.indexOf('#');
     const cleanUrl = hashIndex !== -1 ? url.substring(0, hashIndex) : url;
 
-    const shareData = {
-      title: `${name}'s DC Wrapped 2025`,
-      text: `Check out ${name}'s Debate Council Wrapped 2025!`,
-      url: cleanUrl
-    };
-
     try {
+      // Capture the card as an image
+      const imageDataUrl = await captureCard();
+      
+      // Convert data URL to blob
+      const response = await fetch(imageDataUrl);
+      const blob = await response.blob();
+      const file = new File([blob], `${name}-dc-wrapped-2025.png`, { type: 'image/png' });
+
+      const shareData = {
+        title: `${name}'s DC Wrapped 2025`,
+        text: `Check out ${name}'s Debate Council Wrapped 2025!`,
+        url: cleanUrl,
+        files: [file]
+      };
+
       // Check if Web Share API is supported (prioritize this on mobile)
       if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-        // Use native share sheet
+        // Use native share sheet with image
         await navigator.share(shareData);
       } else {
-        // Fallback: copy to clipboard
+        // Fallback: download image and copy link to clipboard
+        // Download the image
+        const link = document.createElement('a');
+        link.href = imageDataUrl;
+        link.download = `${name}-dc-wrapped-2025.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Copy URL to clipboard
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(cleanUrl);
-          alert('Link copied to clipboard!');
+          alert('Image downloaded! Link copied to clipboard.');
         } else {
           // Fallback for older browsers - use a temporary textarea
           const textArea = document.createElement('textarea');
@@ -86,10 +129,10 @@ export function JudgeFinalSummarySlide({ slide }) {
           textArea.select();
           try {
             document.execCommand('copy');
-            alert('Link copied to clipboard!');
+            alert('Image downloaded! Link copied to clipboard.');
           } catch (err) {
             console.error('Copy failed:', err);
-            alert('Unable to copy link. Please copy manually: ' + cleanUrl);
+            alert('Image downloaded! Please copy link manually: ' + cleanUrl);
           }
           document.body.removeChild(textArea);
         }
