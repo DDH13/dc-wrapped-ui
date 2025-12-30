@@ -11,7 +11,7 @@ export function RoundsCountSlide({ slide }) {
     // 2. Define Snarky Footers
     const snarkyFooter = hasBreaks
         ? "We get it, you like to hear yourself talk. Impressive stamina, though."
-        : "That’s a whole lot of effort for a very relaxing Sunday afternoon.";
+        : "That’s a whole lot of effort for a very relaxing Saturday.";
 
     return (
         <div className="slide-inner slide-center" style={{ justifyContent: 'center' }}>
