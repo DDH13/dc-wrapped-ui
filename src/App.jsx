@@ -6,6 +6,7 @@ import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
 import { PersonalitiesGallery } from './PersonalitiesGallery';
 import dcLogo from './assets/dc-logo.svg';
+import wrappedLogo from './assets/wrapped-logo.svg';
 import {
   LandingHome,
   PersonalitySlide,
@@ -398,7 +399,7 @@ function App() {
                     title="Return to Home"
                   />
                   <div className="header-title-section">
-                      <h1 className="logo-text">DC Wrapped</h1>
+                      <img src={wrappedLogo} alt="DC Wrapped" className="wrapped-header-logo" />
                       <p className="logo-subtext">{wrappedData.userName}'s year</p>
                   </div>
 
@@ -505,10 +506,7 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                     onClick={onReturnHome}
                     title="Return to Home"
                 />
-                <div className="email-screen-year">
-                    <div className="year-label">DC WRAPPED</div>
-                    <div className="year-number">2025</div>
-                </div>
+                <img src={wrappedLogo} alt="DC Wrapped" className="email-wrapped-logo" />
             </header>
 
             <div className="landing-card">
