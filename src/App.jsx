@@ -6,6 +6,7 @@ import { mapJudgeToWrapped } from './JudgeMapper.js';
 import { QuizContainer } from './quiz';
 import { PersonalitiesGallery } from './PersonalitiesGallery';
 import dcLogo from './assets/dc-logo.svg';
+import wrappedLogo from './assets/wrapped-logo.svg';
 import {
   LandingHome,
   PersonalitySlide,
@@ -108,6 +109,7 @@ function App() {
 
   const SLIDE_DURATION = 8000;
   const minSwipeDistance = 50;
+  const tapThreshold = 10; // Maximum movement to be considered a tap
 
   //Track why they aren't eligible
   const [ineligibilityReason, setIneligibilityReason] = useState(null);
@@ -234,29 +236,77 @@ function App() {
 
   // --- Touch Handlers ---
   const onTouchStart = (e) => {
+    // Check if the touch target is an interactive element
+    const target = e.target;
+    const isInteractive = target.closest('button, a, input, select, textarea, [role="button"]');
+    
+    if (isInteractive) {
+      // Don't interfere with interactive elements
+      return;
+    }
+    
     setIsPaused(true);
-    setTouchStart(e.targetTouches[0].clientX);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY
+    });
   };
 
   const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
+    // Check if touch started on an interactive element
+    if (!touchStart) return;
+    setTouchEnd({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY
+    });
   };
 
   const onTouchEnd = () => {
     setIsPaused(false);
     if (!touchStart) return;
     
-    // Determine which half of the screen was touched
-    const screenWidth = window.innerWidth;
-    const midpoint = screenWidth / 2;
+    // Use touchEnd if available, otherwise use touchStart (for taps)
+    const endX = touchEnd?.x ?? touchStart.x;
+    const endY = touchEnd?.y ?? touchStart.y;
     
-    if (touchStart < midpoint) {
-      // Touched left half - go back
-      handlePrev();
-    } else {
-      // Touched right half - go forward
-      handleNext();
+    // Calculate distances
+    const deltaX = endX - touchStart.x;
+    const deltaY = endY - touchStart.y;
+    const totalDistance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    
+    // Case 1: Tap (minimal movement)
+    if (totalDistance < tapThreshold) {
+      // Navigate based on which side was tapped
+      const screenWidth = window.innerWidth;
+      const midpoint = screenWidth / 2;
+      
+      if (touchStart.x < midpoint) {
+        handlePrev();
+      } else {
+        handleNext();
+      }
     }
+    // Case 2: Swipe (significant movement)
+    else {
+      const absX = Math.abs(deltaX);
+      const absY = Math.abs(deltaY);
+      
+      // Only navigate if horizontal movement is greater than vertical (horizontal swipe)
+      if (absX > absY && absX > minSwipeDistance) {
+        if (deltaX > 0) {
+          // Swiped right - go to previous
+          handlePrev();
+        } else {
+          // Swiped left - go to next
+          handleNext();
+        }
+      }
+      // If absY > absX, it's a vertical scroll - do nothing
+    }
+    
+    // Reset touch tracking
+    setTouchStart(null);
+    setTouchEnd(null);
   };
 
   // --- RENDER SWITCHER ---
@@ -349,7 +399,7 @@ function App() {
                     title="Return to Home"
                   />
                   <div className="header-title-section">
-                      <h1 className="logo-text">DC Wrapped</h1>
+                      <img src={wrappedLogo} alt="DC Wrapped" className="wrapped-header-logo" />
                       <p className="logo-subtext">{wrappedData.userName}'s year</p>
                   </div>
 
@@ -361,7 +411,7 @@ function App() {
             <div 
               key={currentSlide.id} 
               className="slide-card slide-animate"
-              style={{ userSelect: 'none' }}
+              style={{ userSelect: 'none'}}
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
@@ -456,10 +506,7 @@ function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligib
                     onClick={onReturnHome}
                     title="Return to Home"
                 />
-                <div className="email-screen-year">
-                    <div className="year-label">DC WRAPPED</div>
-                    <div className="year-number">2025</div>
-                </div>
+                <img src={wrappedLogo} alt="DC Wrapped" className="email-wrapped-logo" />
             </header>
 
             <div className="landing-card">

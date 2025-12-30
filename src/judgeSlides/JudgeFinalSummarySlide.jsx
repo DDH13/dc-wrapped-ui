@@ -1,5 +1,6 @@
 import React from 'react';
 import dcLogo from '../assets/dc-logo.svg';
+import wrappedLogo from '../assets/wrapped-logo.svg';
 
 // Helper function to generate badge information for judges
 function getJudgeBadgeInfo(prelimsJudged, breaksJudged, tournamentsJudged) {
@@ -62,26 +63,49 @@ export function JudgeFinalSummarySlide({ slide }) {
     };
 
     try {
-      // First, copy to clipboard
-      await navigator.clipboard.writeText(url);
-      
-      // Check if Web Share API is supported
+      // Check if Web Share API is supported (prioritize this on mobile)
       if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
         // Use native share sheet
         await navigator.share(shareData);
       } else {
-        // Fallback: just show a notification that URL was copied
-        alert('Link copied to clipboard!');
+        // Fallback: copy to clipboard
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          alert('Link copied to clipboard!');
+        } else {
+          // Fallback for older browsers - use a temporary textarea
+          const textArea = document.createElement('textarea');
+          textArea.value = url;
+          textArea.style.position = 'fixed';
+          textArea.style.left = '-999999px';
+          document.body.appendChild(textArea);
+          textArea.select();
+          try {
+            document.execCommand('copy');
+            alert('Link copied to clipboard!');
+          } catch (err) {
+            console.error('Copy failed:', err);
+            alert('Unable to copy link. Please copy manually: ' + url);
+          }
+          document.body.removeChild(textArea);
+        }
       }
     } catch (err) {
-      // If clipboard fails or user cancels share
-      console.error('Share failed:', err);
-      // Try to copy anyway if it failed
-      try {
-        await navigator.clipboard.writeText(url);
-        alert('Link copied to clipboard!');
-      } catch (clipErr) {
-        console.error('Clipboard failed:', clipErr);
+      // If share fails or user cancels
+      if (err.name !== 'AbortError') {
+        console.error('Share failed:', err);
+        // Try clipboard as fallback
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(url);
+            alert('Link copied to clipboard!');
+          } catch (clipErr) {
+            console.error('Clipboard failed:', clipErr);
+            alert('Unable to share. Please copy manually: ' + url);
+          }
+        } else {
+          alert('Unable to share. Please copy manually: ' + url);
+        }
       }
     }
   };
@@ -104,8 +128,7 @@ export function JudgeFinalSummarySlide({ slide }) {
             {/* Title Block */}
             <div className="final-summary-title-block">
               <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
-              <div className="final-summary-title-line final-summary-title-year">2025</div>
-              <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+              <img src={wrappedLogo} alt="DC Wrapped 2025" className="final-summary-wrapped-logo" />
             </div>
 
             {/* Badge Placeholder Mobile */}
@@ -144,8 +167,7 @@ export function JudgeFinalSummarySlide({ slide }) {
           {/* Desktop: Title Only */}
           <div className="final-summary-title-block-desktop">
             <div className="final-summary-title-line final-summary-title-name">{name}'s</div>
-            <div className="final-summary-title-line final-summary-title-year">2025</div>
-            <div className="final-summary-title-line final-summary-title-wrapped">DC WRAPPED</div>
+            <img src={wrappedLogo} alt="DC Wrapped 2025" className="final-summary-wrapped-logo" />
           </div>
 
           {/* Stats and Top 3 Row */}
@@ -227,6 +249,7 @@ export function JudgeFinalSummarySlide({ slide }) {
       <button 
         className="final-summary-share-button primary-button"
         onClick={handleShare}
+        style={{zIndex: 10}}
       >
         Share
       </button>

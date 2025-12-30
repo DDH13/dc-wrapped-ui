@@ -28,11 +28,11 @@ body {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 @media (max-width: 768px) {
   .app-root {
-    padding: 1rem;
+    padding: 0.75rem;
   }
 }
 
@@ -40,7 +40,7 @@ body {
   background: radial-gradient(circle at top, #7f1d1d 0, #0a0a0a 60%);
 }
 
-.quiz-screen-header {
+.landing-screen-header {
   position: fixed;
   top: 0;
   left: 0;
@@ -52,19 +52,19 @@ body {
   z-index: 100;
 }
 
-.quiz-screen-logo {
+.landing-screen-logo {
   height: 50px;
   width: auto;
   cursor: pointer;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.quiz-screen-logo:hover {
+.landing-screen-logo:hover {
   opacity: 0.8;
   transform: scale(1.05);
 }
 
-.quiz-screen-year {
+.landing-screen-year {
   text-align: right;
   line-height: 1.2;
 }
@@ -83,11 +83,12 @@ body {
 }
 
 @media (max-width: 768px) {
-  .quiz-screen-header {
+  .landing-screen-header {
+    top: 6%;
     padding: 1rem 1.5rem;
   }
   
-  .quiz-screen-logo {
+  .landing-screen-logo {
     height: 40px;
   }
 }
@@ -100,6 +101,11 @@ body {
   margin: auto;
   padding: 2.5rem 2rem;
   margin-top: 80px;
+}
+@media (max-width: 768px) {
+  .landing-card {
+    margin-top: 120px;
+  }
 }
 
 .app-title {
@@ -277,6 +283,32 @@ body {
   transform: scale(0.98);
 }
 
+.email-wrapped-logo {
+  height: 80px;
+  margin-top: -15px;
+  margin-bottom: -15px;
+  width: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.email-wrapped-logo:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.wrapped-logo {
+  height: 80px;
+  margin-top: -15px;
+  margin-bottom: -15px;
+  width: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.wrapped-logo:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
 .email-screen-year {
   text-align: right;
   line-height: 1.2;
@@ -321,14 +353,14 @@ body {
 .slideshow-shell {
   width: 100%;
   max-width: 960px;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
   margin-left: auto;
   margin-right: auto;
-  padding: 5rem 0.25rem 1.5rem 0.25rem; /* Extra top padding for fixed progress bars */
+  padding: 4.5rem 0.25rem 1.5rem 0.25rem; /* Extra top padding for fixed progress bars */
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   position: relative;
   z-index: 10;
   max-height: 100vh; /* Ensure no overflow */
@@ -359,7 +391,7 @@ body {
 }
 @media (max-width: 768px) {
   .progress-bars {
-    top: 3rem;
+    top: 2.5rem;
   }
 }
 
@@ -407,16 +439,26 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 @media (max-width: 768px) {
   .slideshow-header {
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 }
 
 .header-logo {
   height: 50px;
+  width: auto;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wrapped-header-logo {
+  height: 70px;
+  margin-top: -15px;
+  margin-bottom: -15px;
   width: auto;
   flex-shrink: 0;
   cursor: pointer;
@@ -436,6 +478,9 @@ body {
   .header-logo {
     height: 40px;
   }
+  .wrapped-header-logo {
+    height: 40px;
+  }
 }
 
 .header-title-section {
@@ -451,7 +496,11 @@ body {
 
 .logo-subtext {
   font-size: 0.75rem;
+  font-weight: bold;
   color: #9ca3af;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
 }
 
 .slideshow-main {
@@ -2256,10 +2305,16 @@ body {
 }
 
 .final-summary-title-line {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: 0.15rem;
+}
+
+.final-summary-title-name {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  line-height: 1;
 }
 
 .final-summary-title-year {
@@ -2270,6 +2325,14 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   font-size: 1.5rem;
+}
+
+.final-summary-wrapped-logo {
+  height: 160px;
+  width: auto;
+  margin-top: -35px;
+  margin-bottom: -35px;
+  margin-left: -10px;
 }
 
 /* Badge Mobile */
@@ -2454,7 +2517,7 @@ body {
 
   .final-summary-logo-in-row {
     display: block;
-    height: 60px;
+    height: 80px;
     width: auto;
     flex-shrink: 0;
   }
@@ -2464,8 +2527,12 @@ body {
   }
 
   .final-summary-title-line {
-    font-size: 2.5rem;
+    font-size: 2rem;
     text-align: center;
+  }
+
+  .final-summary-title-name {
+    font-size: 1.5rem;
   }
 
   .final-summary-title-year {
@@ -2474,6 +2541,12 @@ body {
 
   .final-summary-title-wrapped {
     font-size: 2rem;
+  }
+
+  .final-summary-wrapped-logo {
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* Show badge on desktop in same row as title */
@@ -2573,11 +2646,15 @@ body {
   }
 
   .final-summary-logo-in-row {
-    height: 80px;
+    height: 100px;
   }
 
   .final-summary-title-line {
-    font-size: 3rem;
+    font-size: 2.5rem;
+  }
+
+  .final-summary-title-name {
+    font-size: 2rem;
   }
 
   .final-summary-title-year {
