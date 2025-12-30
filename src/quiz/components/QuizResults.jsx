@@ -3,6 +3,7 @@ import { useQuiz } from '../QuizContext';
 import { getDimensionLabel, getDimensionDescription, DIMENSIONS } from '../quizData';
 import { PersonalityMatches } from './PersonalityMatches';
 import dcLogo from '../../assets/dc-logo.svg';
+import wrappedLogo from '../../assets/wrapped-logo.svg';
 import './QuizResults.css';
 
 export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved, onViewPersonalities, savedResult }) {
@@ -27,10 +28,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
           alt="Debate Council Logo" 
           className="quiz-screen-logo" 
         />
-        <div className="quiz-screen-year">
-          <div className="year-label">DC WRAPPED</div>
-          <div className="year-number">2025</div>
-        </div>
+          <img src={wrappedLogo} alt="DC Wrapped 2025" className="wrapped-logo" />
       </header>
       <div className="results-card">
         <div className="results-header">

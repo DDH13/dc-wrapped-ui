@@ -296,6 +296,19 @@ body {
   transform: scale(1.05);
 }
 
+.wrapped-logo {
+  height: 80px;
+  margin-top: -15px;
+  margin-bottom: -15px;
+  width: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.wrapped-logo:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
 .email-screen-year {
   text-align: right;
   line-height: 1.2;

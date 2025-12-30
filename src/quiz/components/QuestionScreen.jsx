@@ -3,6 +3,7 @@ import { useQuiz } from '../QuizContext';
 import { QuizProgress } from './QuizProgress';
 import { QUESTION_TYPES } from '../quizData';
 import dcLogo from '../../assets/dc-logo.svg';
+import wrappedLogo from '../../assets/wrapped-logo.svg';
 import './QuestionScreen.css';
 
 export function QuestionScreen({ onReturnToHome }) {
@@ -50,10 +51,7 @@ export function QuestionScreen({ onReturnToHome }) {
           onClick={onReturnToHome}
           title="Return to Home"
         />
-        <div className="quiz-screen-year">
-          <div className="year-label">DC WRAPPED</div>
-          <div className="year-number">2025</div>
-        </div>
+          <img src={wrappedLogo} alt="DC Wrapped 2025" className="wrapped-logo" />
       </header>
 
       <div className="question-card">
