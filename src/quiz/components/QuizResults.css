@@ -98,8 +98,8 @@
 }
 
 .results-image {
-  max-width: 300px;
-  width: 100%;
+  max-width: 240px;
+  width: 60%;
   height: auto;
   margin: 1.5rem auto;
   border-radius: 16px;
