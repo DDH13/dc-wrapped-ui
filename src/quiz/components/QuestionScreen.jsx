@@ -3,7 +3,7 @@ import { useQuiz } from '../QuizContext';
 import { QuizProgress } from './QuizProgress';
 import { QUESTION_TYPES } from '../quizData';
 import dcLogo from '../../assets/dc-logo.svg';
-import wrappedLogo from '../../assets/wrapped-logo.svg';
+import { SEASON } from '../../constants';
 import './QuestionScreen.css';
 
 export function QuestionScreen({ onReturnToHome }) {
@@ -51,7 +51,7 @@ export function QuestionScreen({ onReturnToHome }) {
           onClick={onReturnToHome}
           title="Return to Home"
         />
-          <img src={wrappedLogo} alt="DC Wrapped 2025" className="wrapped-logo" />
+          <span className="wrapped-logo px">DC Wrapped <span className="red">{SEASON}</span></span>
       </header>
 
       <div className="question-card">

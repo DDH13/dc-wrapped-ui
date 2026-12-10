@@ -3,7 +3,7 @@ import { useQuiz } from '../QuizContext';
 import { getDimensionLabel, getDimensionDescription, DIMENSIONS, getDimensionEndLabels } from '../quizData';
 import { PersonalityMatches } from './PersonalityMatches';
 import dcLogo from '../../assets/dc-logo.svg';
-import wrappedLogo from '../../assets/wrapped-logo.svg';
+import { SEASON } from '../../constants';
 import './QuizResults.css';
 
 export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, resultsSaved, onViewPersonalities, savedResult }) {
@@ -28,7 +28,7 @@ export function QuizResults({ onRetake, onReturn, onSavePrompt, hasAuth, results
           alt="Debate Council Logo" 
           className="quiz-screen-logo" 
         />
-          <img src={wrappedLogo} alt="DC Wrapped 2025" className="wrapped-logo" />
+          <span className="wrapped-logo px">DC Wrapped <span className="red">{SEASON}</span></span>
       </header>
       <div className="results-card">
         <div className="results-header">

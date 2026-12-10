@@ -4,7 +4,7 @@ import { QuizLanding } from './components/QuizLanding';
 import { QuestionScreen } from './components/QuestionScreen';
 import { QuizResults } from './components/QuizResults';
 import { SaveResultsPrompt } from './components/SaveResultsPrompt';
-import { saveQuizResults } from '../api';
+import { quizSavingEnabled, saveQuizResults } from '../api';
 import './QuizContainer.css';
 
 export function QuizContainer({ 
@@ -68,12 +68,15 @@ export function QuizContainer({
       // Get quiz result from context
       const quizResult = window.__quizResult;
       
-      await saveQuizResults(identifier, type, {
-        personalityType: quizResult.personalityType,
-        dimensionScores: quizResult.dimensionScores,
-        rawScores: quizResult.rawScores,
-        completedAt: new Date().toISOString()
-      });
+      // Without a quiz API (VITE_QUIZ_API_DOMAIN) results are kept on this device only.
+      if (quizSavingEnabled) {
+        await saveQuizResults(identifier, type, {
+          personalityType: quizResult.personalityType,
+          dimensionScores: quizResult.dimensionScores,
+          rawScores: quizResult.rawScores,
+          completedAt: new Date().toISOString()
+        });
+      }
 
       // Save to localStorage
       const localStorageData = {

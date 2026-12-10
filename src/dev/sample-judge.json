@@ -1,0 +1,349 @@
+{
+ "role": "judge",
+ "first_name": "Nethmi",
+ "page": {
+  "judge": {
+   "id": 88,
+   "name": "Nethmi Fernando"
+  },
+  "institution": null,
+  "profile_computed_at": "2026-12-08T04:00:00",
+  "summary": {
+   "tournaments": 7,
+   "debates": 31,
+   "chaired": 17,
+   "panellist": 14,
+   "trainee": 0,
+   "ballots_cast": 31,
+   "average": {
+    "value": 74.6,
+    "field_mean": 74.9,
+    "delta": -0.3,
+    "percentile": null
+   },
+   "stdev": {
+    "value": 1.9,
+    "field_mean": 1.5,
+    "delta": 0.4,
+    "percentile": null
+   },
+   "dissent_rate": {
+    "value": 12.9,
+    "field_mean": 18.4,
+    "delta": -5.5,
+    "percentile": null
+   },
+   "sentiment": {
+    "value": -0.31,
+    "field_mean": 0.02,
+    "delta": -0.33,
+    "percentile": null
+   },
+   "leniency": {
+    "value": 0.8,
+    "field_mean": 0.9,
+    "delta": -0.1,
+    "percentile": null
+   },
+   "harshness": {
+    "value": -1.4,
+    "field_mean": -1.0,
+    "delta": -0.4,
+    "percentile": null
+   }
+  },
+  "categories": {
+   "ballots": 31,
+   "categories": [
+    {
+     "category": "content",
+     "scale": 40,
+     "average": {
+      "value": 29.7,
+      "field_mean": 29.9,
+      "delta": -0.2,
+      "percentile": null
+     },
+     "spread": {
+      "value": 1.6,
+      "field_mean": 1.2,
+      "delta": 0.4,
+      "percentile": null
+     },
+     "decides": {
+      "value": 3.1,
+      "field_mean": 2.6,
+      "delta": 0.5,
+      "percentile": null
+     }
+    },
+    {
+     "category": "style",
+     "scale": 40,
+     "average": {
+      "value": 29.6,
+      "field_mean": 29.8,
+      "delta": -0.2,
+      "percentile": null
+     },
+     "spread": {
+      "value": 1.3,
+      "field_mean": 1.1,
+      "delta": 0.2,
+      "percentile": null
+     },
+     "decides": {
+      "value": 2.2,
+      "field_mean": 2.4,
+      "delta": -0.2,
+      "percentile": null
+     }
+    },
+    {
+     "category": "strategy",
+     "scale": 20,
+     "average": {
+      "value": 14.5,
+      "field_mean": 14.7,
+      "delta": -0.2,
+      "percentile": null
+     },
+     "spread": {
+      "value": 1.0,
+      "field_mean": 0.8,
+      "delta": 0.2,
+      "percentile": null
+     },
+     "decides": {
+      "value": 4.4,
+      "field_mean": 3.3,
+      "delta": 1.1,
+      "percentile": null
+     }
+    }
+   ],
+   "separation": {
+    "value": 0.34,
+    "field_mean": 0.28,
+    "delta": 0.06,
+    "percentile": null
+   }
+  },
+  "positions": [
+   {
+    "position": 1,
+    "average": 75.4,
+    "count": 62,
+    "field_mean": 75.3,
+    "delta": 0.1
+   },
+   {
+    "position": 2,
+    "average": 74.6,
+    "count": 62,
+    "field_mean": 74.9,
+    "delta": -0.3
+   },
+   {
+    "position": 3,
+    "average": 73.9,
+    "count": 62,
+    "field_mean": 74.5,
+    "delta": -0.6
+   },
+   {
+    "position": 4,
+    "average": 37.4,
+    "count": 62,
+    "field_mean": 37.5,
+    "delta": -0.1
+   }
+  ],
+  "decisions": {
+   "prop_votes": 15,
+   "opp_votes": 16,
+   "prop_rate": 48.4,
+   "field_prop_rate": 51.2,
+   "with_majority": 27,
+   "minority": 4,
+   "unanimous": 19
+  },
+  "tournaments": [
+   {
+    "tournament": {
+     "id": 7,
+     "name": "RIC ISDC",
+     "abbr": "RIC",
+     "slug": "ric-isdc-2026",
+     "date": "2026-10-17"
+    },
+    "debates": 5,
+    "chaired": 3,
+    "ballots": 5,
+    "dissents": 1,
+    "average": 75.3,
+    "highest_round": {
+     "id": 907,
+     "seq": 5,
+     "name": "Semi Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   },
+   {
+    "tournament": {
+     "id": 6,
+     "name": "Frances Chapman Cup",
+     "abbr": "FCC",
+     "slug": "fcc-2026",
+     "date": "2026-08-01"
+    },
+    "debates": 4,
+    "chaired": 3,
+    "ballots": 4,
+    "dissents": 1,
+    "average": 74.9,
+    "highest_round": {
+     "id": 906,
+     "seq": 4,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   },
+   {
+    "tournament": {
+     "id": 5,
+     "name": "Sumanthiran-Molamure Cup",
+     "abbr": "SMC",
+     "slug": "smc-2026",
+     "date": "2026-07-04"
+    },
+    "debates": 3,
+    "chaired": 2,
+    "ballots": 3,
+    "dissents": 0,
+    "average": 74.2,
+    "highest_round": {
+     "id": 905,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    }
+   },
+   {
+    "tournament": {
+     "id": 4,
+     "name": "Shanthi Peiris Trophy",
+     "abbr": "SPT",
+     "slug": "spt-2026",
+     "date": "2026-06-06"
+    },
+    "debates": 4,
+    "chaired": 3,
+    "ballots": 4,
+    "dissents": 1,
+    "average": 75.2,
+    "highest_round": {
+     "id": 904,
+     "seq": 4,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   },
+   {
+    "tournament": {
+     "id": 3,
+     "name": "DN Wickramasinghe Memorial",
+     "abbr": "DNW",
+     "slug": "dnw-2026",
+     "date": "2026-04-25"
+    },
+    "debates": 5,
+    "chaired": 3,
+    "ballots": 5,
+    "dissents": 0,
+    "average": 75.1,
+    "highest_round": {
+     "id": 903,
+     "seq": 5,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   },
+   {
+    "tournament": {
+     "id": 2,
+     "name": "Visakha Invitational",
+     "abbr": "Visakha",
+     "slug": "visakha-2026",
+     "date": "2026-03-21"
+    },
+    "debates": 4,
+    "chaired": 3,
+    "ballots": 4,
+    "dissents": 1,
+    "average": 74.8,
+    "highest_round": {
+     "id": 902,
+     "seq": 4,
+     "name": "Round 4",
+     "abbr": null,
+     "is_elimination": false
+    }
+   },
+   {
+    "tournament": {
+     "id": 1,
+     "name": "AIS Debate Championship",
+     "abbr": "AIS",
+     "slug": "ais-2026",
+     "date": "2026-02-14"
+    },
+    "debates": 6,
+    "chaired": 4,
+    "ballots": 6,
+    "dissents": 0,
+    "average": 75.3,
+    "highest_round": {
+     "id": 901,
+     "seq": 6,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   }
+  ],
+  "debates": [],
+  "debates_total": 31
+ },
+ "stats": {
+  "prelims_judged": 25,
+  "elims_judged": 6,
+  "total_judged": 31,
+  "tournaments_judged": 7,
+  "activity_percentile": 96.3,
+  "activity_rank": 8,
+  "judges_total": 216,
+  "average_first": 75.4,
+  "average_second": 74.6,
+  "average_third": 73.9,
+  "average_substantive": 74.6,
+  "harshness_count": 115,
+  "leniency_count": 26,
+  "neutral_count": 45,
+  "speeches_considered": 186,
+  "round_preferences": {
+   "Round 1": 5,
+   "Round 2": 6,
+   "Round 3": 7,
+   "Round 4": 4,
+   "Round 5": 3,
+   "Quarter Final": 4,
+   "Semi Final": 2
+  }
+ }
+}

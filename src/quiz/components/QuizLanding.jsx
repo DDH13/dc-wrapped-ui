@@ -1,6 +1,6 @@
 import React from 'react';
 import dcLogo from '../../assets/dc-logo.svg';
-import wrappedLogo from '../../assets/wrapped-logo.svg';
+import { SEASON } from '../../constants';
 import './QuizLanding.css';
 
 export function QuizLanding({ onStart, onReturnToHome }) {
@@ -14,7 +14,7 @@ export function QuizLanding({ onStart, onReturnToHome }) {
           onClick={onReturnToHome}
           style={{ cursor: 'pointer' }}
         />
-          <img src={wrappedLogo} alt="DC Wrapped 2025" className="wrapped-logo" />
+          <span className="wrapped-logo px">DC Wrapped <span className="red">{SEASON}</span></span>
       </header>
       <div className="quiz-landing-content">
         <h1 className="quiz-landing-title">

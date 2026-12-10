@@ -1,651 +1,335 @@
-import React, { useState, useEffect } from "react";
-// 👇 IMPORTING THE NEW COMPONENT
-import { fetchWrappedDataForEmail, fetchWrappedDataForJudge } from './api';
-import { mapDebaterToWrapped } from './DebaterMapper.js';
-import { mapJudgeToWrapped } from './JudgeMapper.js';
-import { QuizContainer } from './quiz';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { fetchWrapped, NotFoundError, RateLimitError } from './api';
+import { SLIDE_DURATION } from './constants';
+import { mapDebaterToWrapped } from './DebaterMapper';
+import { mapJudgeToWrapped } from './JudgeMapper';
 import { PersonalitiesGallery } from './PersonalitiesGallery';
-import dcLogo from './assets/dc-logo.svg';
-import wrappedLogo from './assets/wrapped-logo.svg';
-import {
-  LandingHome,
-  PersonalitySlide,
-  PersonalitySlideBackground,
-  ClosingSlide,
-  ClosingSlideBackground,
-  WelcomeSlide,
-  WelcomeSlideBackground,
-  MinutesSlideIntro,
-  MinutesSlideIntroBackground,
-  MinutesSlide,
-  MinutesSlideBackground,
-  ActivityPercentileTeaserSlide,
-  ActivityPercentileTeaserSlideBackground,
-  ActivityRevealSlide,
-  ActivityRevealSlideBackground,
-  TournamentSlide,
-  TournamentSlideBackground,
-  RoundPercentageSlide,
-  RoundPercentageSlideBackground,
-  FurthestRoundSlide,
-  FurthestRoundSlideBackground,
-  SpeaksTeaserSlide,
-  SpeaksTeaserSlideBackground,
-  SpeakerScoreRankingReveal,
-  SpeakerScoreRankingRevealBackground,
-  AverageSpeakerScoreTeaserSlide,
-  AverageSpeakerScoreTeaserSlideBackground,
-  OverallSpeaksRankedSlide,
-  OverallSpeaksRankedSlideBackground,
-  SpeakerScoreProgressTeaserSlide,
-  SpeakerScoreProgressTeaserSlideBackground,
-  SpeakerScoreProgressSlide,
-  SpeakerScoreProgressSlideBackground,
-  NotEligibleSlide,
-  FurthestOutroundTeaser,
-  FurthestOutroundTeaserBackground,
-  RoundsCountSlide,
-  RoundsCountSlideBackground,
-  FinalSummarySlide,
-  FinalSummarySlideBackground
-} from "./slides";
+import { QuizContainer } from './quiz';
+import { ErrorScreen, Landing, NotEligible, SignIn } from './screens';
+import { SLIDES } from './slides/registry';
+import './slides/slides.css';
+import { NavBar, ProgressSegments, SlideMeta } from './ui/Chrome';
 
-import { 
-  PlaceholderSlide, 
-  PlaceholderSlideBackground,
-  JudgeIntroSlide,
-  JudgeIntroSlideBackground,
-  RoundsIntroSlide,
-  RoundsIntroSlideBackground,
-  RoundsRevealSlide,
-  RoundsRevealSlideBackground,
-  ActivityPercentileSlide,
-  ActivityPercentileSlideBackground,
-  ActivityRankSlide,
-  ActivityRankSlideBackground,
-  ScoringPatternIntroSlide,
-  ScoringPatternIntroSlideBackground,
-  ScoringBreakdownSlide,
-  ScoringBreakdownSlideBackground,
-  AverageSpeechScoreSlide,
-  AverageSpeechScoreSlideBackground,
-  InterestingStatsIntroSlide,
-  InterestingStatsIntroSlideBackground,
-  HarshnessLeniencyExplainerSlide,
-  HarshnessLeniencyExplainerSlideBackground,
-  HarshnessLeniencyQuizSlide,
-  HarshnessLeniencyQuizSlideBackground,
-  HarshnessStatsSlide,
-  HarshnessStatsSlideBackground,
-  LeniencyStatsSlide,
-  LeniencyStatsSlideBackground,
-  OverallSentimentSlide,
-  OverallSentimentSlideBackground,
-  FavoriteRoundSlide,
-  FavoriteRoundSlideBackground,
-  JudgeClosingSlide,
-  JudgeClosingSlideBackground,
-  JudgeFinalSummarySlide,
-  JudgeFinalSummarySlideBackground
-} from "./judgeSlides";
+const VIEWS = ['home', 'email', 'slideshow', 'not-eligible', 'error', 'quiz', 'personalities'];
+const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_DEMO === '1';
 
-// ---- Main Controller -------------------------------------
+function readSavedQuiz() {
+  try {
+    return JSON.parse(localStorage.getItem('quizResults') || 'null');
+  } catch {
+    return null;
+  }
+}
 
-function App() {
-  // Navigation State
-  const [viewMode, setViewMode] = useState("home"); // "home" | "email" | "slideshow" | "quiz" | "personalities"
-  const [userType, setUserType] = useState(null); // "debater" | "judge"
-  
-  // Data State
-  const [email, setEmail] = useState("");
-  const [wrappedData, setWrappedData] = useState(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [savedQuizData, setSavedQuizData] = useState(null); // For viewing saved quiz results
-  
-  // Interaction State
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
-  const [isPaused, setIsPaused] = useState(false);
+export default function App() {
+  // The quiz and the gallery need no lookup, so links straight to them work.
+  const [view, setView] = useState(() => {
+    const h = window.location.hash.slice(1);
+    return h === 'quiz' || h === 'personalities' ? h : 'home';
+  });
+  const [role, setRole] = useState(null); // 'debater' | 'judge'
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [problem, setProblem] = useState(null); // {reason, rounds} | {rateLimited}
+  const [wrapped, setWrapped] = useState(null);
+  const [savedQuiz, setSavedQuiz] = useState(null);
+  const [startAt, setStartAt] = useState(0);
+  const wrappedRef = useRef(null);
+  wrappedRef.current = wrapped;
+  const roleRef = useRef(null);
+  roleRef.current = role;
 
-  const SLIDE_DURATION = 8000;
-  const minSwipeDistance = 50;
-  const tapThreshold = 10; // Maximum movement to be considered a tap
-
-  //Track why they aren't eligible
-  const [ineligibilityReason, setIneligibilityReason] = useState(null);
-
-  // --- Hash-based Navigation (for back button support) ---
-  useEffect(() => {
-    // Update hash when viewMode changes
-    if (viewMode === "home") {
-      window.history.replaceState(null, '', window.location.pathname);
-    } else if (viewMode === "email") {
-      window.location.hash = "email";
-    } else if (viewMode === "slideshow") {
-      window.location.hash = "slideshow";
-    } else if (viewMode === "quiz") {
-      window.location.hash = "quiz";
-    } else if (viewMode === "not-eligible") {
-      window.location.hash = "not-eligible";
-    } else if (viewMode === "personalities") {
-      window.location.hash = "personalities";
+  // --- views and the back button: every view has a hash; Back walks them one at a time ---
+  const go = useCallback((next) => {
+    setView(next);
+    const hash = next === 'home' ? '' : `#${next}`;
+    if (window.location.hash !== hash) {
+      if (next === 'home') window.history.pushState(null, '', window.location.pathname + window.location.search);
+      else window.location.hash = next;
     }
-  }, [viewMode]);
-
-  useEffect(() => {
-    // Listen for back button (hashchange event)
-    const handleHashChange = () => {
-      const hash = window.location.hash.slice(1); // Remove the '#'
-      
-      if (!hash || hash === "") {
-        // Back to home
-        handleRestart();
-      }
-      // If hash exists but doesn't match current viewMode, user manually changed it
-      // We don't need to handle other cases as viewMode drives the hash
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    
-    // Check initial hash on mount
-    const initialHash = window.location.hash.slice(1);
-    if (!initialHash) {
-      setViewMode("home");
-    }
-
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.scrollTo(0, 0);
   }, []);
 
-  // --- Auto-Advance Engine ---
   useEffect(() => {
-    // Only run timer if we are in slideshow mode, have data, aren't finished, and aren't paused
-    if (viewMode !== "slideshow" || !wrappedData || currentIndex === wrappedData.slides.length - 1 || isPaused) return;
+    const onHash = () => {
+      const h = window.location.hash.slice(1) || 'home';
+      if (!VIEWS.includes(h)) return setView('home');
+      if (h === 'slideshow' && !wrappedRef.current) return setView(roleRef.current ? 'email' : 'home');
+      if (h === 'email' && !roleRef.current) return setView('home');
+      setView(h);
+    };
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onHash);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('popstate', onHash);
+    };
+  }, []);
 
-    const timer = setTimeout(() => {
-      handleNext();
-    }, SLIDE_DURATION);
+  const restart = useCallback(() => {
+    setWrapped(null);
+    setRole(null);
+    setEmail('');
+    setFormError('');
+    setSavedQuiz(null);
+    go('home');
+  }, [go]);
 
-    return () => clearTimeout(timer);
-  }, [currentIndex, wrappedData, isPaused, viewMode]);
+  const startSlideshow = useCallback((payload) => {
+    const mapped = payload.role === 'judge' ? mapJudgeToWrapped(payload) : mapDebaterToWrapped(payload);
+    // Set the ref now: the hashchange from go() can fire before React re-renders.
+    wrappedRef.current = mapped;
+    setWrapped(mapped);
+    go('slideshow');
+  }, [go]);
 
-  // --- Actions ---
-
-  const handleRoleSelect = (role) => {
-    setUserType(role);
-    setViewMode("email");
-  };
-
-  const handleDataLoaded = (data) => {
-    setWrappedData(data);
-    setCurrentIndex(0);
-    setViewMode("slideshow");
-  };
-
-  const handleNext = () => {
-    if (!wrappedData) return;
-    setCurrentIndex((idx) =>
-      idx === wrappedData.slides.length - 1 ? idx : idx + 1
-    );
-  };
-
-  const handlePrev = () => {
-    if (!wrappedData) return;
-    setCurrentIndex((idx) => (idx === 0 ? idx : idx - 1));
-  };
-
-  const handleRestart = () => {
-    setWrappedData(null);
-    setEmail("");
-    setCurrentIndex(0);
-    setUserType(null);
-    setSavedQuizData(null);
-    setViewMode("home"); // Go back to the very start (LandingHome)
-  };
-
-  const handleQuizStart = () => {
-    setViewMode("quiz");
-  };
-
-  const handleViewPersonalities = () => {
-    setViewMode("personalities");
-  };
-
-  const handleViewSavedResults = () => {
-    const savedResults = localStorage.getItem('quizResults');
-    if (savedResults) {
-      const parsed = JSON.parse(savedResults);
-      setSavedQuizData(parsed);
-      setViewMode("quiz");
-    }
-  };
-
-  const handleQuizReturn = () => {
-    if (wrappedData) {
-      setViewMode("slideshow");
-      setCurrentIndex(wrappedData.slides.length - 1); // Return to last slide
-    } else {
-      setViewMode("home");
-    }
-  };
-
-  const handleNotEligible = (reason) => {
-      setIneligibilityReason(reason);
-      setViewMode("not-eligible");
-  };
-
-
-  // --- Touch Handlers ---
-  const onTouchStart = (e) => {
-    // Check if the touch target is an interactive element
-    const target = e.target;
-    const isInteractive = target.closest('button, a, input, select, textarea, [role="button"]');
-    
-    if (isInteractive) {
-      // Don't interfere with interactive elements
+  // Dev and preview builds: ?demo=debater or ?demo=judge loads the sample payloads.
+  useEffect(() => {
+    if (!DEMO_ENABLED) return;
+    const params = new URLSearchParams(window.location.search);
+    const demo = params.get('demo');
+    if (params.get('still') === '1') document.documentElement.classList.add('still');
+    const screen = params.get('screen');
+    if (screen === 'not-found' || screen === 'not-enough-rounds') {
+      roleRef.current = 'debater';
+      setRole('debater');
+      setProblem({ reason: screen, rounds: 6 });
+      go('not-eligible');
       return;
     }
-    
-    setIsPaused(true);
-    setTouchStart({
-      x: e.targetTouches[0].clientX,
-      y: e.targetTouches[0].clientY
+    if (screen === 'error') {
+      setProblem({ rateLimited: false });
+      go('error');
+      return;
+    }
+    if (screen === 'email') {
+      roleRef.current = params.get('role') === 'judge' ? 'judge' : 'debater';
+      setRole(params.get('role') === 'judge' ? 'judge' : 'debater');
+      go('email');
+      return;
+    }
+    if (demo !== 'debater' && demo !== 'judge') return;
+    const load = demo === 'judge' ? import('./dev/sample-judge.json') : import('./dev/sample-debater.json');
+    load.then((m) => {
+      roleRef.current = demo;
+      setRole(demo);
+      setStartAt(Math.max(0, Number(params.get('slide') || 1) - 1));
+      startSlideshow(m.default);
     });
-  };
+  }, [startSlideshow, go]);
 
-  const onTouchMove = (e) => {
-    // Check if touch started on an interactive element
-    if (!touchStart) return;
-    setTouchEnd({
-      x: e.targetTouches[0].clientX,
-      y: e.targetTouches[0].clientY
-    });
-  };
-
-  const onTouchEnd = () => {
-    setIsPaused(false);
-    if (!touchStart) return;
-    
-    // Use touchEnd if available, otherwise use touchStart (for taps)
-    const endX = touchEnd?.x ?? touchStart.x;
-    const endY = touchEnd?.y ?? touchStart.y;
-    
-    // Calculate distances
-    const deltaX = endX - touchStart.x;
-    const deltaY = endY - touchStart.y;
-    const totalDistance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-    
-    // Case 1: Tap (minimal movement)
-    if (totalDistance < tapThreshold) {
-      // Navigate based on which side was tapped
-      const screenWidth = window.innerWidth;
-      const midpoint = screenWidth / 2;
-      
-      if (touchStart.x < midpoint) {
-        handlePrev();
+  const submitEmail = async () => {
+    setLoading(true);
+    setFormError('');
+    try {
+      const payload = await fetchWrapped(role, email.trim());
+      if (payload.role === 'debater' && !payload.eligibility.eligible) {
+        setProblem({ reason: 'not-enough-rounds', rounds: payload.eligibility.rounds });
+        go('not-eligible');
+        return;
+      }
+      startSlideshow(payload);
+    } catch (err) {
+      if (err instanceof NotFoundError) {
+        setProblem({ reason: 'not-found' });
+        go('not-eligible');
       } else {
-        handleNext();
+        console.error(err);
+        setProblem({ rateLimited: err instanceof RateLimitError });
+        go('error');
       }
+    } finally {
+      setLoading(false);
     }
-    // Case 2: Swipe (significant movement)
-    else {
-      const absX = Math.abs(deltaX);
-      const absY = Math.abs(deltaY);
-      
-      // Only navigate if horizontal movement is greater than vertical (horizontal swipe)
-      if (absX > absY && absX > minSwipeDistance) {
-        if (deltaX > 0) {
-          // Swiped right - go to previous
-          handlePrev();
-        } else {
-          // Swiped left - go to next
-          handleNext();
-        }
-      }
-      // If absY > absX, it's a vertical scroll - do nothing
-    }
-    
-    // Reset touch tracking
-    setTouchStart(null);
-    setTouchEnd(null);
   };
 
-  // --- RENDER SWITCHER ---
+  const chooseRole = (r) => {
+    setRole(r);
+    setFormError('');
+    go('email');
+  };
 
-  //if data is insufficient
-  if (viewMode === "not-eligible") {
-    return <NotEligibleSlide reason={ineligibilityReason} userType={userType} />;
-  }
+  const startQuiz = () => go('quiz');
+  const viewSavedQuiz = () => {
+    setSavedQuiz(readSavedQuiz());
+    go('quiz');
+  };
 
-  // 1. Show Home (Role Selection) - Uses the imported component
-  if (viewMode === "home") {
-    return <LandingHome onSelectRole={handleRoleSelect} onStartQuiz={handleQuizStart} onViewSavedResults={handleViewSavedResults} />;
-  }
-
-  // 1.5 Show Personalities Gallery
-  if (viewMode === "personalities") {
-    return <PersonalitiesGallery onBack={handleRestart} />;
-  }
-
-  // 2. Show Email Input Form
-  if (viewMode === "email") {
+  if (view === 'quiz') {
     return (
-      <EmailInputScreen 
+      <QuizContainer
+        email={wrapped ? email.trim() : ''}
+        userType={wrapped ? role : null}
+        existingQuizData={savedQuiz}
+        onReturnToWrapped={wrapped ? () => go('slideshow') : null}
+        onReturnToHome={restart}
+        onViewPersonalities={() => go('personalities')}
+      />
+    );
+  }
+  if (view === 'personalities') return <PersonalitiesGallery onBack={() => (wrapped ? go('slideshow') : restart())} />;
+
+  if (view === 'slideshow' && wrapped) {
+    return <Slideshow wrapped={wrapped} startAt={startAt} onHome={restart} onStartQuiz={startQuiz} />;
+  }
+
+  let screen;
+  if (view === 'email' && role) {
+    screen = (
+      <SignIn
+        role={role}
         email={email}
         setEmail={setEmail}
-        onDataLoaded={handleDataLoaded}
-        userType={userType}
-        onNotEligible={handleNotEligible}
-        onReturnHome={handleRestart}
+        onSubmit={submitEmail}
+        loading={loading}
+        error={formError}
+        onBack={restart}
+        onSwitchRole={() => chooseRole(role === 'judge' ? 'debater' : 'judge')}
+      />
+    );
+  } else if (view === 'not-eligible' && problem) {
+    screen = <NotEligible {...problem} email={email.trim()} role={role} onRetry={() => go('email')} onHome={restart} />;
+  } else if (view === 'error' && problem) {
+    screen = <ErrorScreen rateLimited={problem.rateLimited} onRetry={() => go('email')} onHome={restart} />;
+  } else {
+    screen = (
+      <Landing
+        onSelectRole={chooseRole}
+        onStartQuiz={startQuiz}
+        onViewSavedResults={viewSavedQuiz}
+        hasSavedQuiz={Boolean(readSavedQuiz())}
+        onViewPersonalities={() => go('personalities')}
       />
     );
   }
-
-  // 3. Show Quiz
-  if (viewMode === "quiz") {
-    return (
-      <QuizContainer 
-        email={email}
-        userType={userType}
-        existingQuizData={savedQuizData || (wrappedData?.quizResults || null)}
-        onReturnToWrapped={wrappedData ? handleQuizReturn : null}
-        onReturnToHome={handleRestart}
-        onViewPersonalities={handleViewPersonalities}
-      />
-    );
-  }
-
-  // 4. Show Slideshow (If we have data)
-  if (viewMode === "slideshow" && wrappedData) {
-    const slides = wrappedData.slides;
-    const currentSlide = slides[currentIndex];
-
-    return (
-      <div className="app-root app-gradient">
-        {/* Render Background */}
-        <BackgroundSwitcher slideType={currentSlide.type} slideId={currentSlide.id} />
-
-        {/* Navigation Controls */}
-        <button className="nav-arrow left" onClick={handlePrev} disabled={currentIndex === 0}>◀</button>
-        <button className="nav-arrow right" onClick={handleNext} disabled={currentIndex === slides.length - 1}>▶</button>
-
-        <div className="slideshow-shell">
-          {/* Progress Bars */}
-          <div className="progress-bars">
-            {slides.map((slide, idx) => (
-              <div 
-                key={slide.id} 
-                className="progress-bar-container"
-                onClick={() => setCurrentIndex(idx)}
-              >
-                <div 
-                  className={`progress-bar ${idx < currentIndex ? 'complete' : ''} ${idx === currentIndex ? 'active' : ''}`}
-                  style={{ 
-                    animationPlayState: (idx === currentIndex && isPaused) ? 'paused' : 'running' 
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Header */}
-            {/* Header */}
-            {currentSlide.type !== 'final-summary' && currentSlide.type !== 'judge-final-summary' && (
-              <header className="slideshow-header">
-                  <img 
-                    src={dcLogo} 
-                    alt="Debate Council Logo" 
-                    className="header-logo" 
-                    onClick={handleRestart}
-                    title="Return to Home"
-                  />
-                  <div className="header-title-section">
-                      <img src={wrappedLogo} alt="DC Wrapped" className="wrapped-header-logo" />
-                      <p className="logo-subtext">{wrappedData.userName}'s year</p>
-                  </div>
-
-              </header>
-            )}
-
-          {/* Main Slide Card */}
-          <div className="slideshow-main">
-            <div 
-              key={currentSlide.id} 
-              className="slide-card slide-animate"
-              style={{ userSelect: 'none'}}
-              onTouchStart={onTouchStart}
-              onTouchMove={onTouchMove}
-              onTouchEnd={onTouchEnd}
-            >
-              <SlideContent slide={currentSlide} onNext={handleNext} onStartQuiz={handleQuizStart} />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return null; // Should not happen
+  return (
+    <div className="app">
+      <main className="stage grid-bg" style={{ padding: '28px var(--pad-x) 32px' }}>{screen}</main>
+    </div>
+  );
 }
 
-// ---- Sub-Component: Email Input Screen (Internal Helper) -------
-// We keep this here so you don't have to make too many files at once,
-// but you can move this to "EmailInputScreen.jsx" later if you want.
+// ---- Slideshow ---------------------------------------------------------------
 
-// ---- Sub-Component: Email Input Screen (Internal Helper) -------
+const TAP_MOVE = 10; // px: less than this is a tap
+const SWIPE = 50; // px
+const HOLD_MS = 250; // a press longer than this is a hold (pause), not a tap
 
-function EmailInputScreen({ email, setEmail, onDataLoaded, userType, onNotEligible, onReturnHome }) {
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState("");
-    const isJudge = userType === 'judge';
+function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
+  const { slides } = wrapped;
+  const [index, setIndex] = useState(Math.min(startAt, wrapped.slides.length - 1));
+  const [paused, setPaused] = useState(false);
+  const [holding, setHolding] = useState(false);
+  const [toast, setToast] = useState(null);
+  const remaining = useRef(SLIDE_DURATION);
+  const press = useRef(null);
 
-    const onSubmit = async (e) => {
-        e.preventDefault();
-        setError("");
+  const slide = slides[index];
+  const entry = SLIDES[slide.type];
+  const duration = slide.duration ?? SLIDE_DURATION;
+  const held = Boolean(slide.hold);
+  const atEnd = index === slides.length - 1;
 
-        if (!email.trim()) {
-            setError(isJudge ? "Please enter your judge code." : "Please enter an email.");
-            return;
-        }
+  const next = useCallback(() => setIndex((i) => Math.min(i + 1, slides.length - 1)), [slides.length]);
+  const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), []);
+  const jump = useCallback((i) => setIndex(Math.max(0, Math.min(i, slides.length - 1))), [slides.length]);
 
-        setIsLoading(true);
-        try {
-            const json = isJudge
-                ? await fetchWrappedDataForJudge(email.trim())
-                : await fetchWrappedDataForEmail(email.trim());
-
-            if (!json) {
-                onNotEligible("not-found");
-                setIsLoading(false);
-                return;
-            }
-
-            const rawUser = Array.isArray(json)
-                ? (isJudge ? json[0] : json.find(user => user.email.toLowerCase() === email.trim().toLowerCase()))
-                : json;
-
-            if (!rawUser) {
-                onNotEligible("not-found");
-                setIsLoading(false);
-                return;
-            }
-
-            if (!isJudge) {
-                // if ((rawUser.tournaments_debated || 0) < 2) {
-                //     onNotEligible("not-enough-tournaments");
-                //     setIsLoading(false);
-                //     return;
-                // }
-                if (((rawUser.prelims_debated+rawUser.breaks_debated) || 0) < 10) {
-                    onNotEligible("not-enough-rounds");
-                    setIsLoading(false);
-                    return;
-                }
-            }
-
-            const mappedData = isJudge
-                ? mapJudgeToWrapped(rawUser)
-                : mapDebaterToWrapped(rawUser);
-            onDataLoaded(mappedData);
-
-        } catch (err) {
-            console.error(err);
-            onNotEligible("not-found");
-        } finally {
-            setIsLoading(false);
-        }
+  // Auto-advance. Pausing keeps the time left, so the progress bar and the timer agree.
+  useEffect(() => {
+    remaining.current = duration;
+  }, [index, duration]);
+  useEffect(() => {
+    if (paused || holding || held || atEnd) return undefined;
+    const started = Date.now();
+    const timer = setTimeout(next, remaining.current);
+    return () => {
+      clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (Date.now() - started));
     };
+  }, [index, paused, holding, held, atEnd, next]);
 
-    return (
-        <div className="app-root app-gradient">
-            {/* Header with logo and year */}
-            <header className="email-screen-header">
-                <img 
-                    src={dcLogo} 
-                    alt="Debate Council Logo" 
-                    className="email-screen-logo" 
-                    onClick={onReturnHome}
-                    title="Return to Home"
-                />
-                <img src={wrappedLogo} alt="DC Wrapped" className="email-wrapped-logo" />
-            </header>
+  // Keyboard: arrows move, space pauses, Escape goes home.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.target.closest?.('input, textarea')) return;
+      if (e.key === 'ArrowRight') next();
+      else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === ' ' && !e.target.closest?.('button, a')) {
+        e.preventDefault();
+        setPaused((p) => !p);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [next, prev]);
 
-            <div className="landing-card">
-                <h1 className="app-title">Debate Wrapped</h1>
-                <p className="app-subtitle">
-                    {isJudge
-                        ? "Enter your judge code to see your year in judging."
-                        : "The judges have been keeping score all year. Now it’s time to see where you stack up on the break."}
-                </p>
+  useEffect(() => {
+    if (!toast) return undefined;
+    const t = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
 
-                <form className="email-form" onSubmit={onSubmit} style={{ width: '100%' }}>
-                    <label className="email-label" htmlFor="email">
-                        {isJudge ? "Judge Code" : "Email"}
-                    </label>
-                    <input
-                        id="email"
-                        className="email-input"
-                        type={isJudge ? "text" : "email"}
-                        placeholder={isJudge ? "XXXXXXXX" : "you@example.com"}
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    <button
-                        className="primary-button"
-                        type="submit"
-                        disabled={isLoading}
-                    >
-                        {isLoading ? "Loading..." : "Show my Wrapped"}
-                    </button>
-                </form>
+  // Tap the left third to go back, elsewhere to go on; swipe sideways; press and hold to pause.
+  const onPointerDown = (e) => {
+    if (e.target.closest('button, a, input, [role="button"]')) return;
+    press.current = { x: e.clientX, y: e.clientY, t: Date.now(), rect: e.currentTarget.getBoundingClientRect() };
+    setHolding(true);
+  };
+  const onPointerUp = (e) => {
+    const p = press.current;
+    press.current = null;
+    setHolding(false);
+    if (!p) return;
+    const dx = e.clientX - p.x;
+    const dy = e.clientY - p.y;
+    if (Math.hypot(dx, dy) < TAP_MOVE && Date.now() - p.t < HOLD_MS) {
+      if (e.clientX - p.rect.left < p.rect.width / 3) prev();
+      else next();
+    } else if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > SWIPE) {
+      if (dx > 0) prev();
+      else next();
+    }
+  };
+  const onPointerCancel = () => {
+    press.current = null;
+    setHolding(false);
+  };
 
-                {error && <p className="error-text">{error}</p>}
+  const actions = { onStartQuiz, onHome, onJump: jump, toast: setToast, total: slides.length };
+  const Component = entry?.Component;
 
-                <p className="tiny-text" style={{ opacity: 0.6, marginTop: '1.5rem', textAlign: 'center' }}>
-                    {isJudge
-                        ? "Please check your inbox for the code sent to you."
-                        : "Please enter the email you used in the Debater Data Form."
-                    }
-                </p>
-            </div>
-        </div>
-    );
+  return (
+    <div className="app">
+      <main
+        className={`stage${entry?.grid ? ' grid-bg' : ''}`}
+        style={{ '--slide-duration': `${duration}ms` }}
+        aria-roledescription="slideshow"
+      >
+        <ProgressSegments count={slides.length} current={index} paused={paused || holding} held={held} onJump={jump} />
+        <SlideMeta label={slide.label} index={index} total={slides.length} onHome={onHome} />
+        <section
+          className="slide-area"
+          aria-live="polite"
+          aria-label={`${slide.label}, slide ${index + 1} of ${slides.length}`}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+          onPointerLeave={onPointerCancel}
+        >
+          {Component ? <Component key={slide.id} slide={slide} actions={actions} /> : null}
+        </section>
+        <NavBar
+          onPrev={prev}
+          onNext={next}
+          paused={paused}
+          onTogglePause={() => setPaused((p) => !p)}
+          atStart={index === 0}
+          atEnd={atEnd}
+          held={held}
+        />
+        {toast && <div className="toast" role="status">{toast}</div>}
+      </main>
+    </div>
+  );
 }
-
-// ---- Helpers ---------------------------------------------
-
-function BackgroundSwitcher({ slideType, slideId }) {
-  switch (slideType) {
-    case "intro": return <IntroSlideBackground key={`bg-${slideId}`} />;
-    case "welcome": return <WelcomeSlideBackground key={`bg-${slideId}`} />;
-    case "minutes": return <MinutesSlideIntroBackground key={`bg-${slideId}`} />;
-    case "minutes-reveal": return <MinutesSlideBackground key={`bg-${slideId}`} />;
-    case "activity-percentile-teaser": return <ActivityPercentileTeaserSlideBackground key={`bg-${slideId}`} />;
-    case "activity-reveal": return <ActivityRevealSlideBackground key={`bg-${slideId}`} />;
-    case "tournaments": return <TournamentSlideBackground key={`bg-${slideId}`} />;
-    case "round-percentage": return <RoundPercentageSlideBackground key={`bg-${slideId}`} />;
-    case "furthest-teaser": return <FurthestOutroundTeaserBackground key={`bg-${slideId}`} />;
-    case "furthest-round": return <FurthestRoundSlideBackground key={`bg-${slideId}`} />
-    case "speaks-teaser": return <SpeaksTeaserSlideBackground key={`bg-${slideId}`} />
-    case "speaker-scores-reveal" : return <SpeakerScoreRankingRevealBackground key={`bg-${slideId}`} />;
-    case "avg-score-teaser": return <AverageSpeakerScoreTeaserSlideBackground key={`bg-${slideId}`} />;
-    case "overall-rank": return <OverallSpeaksRankedSlideBackground key={`bg-${slideId}`} />;
-    case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlideBackground key={`bg-${slideId}`} />;
-    case "score-progress": return <SpeakerScoreProgressSlideBackground key={`bg-${slideId}`} />;
-    case "rounds-count": return <RoundsCountSlideBackground key={`bg-${slideId}`} />;
-    case "final-summary": return <FinalSummarySlideBackground key={`bg-${slideId}`} />;
-    case "stat": return <StatSlideBackground key={`bg-${slideId}`} />;
-    case "themes": return <ThemesSlideBackground key={`bg-${slideId}`} />;
-    case "personality": return <PersonalitySlideBackground key={`bg-${slideId}`} />;
-    case "closing": return <ClosingSlideBackground key={`bg-${slideId}`} />;
-    // Judge slides
-    case "judge-intro": return <JudgeIntroSlideBackground key={`bg-${slideId}`} />;
-    case "judge-rounds-intro": return <RoundsIntroSlideBackground key={`bg-${slideId}`} />;
-    case "judge-rounds-reveal": return <RoundsRevealSlideBackground key={`bg-${slideId}`} />;
-    case "judge-activity-percentile": return <ActivityPercentileSlideBackground key={`bg-${slideId}`} />;
-    case "judge-activity-rank": return <ActivityRankSlideBackground key={`bg-${slideId}`} />;
-    case "judge-scoring-intro": return <ScoringPatternIntroSlideBackground key={`bg-${slideId}`} />;
-    case "judge-scoring-breakdown": return <ScoringBreakdownSlideBackground key={`bg-${slideId}`} />;
-    case "judge-average-score": return <AverageSpeechScoreSlideBackground key={`bg-${slideId}`} />;
-    case "judge-interesting-intro": return <InterestingStatsIntroSlideBackground key={`bg-${slideId}`} />;
-    case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlideBackground key={`bg-${slideId}`} />;
-    case "judge-harshness-leniency-quiz": return <HarshnessLeniencyQuizSlideBackground key={`bg-${slideId}`} />;
-    case "judge-harshness-stats": return <HarshnessStatsSlideBackground key={`bg-${slideId}`} />;
-    case "judge-leniency-stats": return <LeniencyStatsSlideBackground key={`bg-${slideId}`} />;
-    case "judge-overall-sentiment": return <OverallSentimentSlideBackground key={`bg-${slideId}`} />;
-    case "judge-favorite-round": return <FavoriteRoundSlideBackground key={`bg-${slideId}`} />;
-    case "judge-closing": return <JudgeClosingSlideBackground key={`bg-${slideId}`} />;
-    case "judge-final-summary": return <JudgeFinalSummarySlideBackground key={`bg-${slideId}`} />;
-    case "judge-placeholder": return <PlaceholderSlideBackground key={`bg-${slideId}`} />;
-    default: return null;
-  }
-}
-
-function SlideContent({ slide, onNext, onStartQuiz }) {
-  switch (slide.type) {
-    case "welcome": return <WelcomeSlide slide={slide} onNext={onNext} />
-    case "minutes": return <MinutesSlideIntro slide={slide} />;
-    case "minutes-reveal": return <MinutesSlide slide={slide} />;
-    case "activity-percentile-teaser": return <ActivityPercentileTeaserSlide slide={slide} />;
-    case "activity-reveal": return <ActivityRevealSlide slide={slide} />;
-    case "tournaments": return <TournamentSlide slide={slide} />;
-    case "round-percentage": return <RoundPercentageSlide slide={slide} />;
-    case "furthest-teaser": return <FurthestOutroundTeaser slide={slide} />;
-    case "furthest-round": return <FurthestRoundSlide slide={slide} />;
-    case "speaks-teaser": return <SpeaksTeaserSlide slide={slide} />;
-    case "speaker-scores-reveal": return <SpeakerScoreRankingReveal slide={slide} />;
-    case "avg-score-teaser": return <AverageSpeakerScoreTeaserSlide slide={slide} />;
-    case "overall-rank": return <OverallSpeaksRankedSlide slide={slide} />;
-    case "score-progress-teaser": return <SpeakerScoreProgressTeaserSlide slide={slide} />;
-    case "score-progress": return <SpeakerScoreProgressSlide slide={slide} />;
-    case "rounds-count": return <RoundsCountSlide slide={slide} />;
-    case "final-summary": return <FinalSummarySlide slide={slide} />;
-    case "intro": return <IntroSlide slide={slide} />;
-    case "stat": return <StatSlide slide={slide} />;
-    case "themes": return <ThemesSlide slide={slide} />;
-    case "personality": return <PersonalitySlide slide={slide} />;
-    case "closing": return <ClosingSlide slide={slide} onStartQuiz={onStartQuiz} />;
-    // Judge slides
-    case "judge-intro": return <JudgeIntroSlide slide={slide} onNext={onNext} />;
-    case "judge-rounds-intro": return <RoundsIntroSlide slide={slide} />;
-    case "judge-rounds-reveal": return <RoundsRevealSlide slide={slide} />;
-    case "judge-activity-percentile": return <ActivityPercentileSlide slide={slide} />;
-    case "judge-activity-rank": return <ActivityRankSlide slide={slide} />;
-    case "judge-scoring-intro": return <ScoringPatternIntroSlide slide={slide} />;
-    case "judge-scoring-breakdown": return <ScoringBreakdownSlide slide={slide} />;
-    case "judge-average-score": return <AverageSpeechScoreSlide slide={slide} />;
-    case "judge-interesting-intro": return <InterestingStatsIntroSlide slide={slide} />;
-    case "judge-harshness-leniency": return <HarshnessLeniencyExplainerSlide slide={slide} />;
-    case "judge-harshness-leniency-quiz": return <HarshnessLeniencyQuizSlide slide={slide} />;
-    case "judge-harshness-stats": return <HarshnessStatsSlide slide={slide} />;
-    case "judge-leniency-stats": return <LeniencyStatsSlide slide={slide} />;
-    case "judge-overall-sentiment": return <OverallSentimentSlide slide={slide} />;
-    case "judge-favorite-round": return <FavoriteRoundSlide slide={slide} />;
-    case "judge-final-summary": return <JudgeFinalSummarySlide slide={slide} />;
-    case "judge-closing": return <JudgeClosingSlide slide={slide} />;
-    case "judge-placeholder": return <PlaceholderSlide slide={slide} />;
-    default: return <div className="slide-inner"><h2>Unknown slide</h2></div>;
-  }
-}
-
-export default App;
